@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.a8b4a28e.css">
+<link rel="stylesheet" href="/assets/style.5e897c35.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,7 +68,13 @@
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="7" x2="19" y2="7"/><line x1="3" y1="15" x2="19" y2="15"/></svg>
     </button>
     <nav class="nav-links" id="nav-links">
-      <a class="nav-link" href="/" >Accueil</a>
+      <!-- ⚠ PAS D'ENTRÉE « ACCUEIL » ICI (retirée le 30/11/2026, Mickael :
+           « retire accueil du menu »). Rien n'est perdu : le logo, juste à
+           gauche, porte déjà `data-nav="accueil"` et ramène à l'accueil — c'est
+           la convention de tous les sites. Conséquence normale : sur l'accueil,
+           aucune entrée du menu n'est surlignée, puisque aucune ne lui
+           correspond. Le script s'en accommode seul, il parcourt les liens
+           présents (`.nav-link`) sans en attendre un en particulier. -->
       <a class="nav-link" href="/pret-immobilier/" >Prêt immobilier</a>
       <a class="nav-link" href="/assurance-emprunteur/" >Assurance</a>
       <a aria-current="page" class="nav-link is-active" href="/regroupement-de-credits/" >Regroupement</a>

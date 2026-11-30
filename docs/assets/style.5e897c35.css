@@ -2211,18 +2211,84 @@
     box-shadow: 0 16px 30px -24px color-mix(in oklab, var(--ink) 60%, transparent);
     transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
-  .as-tuiles li:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--c) 40%, var(--line));
-    box-shadow: 0 22px 36px -24px color-mix(in oklab, var(--ink) 70%, transparent);
-  }
   .as-ico { display: block; width: 40px; height: 40px; flex: none; color: var(--c); }
   .as-ico svg { display: block; width: 100%; height: 100%; }
   .as-tuiles b { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 3px; }
   .as-tuiles li > span:last-child > span { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .as-ico svg { transition: transform .25s cubic-bezier(.2, 1.2, .3, 1); }
+
+  /* =====================================================================
+     LE SURVOL (30/11/2026) — Mickael : « rajoute du dynamisme sur le survol ».
+     ⚠ TOUT EST SOUS `@media (hover: hover)`. Sur un écran tactile, un `:hover`
+     se déclenche au toucher ET Y RESTE jusqu'au prochain appui ailleurs : la
+     carte reste soulevée, la vignette reste colorée, et le visiteur croit
+     avoir sélectionné quelque chose. Ces effets sont donc réservés aux
+     appareils qui ont un vrai pointeur. La tuile avait déjà ce défaut, elle
+     est réparée ici.
+     ⚠ ET AUCUN EFFET NE DÉPLACE DU TEXTE : les élévations portent sur les
+     cartes et les icônes, jamais sur les lignes qu'on est en train de lire.
+     ===================================================================== */
+  @media (hover: hover) {
+    .as-tuiles li:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in oklab, var(--c) 40%, var(--line));
+      box-shadow: 0 22px 36px -24px color-mix(in oklab, var(--ink) 70%, transparent);
+    }
+    .as-tuiles li:hover .as-ico svg { transform: scale(1.12) rotate(-4deg); }
+
+    /* les quatre situations : la vignette s'allume et monte d'un cheveu */
+    .as-situation .as-vignette {
+      transition: transform .25s cubic-bezier(.2, 1.2, .3, 1),
+                  background-color .25s ease, box-shadow .25s ease;
+    }
+    .as-situation:hover .as-vignette {
+      transform: translateY(-4px) scale(1.06);
+      background: var(--c); color: #FFFFFF;
+      box-shadow: 0 16px 26px -12px color-mix(in oklab, var(--c) 75%, transparent);
+    }
+
+    /* les cinq étapes : le numéro grossit et prend un halo */
+    .as-frise li .as-num {
+      transition: transform .25s cubic-bezier(.2, 1.3, .3, 1), box-shadow .25s ease;
+    }
+    /* ⚠ DEUX SÉLECTEURS, ET LE SECOND EST INDISPENSABLE. La cascade d'arrivée
+       pose `:root.reveal .as-frise.is-in .as-num { transform: none }`, qui est
+       plus spécifique que `.as-frise li:hover .as-num` : avec le seul premier
+       sélecteur, le halo s'appliquait et l'agrandissement non — à moitié
+       visible, donc difficile à repérer. Vu en mesurant le `transform` calculé
+       pendant un vrai survol, pas en relisant la règle. */
+    .as-frise li:hover .as-num,
+    :root.reveal .as-frise.is-in li:hover .as-num {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 7px color-mix(in oklab, var(--c) 16%, transparent),
+                  0 10px 20px -8px color-mix(in oklab, var(--c) 80%, transparent);
+    }
+
+    /* les deux encadrés du cas : une élévation discrète, sans toucher aux
+       chiffres eux-mêmes — ils doivent rester lisibles pendant le survol */
+    .as-boite { transition: transform .25s ease, box-shadow .25s ease; }
+    .as-cas:hover .as-boite { transform: translateY(-2px); }
+    .as-boite:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 34px 62px -26px rgba(21, 56, 78, 0.46);
+    }
+
+    /* la carte de l'article : son liseré s'épaissit et elle se soulève */
+    .as-outil {
+      transition: transform .25s ease, box-shadow .25s ease, border-left-width .2s ease;
+    }
+    .as-outil:hover {
+      transform: translateY(-3px); border-left-width: 7px;
+      box-shadow: 0 26px 44px -26px color-mix(in oklab, var(--ink) 65%, transparent);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .as-tuiles li { transition: none; }
-    .as-tuiles li:hover { transform: none; }
+    .as-tuiles li, .as-ico svg, .as-situation .as-vignette,
+    .as-frise li .as-num, .as-boite, .as-outil { transition: none; }
+    .as-tuiles li:hover, .as-cas:hover .as-boite, .as-boite:hover,
+    .as-outil:hover { transform: none; }
+    .as-tuiles li:hover .as-ico svg, .as-situation:hover .as-vignette,
+    .as-frise li:hover .as-num { transform: none; }
   }
 
   /* ---- 5. ce qu'il faut savoir, et l'article à côté ---- */
