@@ -4649,16 +4649,27 @@
   .nr-lecteur { border-radius: 22px; padding: 26px; background: radial-gradient(ellipse at 80% 0%, #24597A, #15384E 55%, #0B2333); color: #fff; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .nr-lecteur h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0; color: #fff; }
   .nr-lecteur > p { margin: 0; color: rgba(255,255,255,.7); font-size: 14px; }
+  /* ⚠ LE LECTEUR, REVU LE 30/11 (Élodie : « on a du mal à comprendre dans un
+     premier temps », et du vide en haut et en bas). Années en toutes
+     lettres, une rangée par niveau AVEC SON MONTANT, et des rangées qui
+     remplissent toute la hauteur du cadre. */
   .nr-annees { display: flex; gap: 6px; flex-wrap: wrap; }
-  .nr-annees button { appearance: none; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; transition: background .2s, color .2s; }
+  .nr-annees button { appearance: none; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; transition: background .2s, color .2s; }
   .nr-annees button.on { background: var(--accent); border-color: var(--accent); }
-  .nr-annees .nr-play { margin-left: auto; background: rgba(255,255,255,.12); }
-  .nr-org { flex: 1; min-height: 190px; display: grid; align-content: center; gap: 10px; padding: 8px 0; }
-  .nr-rang { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 10px; }
-  .nr-rang span { font-size: 12px; color: rgba(255,255,255,.6); font-weight: 600; }
-  .nr-points { display: flex; flex-wrap: wrap; gap: 6px; min-height: 16px; }
-  .nr-points i { width: 14px; height: 14px; border-radius: 50%; background: #9FD9F0; animation: nr-pop .4s cubic-bezier(.3,1.6,.5,1) both; }
+  .nr-annees .nr-play { margin-left: auto; padding-inline: 14px; background: rgba(255,255,255,.12); }
+  .nr-org { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px; min-height: 300px; padding: 4px 0; }
+  .nr-rang { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 14px; background: rgba(255,255,255,.05); transition: background .3s, opacity .3s; }
+  .nr-rang.vide { opacity: .35; }
+  .nr-rang span { font-size: 13px; color: rgba(255,255,255,.75); font-weight: 700; }
+  .nr-rang span small { display: block; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.55); }
+  .nr-rang b { font-family: var(--display); font-size: 18px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nr-rang.parrain { background: rgba(255,164,61,.14); }
+  .nr-rang.parrain b { color: var(--accent-2); }
+  .nr-points { display: flex; flex-wrap: wrap; gap: 7px; min-height: 20px; align-items: center; }
+  .nr-points i { width: 20px; height: 20px; border-radius: 50%; background: #9FD9F0; animation: nr-pop .4s cubic-bezier(.3,1.6,.5,1) both; }
   .nr-rang:first-child .nr-points i { background: #fff; }
+  .nr-points em { font-style: normal; font-size: 13px; color: rgba(255,255,255,.45); }
+  @media (max-width: 520px) { .nr-rang { grid-template-columns: 1fr auto; } .nr-points { grid-column: 1 / -1; order: 3; } }
   .nr-total { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.15); }
   .nr-total b { font-family: var(--display); font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.04em; color: var(--accent-2); font-variant-numeric: lining-nums tabular-nums; }
   .nr-total span { font-size: 14px; color: rgba(255,255,255,.75); }
@@ -4691,25 +4702,24 @@
 
   /* ===== 4. pourquoi nous rejoindre + le cadre ===== */
   .nr-pq { padding-block: clamp(56px, 7vw, 96px); }
-  .nr-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 14px; margin-top: 30px; }
-  .nr-tuile { border-radius: 20px; padding: 22px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: transform .2s, box-shadow .2s, border-color .2s; }
-  .nr-tuile:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 22px 40px -26px rgba(var(--shade),.55); }
-  .nr-tuile.large { grid-column: span 2; }
-  .nr-tuile.haute { grid-row: span 2; }
-  .nr-tuile.sombre { background: radial-gradient(ellipse at 80% 0%, #24597A, #15384E 60%); color: #fff; border-color: transparent; }
-  .nr-tuile.orange { background: linear-gradient(140deg, var(--accent-2), var(--accent)); color: #fff; border-color: transparent; }
-  .nr-tuile.sable { background: linear-gradient(160deg, #fff 40%, var(--accent-soft)); }
-  .nr-tuile .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-  .nr-tuile.sombre .ic { background: rgba(255,255,255,.14); color: #fff; }
-  .nr-tuile .ic svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .nr-tuile h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 4px 0 0; }
-  .nr-tuile p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
-  .nr-tuile.sombre p, .nr-tuile.orange p { color: rgba(255,255,255,.85); }
-  .nr-tuile .gros { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; margin-top: auto; }
-  .nr-tuile .gros small { font-size: .42em; letter-spacing: 0; margin-left: 4px; }
+  .nr-trio2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+  .nr-carte2 { border-radius: 22px; padding: 26px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, box-shadow .2s; }
+  .nr-carte2:hover { border-color: var(--accent); box-shadow: 0 22px 40px -26px rgba(var(--shade), .55); }
+  .nr-carte2 .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .nr-carte2:hover .ic { transform: rotate(-8deg) scale(1.08); }
+  .nr-carte2:nth-child(2) .ic { background: var(--sea-soft); color: var(--sea-ink); }
+  .nr-carte2:nth-child(3) .ic { background: #DEF0E3; color: #3E7A4E; }
+  .nr-carte2 .ic svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .nr-carte2 h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 4px 0 0; }
+  .nr-carte2 p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .nr-cadre2 { margin-top: 18px; border-radius: 22px; padding: 22px 26px; background: radial-gradient(ellipse at 85% 0%, #24597A, #15384E 60%); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+  .nr-cadre2-t { font-family: var(--display); font-size: 19px; font-weight: 600; }
+  .nr-cadre2 ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; flex: 1; }
+  .nr-cadre2 li { font-size: 14.5px; color: rgba(255,255,255,.78); transition: opacity .5s calc(var(--i) * .15s), transform .5s calc(var(--i) * .15s); }
+  .nr-cadre2 li strong { font-family: var(--display); font-size: 20px; color: var(--accent-2); margin-right: 4px; }
+  :root.reveal .nr-cadre2:not(.vu) li { opacity: 0; transform: translateY(8px); }
+  @media (max-width: 860px) { .nr-trio2 { grid-template-columns: 1fr; } .nr-cadre2 ul { flex-direction: column; } }
   .nr-source { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
-  @media (max-width: 900px) { .nr-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nr-tuile.haute { grid-row: auto; } }
-  @media (max-width: 520px) { .nr-bento { grid-template-columns: 1fr; } .nr-tuile.large { grid-column: auto; } }
 
   @media (prefers-reduced-motion: reduce) { .nr-etoile, .nr-lien, .nr-n, .nr-etq, .nr-vous .nr-halo, .nr-points i, .nr-tape i { animation: none; } }
   .nr-candidater { padding-block: clamp(48px, 6vw, 80px) 0; scroll-margin-top: 90px; }
@@ -8142,7 +8152,7 @@
     <div>
       <span class="eyebrow">Nous rejoindre · Pretto Galaxie</span>
       <h1>Ne soyez plus courtier <em>tout seul</em>.</h1>
-      <p>Courtier confirmé ou en reconversion, rejoignez La Référence Courtage et le réseau Pretto Galaxie : un mentor à vos côtés dès votre premier dossier, plus de 100 banques, et une rémunération qui grandit avec les courtiers que vous faites venir.</p>
+      <p>Courtier confirmé ou en reconversion, rejoignez La Référence Courtage et le réseau Pretto Galaxie : un mentor à vos côtés dès votre premier dossier, plus de 100 banques, et une rémunération qui grandit avec les courtiers que vous accompagnez.</p>
       <ul class="nr-trois"><li><b>1 mentor</b>dès le 1er dossier</li><li><b>5 niveaux</b>de rémunération</li><li><b>0&nbsp;€</b>de droit d’entrée</li></ul>
       <div class="hero-actions"><a class="btn btn-primary" href="#candidater">Candidater <span class="arrow">→</span></a><button class="btn btn-ghost" data-nav="rdv">Échanger 30 min avec Mickael</button></div>
     </div>
@@ -8157,30 +8167,30 @@
   <div class="wrap">
     <div><span class="eyebrow">Le parrainage</span>
     <h2 class="nr-titre">Votre réussite, <em>et celle des courtiers que vous accompagnez</em>.</h2>
-    <p class="nr-intro">En plus de la commission sur vos propres dossiers, Pretto Galaxie verse une rémunération collective sur la production des courtiers que vous faites venir et accompagnez. Elle est prise sur la part de Pretto Galaxie : vos filleuls ne gagnent pas un euro de moins.</p></div>
+    <p class="nr-intro">En plus de la commission sur vos propres dossiers, Pretto Galaxie verse une rémunération collective sur la production des courtiers que vous accompagnez comme mentor, qu’ils soient venus par vous, par une recommandation ou par le réseau. Elle est prise sur la part de Pretto Galaxie : vos filleuls ne gagnent pas un euro de moins.</p></div>
     <div class="nr-remu-grille">
       <div class="nr-col">
         <div class="nr-bloc">
           <h3>Cinq niveaux, calculés sur la production</h3>
           <ul class="nr-niveaux nr-vu"><li style="--l:0"><span class="nr-niv">Niveau 1</span><span class="nr-qui">Vos filleuls directs</span><b>5 %</b><i style="--w:100%"></i></li><li style="--l:1"><span class="nr-niv">Niveau 2</span><span class="nr-qui">Leurs filleuls</span><b>4 %</b><i style="--w:80%"></i></li><li style="--l:2"><span class="nr-niv">Niveau 3</span><span class="nr-qui">Le niveau suivant</span><b>2 %</b><i style="--w:40%"></i></li><li style="--l:3"><span class="nr-niv">Niveau 4</span><span class="nr-qui">Le niveau suivant</span><b>1 %</b><i style="--w:20%"></i></li><li style="--l:4"><span class="nr-niv">Niveau 5</span><span class="nr-qui">Le niveau suivant</span><b>0,5 %</b><i style="--w:10%"></i></li></ul>
-          <p class="nr-sponsor"><b>+ 1&nbsp;% à vie</b> pour le parrain, sur la production du courtier qu’il fait entrer. Parrain et mentor à la fois : jusqu’à 6&nbsp;%.</p>
+          <p class="nr-sponsor"><b>+ 1&nbsp;% à vie</b> en plus, seulement pour les courtiers que vous avez fait venir vous-même&nbsp;: c’est le parrainage. Un filleul arrivé par le réseau ou sur recommandation, vous l’accompagnez au niveau&nbsp;1, sans ce 1&nbsp;%.</p>
         </div>
         <div class="nr-bloc nr-calc">
           <h3>Calculez votre niveau 1</h3>
-          <label for="nr-n">Courtiers que vous parrainez et accompagnez <output id="nr-n-v">2</output></label>
+          <label for="nr-n">Filleuls que vous accompagnez (niveau 1) <output id="nr-n-v">2</output></label>
           <input type="range" id="nr-n" min="1" max="10" value="2">
           <label for="nr-p">Production annuelle de chacun <output id="nr-p-v">60&nbsp;000&nbsp;€</output></label>
           <input type="range" id="nr-p" min="20000" max="150000" step="5000" value="60000">
-          <label class="nr-coche"><input type="checkbox" id="nr-s" checked> Vous êtes aussi leur parrain (+ 1&nbsp;%)</label>
+          <label class="nr-coche"><input type="checkbox" id="nr-s" checked> Vous les avez fait venir vous-même (+ 1&nbsp;% de parrainage)</label>
           <div class="nr-res"><b id="nr-r">7&nbsp;200&nbsp;€</b><span>par an, au seul niveau 1</span></div>
         </div>
       </div>
       <div class="nr-lecteur nr-vu" id="nr-lecteur">
         <h3>Votre organisation, année après année</h3>
-        <p>Le scénario prudent publié par Pretto Galaxie : chaque courtier produit 60&nbsp;000&nbsp;€ par an, trois filleuls parrainés, puis une organisation qui grandit sans recrutement massif.</p>
+        <p>Le scénario prudent publié par Pretto Galaxie : chaque courtier produit 60&nbsp;000&nbsp;€ par an ; vous faites venir vous-même trois filleuls, puis votre organisation grandit sans recrutement massif.</p>
         <div class="nr-annees" role="group" aria-label="Choisir l’année">
-          <button type="button" data-an="0" class="on">Année 1</button><button type="button" data-an="1">2</button><button type="button" data-an="2">3</button><button type="button" data-an="3">4</button><button type="button" data-an="4">5</button>
-          <button type="button" class="nr-play" id="nr-play">▶ Rejouer</button>
+          <button type="button" data-an="0" class="on">Année 1</button><button type="button" data-an="1">Année 2</button><button type="button" data-an="2">Année 3</button><button type="button" data-an="3">Année 4</button><button type="button" data-an="4">Année 5</button>
+          <button type="button" class="nr-play" id="nr-play" aria-label="Rejouer les cinq années">▶</button>
         </div>
         <div class="nr-org" id="nr-org" aria-live="polite"></div>
         <div class="nr-total"><b id="nr-tot">3&nbsp;600&nbsp;€</b><span id="nr-tot-l">par an · 1 courtier dans votre organisation</span></div>
@@ -8208,19 +8218,25 @@
 </section>
 
 <section class="nr-pq">
+  <!-- ⚠ TROIS CARTES ET UN BANDEAU, PAS UNE MOSAÏQUE (30/11/2026, Élodie :
+       « trop d'encadrés et trop de chiffres, on ne sait pas où regarder »).
+       Les chiffres ne sont plus que quatre, et tous dans le bandeau. -->
   <div class="wrap">
     <span class="eyebrow">Pourquoi nous rejoindre</span>
-    <h2 class="nr-titre">Indépendant, <em>mais jamais isolé</em>. Et noir sur blanc.</h2>
-    <div class="nr-bento">
-      <div class="nr-tuile sombre large"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5c0 4.6 3.3 8.4 8 9.5 4.7-1.1 8-4.9 8-9.5v-5L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></span><h3>La liberté</h3><p>Votre organisation, vos clients, votre rythme. Sans engagement de durée, et sans clause de non-concurrence.</p></div>
-      <div class="nr-tuile orange"><p>d’abonnement offerts</p><div class="gros"><span data-compte="3">3</span><small>mois</small></div></div>
-      <div class="nr-tuile"><p>de droit d’entrée</p><div class="gros"><span data-compte="0">0</span><small>€</small></div></div>
-      <div class="nr-tuile sable"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 5.6M18 20a5 5 0 0 0-3-4.6"/></svg></span><h3>Le mentoring</h3><p>Un mentor dès votre premier dossier, qui suit 8 à 12 filleuls au plus.</p></div>
-      <div class="nr-tuile sable"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16M12 11.5l5.5 4.5"/></svg></span><h3>Le parrainage</h3><p>1&nbsp;% à vie sur chaque courtier que vous faites venir, 5&nbsp;% de plus si vous l’accompagnez.</p></div>
-      <div class="nr-tuile large"><p>par mois, ramenés à 190&nbsp;€&nbsp;HT dès 2&nbsp;000&nbsp;€&nbsp;HT de production dans le mois</p><div class="gros"><span data-compte="290">290</span><small>€ HT</small></div></div>
-      <div class="nr-tuile large"><p>banques et organismes conventionnés via Pretto Galaxie</p><div class="gros"><span data-compte="100">100</span><small>+</small></div></div>
-      <div class="nr-tuile"><p>offre complète : immobilier, assurance, regroupement, professionnel</p><div class="gros"><span data-compte="4">4</span><small>métiers</small></div></div>
-      <div class="nr-tuile"><p>réponse sous 24&nbsp;h à vos questions de dossier</p><div class="gros"><span data-compte="24">24</span><small>h</small></div></div>
+    <h2 class="nr-titre">Indépendant, <em>mais jamais isolé</em>.</h2>
+    <div class="nr-trio2">
+      <div class="nr-carte2 rise"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 5.6M18 20a5 5 0 0 0-3-4.6"/></svg></span><h3>Un mentor</h3><p>Dès votre premier dossier, Mickael monte vos dossiers avec vous et reste votre recours sur les cas complexes.</p></div>
+      <div class="nr-carte2 rise"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16M12 11.5l5.5 4.5"/></svg></span><h3>Une équipe qui vous rapporte</h3><p>Accompagnez à votre tour : 5&nbsp;niveaux de rémunération collective, et 1&nbsp;% de plus sur les courtiers venus par vous.</p></div>
+      <div class="nr-carte2 rise"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5c0 4.6 3.3 8.4 8 9.5 4.7-1.1 8-4.9 8-9.5v-5L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></span><h3>Votre liberté</h3><p>Vos clients, votre organisation, votre rythme. Sans engagement de durée ni clause de non-concurrence.</p></div>
+    </div>
+    <div class="nr-cadre2 nr-vu">
+      <b class="nr-cadre2-t">Le cadre, noir sur blanc</b>
+      <ul>
+        <li style="--i:0"><strong>3 mois</strong> d’abonnement offerts</li>
+        <li style="--i:1"><strong>0&nbsp;€</strong> de droit d’entrée</li>
+        <li style="--i:2"><strong>290&nbsp;€&nbsp;HT</strong> par mois, 190&nbsp;€&nbsp;HT dès 2&nbsp;000&nbsp;€&nbsp;HT de production</li>
+        <li style="--i:3"><strong>100+</strong> banques via Pretto Galaxie</li>
+      </ul>
     </div>
     <p class="nr-source">Conditions publiées par Pretto Galaxie (pretto.fr/galaxie), à jour au 30 novembre 2026.</p>
   </div>
@@ -9590,7 +9606,8 @@
       requestAnimationFrame(pas);
       setTimeout(() => { el.textContent = fmt.format(a) + suffixe; }, ms + 300);
     };
-    // le calculateur du niveau 1 : 5 % + 1 % de sponsoring (barème Pretto Galaxie)
+    // le calculateur du niveau 1 : 5 % pour le mentor, + 1 % de parrainage
+    // seulement si les filleuls sont venus par vous (barème Pretto Galaxie)
     let dernier = 7200;
     const calc = () => {
       const n = +$('nr-n').value, p = +$('nr-p').value, s = $('nr-s').checked;
@@ -9603,21 +9620,36 @@
     // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
     const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
     const TOT = [3600, 12000, 24000, 34200, 40500];
+    // ⚠ LE DÉTAIL PAR NIVEAU EST RECALCULÉ, PAS RECOPIÉ : nombre de courtiers
+    // × 60 000 € × taux du niveau, plus 1 % de parrainage sur les filleuls
+    // directs (dans ce scénario, tous venus par vous). La somme retombe sur
+    // les totaux publiés par Pretto Galaxie, et on le vérifie à l'ouverture.
+    const PROD = 60000, TAUX = [0.05, 0.04, 0.02, 0.01, 0.005], PCT = ['5 %', '4 %', '2 %', '1 %', '0,5 %'];
+    const detail = (k) => ANS[k].map((nb, i) => nb * PROD * TAUX[i]);
+    ANS.forEach((_, k) => { const s = detail(k).reduce((x, y) => x + y, 0) + ANS[k][0] * PROD * 0.01; if (Math.round(s) !== TOT[k]) console.error('Nous rejoindre : le détail de l’année ' + (k + 1) + ' ne retombe pas sur le total publié'); });
     const org = $('nr-org'); let totPrec = 0, minuterie = null;
     const montrer = (k) => {
       document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.classList.toggle('on', +b.dataset.an === k));
-      org.innerHTML = ANS[k].map((nb, i) => '<div class="nr-rang"><span>Niveau ' + (i + 1) + '</span><div class="nr-points">'
-        + Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (i * .12 + j * .04).toFixed(2) + 's"></i>').join('')
-        + '</div></div>').join('');
+      const d = detail(k);
+      let html = '';
+      for (let i = 0; i < 5; i++) {
+        const nb = ANS[k][i] || 0;
+        html += '<div class="nr-rang' + (nb ? '' : ' vide') + '"><span>Niveau ' + (i + 1) + '<small>' + PCT[i] + '</small></span><div class="nr-points">'
+          + (nb ? Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (i * .1 + j * .03).toFixed(2) + 's"></i>').join('') : '<em>pas encore</em>')
+          + '</div><b>' + (nb ? fmt.format(d[i]) + ' €' : '—') + '</b></div>';
+      }
+      html += '<div class="nr-rang parrain"><span>Parrainage<small>1 % des filleuls venus par vous</small></span><div class="nr-points"></div><b>'
+        + fmt.format(ANS[k][0] * PROD * 0.01) + ' €</b></div>';
+      org.innerHTML = html;
       const c = ANS[k].reduce((x, y) => x + y, 0);
-      $('nr-tot-l').textContent = 'par an · ' + c + ' courtier' + (c > 1 ? 's' : '') + ' dans votre organisation';
-      compte($('nr-tot'), totPrec, TOT[k], 700, ' €'); totPrec = TOT[k];
+      $('nr-tot-l').textContent = 'par an en année ' + (k + 1) + ' · ' + c + ' courtier' + (c > 1 ? 's' : '') + ' dans votre organisation';
+      compte($('nr-tot'), totPrec, TOT[k], 600, ' €'); totPrec = TOT[k];
     };
     const jouer = () => {
       clearInterval(minuterie); totPrec = 0; montrer(0);
       if (reduit) { montrer(4); return; }
       let k = 0;
-      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); return; } montrer(k); }, 1500);
+      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); return; } montrer(k); }, 1100);
     };
     document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.addEventListener('click', () => { clearInterval(minuterie); montrer(+b.dataset.an); }));
     $('nr-play').addEventListener('click', jouer);

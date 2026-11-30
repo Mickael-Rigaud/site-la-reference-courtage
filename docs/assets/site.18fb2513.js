@@ -437,7 +437,8 @@
       requestAnimationFrame(pas);
       setTimeout(() => { el.textContent = fmt.format(a) + suffixe; }, ms + 300);
     };
-    // le calculateur du niveau 1 : 5 % + 1 % de sponsoring (barème Pretto Galaxie)
+    // le calculateur du niveau 1 : 5 % pour le mentor, + 1 % de parrainage
+    // seulement si les filleuls sont venus par vous (barème Pretto Galaxie)
     let dernier = 7200;
     const calc = () => {
       const n = +$('nr-n').value, p = +$('nr-p').value, s = $('nr-s').checked;
@@ -450,21 +451,36 @@
     // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
     const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
     const TOT = [3600, 12000, 24000, 34200, 40500];
+    // ⚠ LE DÉTAIL PAR NIVEAU EST RECALCULÉ, PAS RECOPIÉ : nombre de courtiers
+    // × 60 000 € × taux du niveau, plus 1 % de parrainage sur les filleuls
+    // directs (dans ce scénario, tous venus par vous). La somme retombe sur
+    // les totaux publiés par Pretto Galaxie, et on le vérifie à l'ouverture.
+    const PROD = 60000, TAUX = [0.05, 0.04, 0.02, 0.01, 0.005], PCT = ['5 %', '4 %', '2 %', '1 %', '0,5 %'];
+    const detail = (k) => ANS[k].map((nb, i) => nb * PROD * TAUX[i]);
+    ANS.forEach((_, k) => { const s = detail(k).reduce((x, y) => x + y, 0) + ANS[k][0] * PROD * 0.01; if (Math.round(s) !== TOT[k]) console.error('Nous rejoindre : le détail de l’année ' + (k + 1) + ' ne retombe pas sur le total publié'); });
     const org = $('nr-org'); let totPrec = 0, minuterie = null;
     const montrer = (k) => {
       document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.classList.toggle('on', +b.dataset.an === k));
-      org.innerHTML = ANS[k].map((nb, i) => '<div class="nr-rang"><span>Niveau ' + (i + 1) + '</span><div class="nr-points">'
-        + Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (i * .12 + j * .04).toFixed(2) + 's"></i>').join('')
-        + '</div></div>').join('');
+      const d = detail(k);
+      let html = '';
+      for (let i = 0; i < 5; i++) {
+        const nb = ANS[k][i] || 0;
+        html += '<div class="nr-rang' + (nb ? '' : ' vide') + '"><span>Niveau ' + (i + 1) + '<small>' + PCT[i] + '</small></span><div class="nr-points">'
+          + (nb ? Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (i * .1 + j * .03).toFixed(2) + 's"></i>').join('') : '<em>pas encore</em>')
+          + '</div><b>' + (nb ? fmt.format(d[i]) + ' €' : '—') + '</b></div>';
+      }
+      html += '<div class="nr-rang parrain"><span>Parrainage<small>1 % des filleuls venus par vous</small></span><div class="nr-points"></div><b>'
+        + fmt.format(ANS[k][0] * PROD * 0.01) + ' €</b></div>';
+      org.innerHTML = html;
       const c = ANS[k].reduce((x, y) => x + y, 0);
-      $('nr-tot-l').textContent = 'par an · ' + c + ' courtier' + (c > 1 ? 's' : '') + ' dans votre organisation';
-      compte($('nr-tot'), totPrec, TOT[k], 700, ' €'); totPrec = TOT[k];
+      $('nr-tot-l').textContent = 'par an en année ' + (k + 1) + ' · ' + c + ' courtier' + (c > 1 ? 's' : '') + ' dans votre organisation';
+      compte($('nr-tot'), totPrec, TOT[k], 600, ' €'); totPrec = TOT[k];
     };
     const jouer = () => {
       clearInterval(minuterie); totPrec = 0; montrer(0);
       if (reduit) { montrer(4); return; }
       let k = 0;
-      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); return; } montrer(k); }, 1500);
+      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); return; } montrer(k); }, 1100);
     };
     document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.addEventListener('click', () => { clearInterval(minuterie); montrer(+b.dataset.an); }));
     $('nr-play').addEventListener('click', jouer);
