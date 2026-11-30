@@ -12,8 +12,8 @@
    quelques éléments propres au pro sont en `pro-*`, dans
    `habillage-pro.css`.
    ===================================================================== */
-import { questions, TYPES_PRO, STATUTS, SECTEURS, PARTS_APPORT, SANS_APPORT } from './parcours.js?v=cd87ba1c';
-import { BAREME, scenarios, fraisAnnexesEstimes, feu as feuDe } from './moteur.js?v=cd87ba1c';
+import { questions, TYPES_PRO, STATUTS, SECTEURS, PARTS_APPORT, SANS_APPORT } from './parcours.js?v=e00da3ab';
+import { BAREME, scenarios, fraisAnnexesEstimes, feu as feuDe } from './moteur.js?v=e00da3ab';
 
 const $ = (s) => document.querySelector(s);
 const R = {};              // les réponses, au fil du parcours

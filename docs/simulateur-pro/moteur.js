@@ -93,7 +93,13 @@ export const BAREME = {
        d'une TPE : 3,5 à 5 %. Retenu : 4,20 %. */
     murs: {
       intitule: 'Murs & immobilier professionnel',
-      taux: 0.0370,   // milieu de 3,2-4,2 % (30/11)
+      // ⚠ 4,20 % EST LA VALEUR DE MICKAEL, ET C'EST UN ARBITRAGE, PAS UN CALCUL.
+      //   Validée le 27/11, passée à 3,70 % le 30/11 avec l'accord d'Élodie
+      //   (le milieu de la fourchette 3,2–4,2 % relevée sur le marché), puis
+      //   rendue à 4,20 % le même jour par Mickael : « laisse 4.20% ». Ce sont
+      //   ses conditions commerciales, c'est lui qui tranche — et un taux
+      //   annoncé trop bas fait venir en rendez-vous un prospect déçu.
+      taux: 0.0420,
       durees: [10, 15, 20],
       apportMin: 0.20,
       fraisDossier: 0.01,
