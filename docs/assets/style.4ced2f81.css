@@ -4935,7 +4935,7 @@
   .pt-pont { width: 100%; height: auto; display: block; }
   .pt-fil { fill: none; stroke: rgba(21,56,78,.25); stroke-width: 2; stroke-dasharray: 5 7; }
   .pt-noeud { fill: #fff; stroke: var(--line-strong); }
-  .pt-centre { fill: var(--accent); }
+  .pt-centre { fill: #fff; stroke: var(--accent); stroke-width: 4; }
   .pt-halo { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: pt-halo 2.6s ease-out infinite; }
   @keyframes pt-halo { from { transform: scale(1); opacity: .45; } to { transform: scale(1.9); opacity: 0; } }
   .pt-pont text { font-family: var(--sans); fill: var(--ink); font-size: 12.5px; font-weight: 600; text-anchor: middle; }
