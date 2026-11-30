@@ -207,6 +207,69 @@ def _controler_chiffres_immo(source, ecarts):
                       "est affiche" % (vus_aria, att_aria))
 
 
+def _controler_garanties_pro(racine, source, ecarts):
+    """Les phrases `garantie` depliees par la page Financement professionnel.
+
+    Elles vivent dans `simulateur-pro/moteur.js` et sont recopiees dans la
+    page. Deux exemplaires d'une meme phrase finissent par differer : on exige
+    de retrouver chacune AU CARACTERE PRES, et exactement une fois.
+
+    ⚠ ON NE CHERCHE PAS « PRESENT QUELQUE PART ». Une phrase en double, ou une
+    phrase laissee dans un commentaire apres avoir ete changee dans la tuile,
+    serait aussi trompeuse qu'une phrase absente : les deux sont signalees.
+
+    ⚠ SILENCE SI LE SIMULATEUR N'EST PAS LA. `simulateur-pro` est ignore par
+    git ; une session partie d'un worktree frais ne l'a pas sur le disque, et
+    sa generation est pourtant saine.
+    """
+    chemin = os.path.join(racine, 'simulateur-pro', 'moteur.js')
+    if not os.path.exists(chemin):
+        return
+    moteur = io.open(chemin, encoding='utf-8').read()
+
+    # le bloc des tuiles, et lui seul : une phrase qui trainerait ailleurs dans
+    # la page ne compte pas comme la tuile qui doit la porter
+    d = source.find('<ul class="fp-tuiles')
+    if d < 0:
+        return                      # la page n'a pas (ou plus) ses tuiles
+    f = source.find('</ul>', d)
+    bloc = source[d:f if f > 0 else d + 12000]
+
+    for type_ in ('murs', 'reprise', 'materiel', 'developpement', 'creditbail'):
+        i = moteur.find('\n    %s: {' % type_)
+        if i < 0:
+            ecarts.append("le moteur professionnel n'a plus de type `%s`, alors "
+                          "que la page deplie sa garantie" % type_)
+            continue
+        seg = moteur[i:i + 1400]
+        j = seg.find('garantie:')
+        if j < 0:
+            ecarts.append('le type `%s` du moteur professionnel n\'a plus de '
+                          'champ `garantie`' % type_)
+            continue
+        bout = seg[j + len('garantie:'):]
+        k = bout.find("',\n")
+        if k < 0:
+            ecarts.append('la garantie du type `%s` est illisible dans le '
+                          'moteur professionnel' % type_)
+            continue
+        phrase = ''.join(re.findall(r"'([^']*)'", bout[:k + 1]))
+        if not phrase:
+            ecarts.append('la garantie du type `%s` est vide' % type_)
+            continue
+
+        n = bloc.count(phrase)
+        if n == 0:
+            ecarts.append(
+                'la tuile `%s` de la page Financement professionnel ne porte '
+                'plus la garantie du moteur. Le moteur dit : "%s"'
+                % (type_, phrase))
+        elif n > 1:
+            ecarts.append(
+                'la garantie du type `%s` figure %d fois dans les tuiles : '
+                'deux exemplaires finiront par differer' % (type_, n))
+
+
 def controler(racine, source):
     """`racine` : le dossier du dépôt. `source` : le contenu d'index.html."""
     chemin = os.path.join(racine, 'simulateur-regroupement', 'moteur.js')
@@ -657,6 +720,14 @@ def controler(racine, source):
     # recopier une seule constante ici.
     # =================================================================
     _controler_chiffres_immo(source, ecarts)
+
+    # =================================================================
+    # LES GARANTIES DEPLIEES PAR LA PAGE FINANCEMENT PROFESSIONNEL
+    # -----------------------------------------------------------------
+    # Cinq tuiles sur sept deplient la phrase `garantie` du moteur
+    # professionnel. Meme phrase a deux endroits = divergence a terme.
+    # =================================================================
+    _controler_garanties_pro(racine, source, ecarts)
 
     if ecarts:
         raise BaremeDivergent(

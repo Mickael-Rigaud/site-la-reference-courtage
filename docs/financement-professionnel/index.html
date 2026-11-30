@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.8ec2934c.css">
+<link rel="stylesheet" href="/assets/style.5a3177fb.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -214,6 +214,26 @@
           <g fill="#E8B96A">
             <circle cx="1090" cy="370" r="7"/><circle cx="1106" cy="369" r="7"/><circle cx="1120" cy="372" r="6"/>
           </g>
+
+          <!-- ===== LA RUE VIT =====
+               Mickael, 30/11 : « la page vit en permanence ». Trois passants,
+               un scooter, trois pigeons, deux volets qui s'ouvrent. Tout est
+               en dernier dans le SVG, donc DEVANT les stores et les parasols.
+               ⚠ Chaque groupe animé porte `transform-box: fill-box` côté CSS :
+               sans lui l'origine du transform se calcule sur le repère entier
+               du dessin et le passant part à l'autre bout de la rue. -->
+          <g class="fp-volets">
+            <g class="fp-volet"><rect x="250" y="164" width="11" height="48" fill="#5C7F6B"/></g>
+            <g class="fp-volet fp-volet-b"><rect x="1389" y="194" width="11" height="48" fill="#5C7F6B"/></g>
+          </g>
+
+          <g class="fp-pigeons">
+            <g class="fp-pigeon"><ellipse cx="420" cy="392" rx="11" ry="7" fill="#7E8794"/><circle cx="430" cy="385" r="4.6" fill="#8D96A3"/><path d="M433 384.4h4l-4 2z" fill="#D9A441"/></g>
+            <g class="fp-pigeon fp-pigeon-b"><ellipse cx="868" cy="396" rx="10" ry="6.4" fill="#737C89"/><circle cx="877" cy="390" r="4.2" fill="#848D9A"/><path d="M880 389.4h3.6l-3.6 1.9z" fill="#D9A441"/></g>
+            <g class="fp-pigeon fp-pigeon-c"><ellipse cx="1312" cy="393" rx="10.5" ry="6.6" fill="#7E8794"/><circle cx="1322" cy="386.6" r="4.4" fill="#8D96A3"/><path d="M1325 386h3.8l-3.8 2z" fill="#D9A441"/></g>
+          </g>
+
+
         </svg>
       </div>
   </section>
@@ -227,14 +247,65 @@
         <p class="section-intro">De la création à la reprise, en passant par les murs,
           le matériel et le développement.</p>
       </header>
+      <!-- ⚠ CINQ TUILES SE DÉPLIENT, DEUX NON, ET CE N'EST PAS UN OUBLI.
+           `simulateur-pro/moteur.js` porte une phrase `garantie` pour murs,
+           reprise, matériel, développement et crédit-bail. La création
+           d'entreprise et la SCI n'y sont pas : annoncer une garantie pour un
+           financement que l'agence n'a pas paramétré serait l'inventer.
+           ⚠ LA PHRASE EST CELLE DU MOTEUR, AU CARACTÈRE PRÈS, et
+           `verifier_bareme.py` refuse de publier si les deux divergent.
+           ⚠ `<details>` ET NON UN BOUTON MAISON : il s'ouvre au clavier,
+           s'annonce aux lecteurs d'écran et fonctionne sans JavaScript. Un
+           repli maison rendrait la phrase invisible le jour où le script ne
+           tourne pas. -->
       <ul class="fp-tuiles rise">
-        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4v6.4"/><path d="M12 10.8c-3 0-5.2-2-5.2-4.6 3 0 5.2 2 5.2 4.6Z"/><path d="M12 10.8c3 0 5.2-2 5.2-4.6-3 0-5.2 2-5.2 4.6Z"/><path d="M6.8 13.6h10.4l-1 6H7.8Z"/></svg></span><span class="fp-tuile-texte"><b>Création d’entreprise</b><span>Financement du démarrage et des premiers investissements.</span></span></li>
-        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19.4V9.6L12 4.6l7.4 5v9.8"/><path d="M9.6 19.4v-5.4h4.8v5.4"/><path d="m14.8 7.6 4.6-2.2"/></svg></span><span class="fp-tuile-texte"><b>Reprise d’entreprise ou fonds de commerce</b><span>Financement de l’acquisition et structuration du projet.</span></span></li>
-        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6.2" width="7.2" height="13.2"/><rect x="12.8" y="9.6" width="7.2" height="9.8"/><path d="M6.4 9.2h2.4M6.4 12.4h2.4M6.4 15.6h2.4M15.2 12.4h2.4M15.2 15.6h2.4"/></svg></span><span class="fp-tuile-texte"><b>Murs & immobilier professionnel</b><span>Bureaux, commerces, entrepôts et locaux d’activité.</span></span></li>
-        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.2v2.3M12 17.5v2.3M4.2 12h2.3M17.5 12h2.3M6.5 6.5l1.6 1.6M15.9 15.9l1.6 1.6M17.5 6.5l-1.6 1.6M8.1 15.9 6.5 17.5"/></svg></span><span class="fp-tuile-texte"><b>Matériel & équipements</b><span>Investissements nécessaires à l’exploitation ou au développement.</span></span></li>
-        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.4 8.8 13l3.2 3.2 7.4-8.6"/><path d="M14.6 7.6h4.8v4.8"/><path d="M4 20.6h16"/></svg></span><span class="fp-tuile-texte"><b>Développement & besoins de financement</b><span>Accompagnement des projets de croissance.</span></span></li>
-        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="8.2" width="14.8" height="11.2" rx="1.6"/><path d="M4.6 8.2 12 3.8l7.4 4.4"/><path d="M10 19.4v-4.4h4v4.4"/></svg></span><span class="fp-tuile-texte"><b>SCI & immobilier patrimonial professionnel</b><span>Acquisition et détention d’actifs immobiliers.</span></span></li>
-        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="7.4" width="17.2" height="9.2" rx="1.6"/><path d="M3.4 11.4h17.2"/><path d="M7.4 14.2h3"/><path d="M16.4 19.6a2.2 2.2 0 0 0 2.2-2.2"/></svg></span><span class="fp-tuile-texte"><b>Crédit-bail</b><span>Étude de cette solution lorsqu’elle est adaptée à l’opération.</span></span></li>
+        <li><div class="fp-tuile-tete"><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4v6.4"/><path d="M12 10.8c-3 0-5.2-2-5.2-4.6 3 0 5.2 2 5.2 4.6Z"/><path d="M12 10.8c3 0 5.2-2 5.2-4.6-3 0-5.2 2-5.2 4.6Z"/><path d="M6.8 13.6h10.4l-1 6H7.8Z"/></svg></span><span class="fp-tuile-texte"><b>Création d’entreprise</b><span>Financement du démarrage et des premiers investissements.</span></span></div></li>
+        <li>
+          <details class="fp-tuile">
+            <summary class="fp-tuile-tete"><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19.4V9.6L12 4.6l7.4 5v9.8"/><path d="M9.6 19.4v-5.4h4.8v5.4"/><path d="m14.8 7.6 4.6-2.2"/></svg></span><span class="fp-tuile-texte"><b>Reprise d’entreprise ou fonds de commerce</b><span>Financement de l’acquisition et structuration du projet.</span></span><span class="fp-chevron" aria-hidden="true"></span></summary>
+            <div class="fp-detail">
+              <p><b>Garantie habituelle —</b> nantissement du fonds de commerce et caution du dirigeant, souvent complétés par une garantie Bpifrance.</p>
+              <a class="fp-detail-lien" href="/simulateur-pro/">Simuler ce financement <span class="arrow">→</span></a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="fp-tuile">
+            <summary class="fp-tuile-tete"><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6.2" width="7.2" height="13.2"/><rect x="12.8" y="9.6" width="7.2" height="9.8"/><path d="M6.4 9.2h2.4M6.4 12.4h2.4M6.4 15.6h2.4M15.2 12.4h2.4M15.2 15.6h2.4"/></svg></span><span class="fp-tuile-texte"><b>Murs & immobilier professionnel</b><span>Bureaux, commerces, entrepôts et locaux d’activité.</span></span><span class="fp-chevron" aria-hidden="true"></span></summary>
+            <div class="fp-detail">
+              <p><b>Garantie habituelle —</b> hypothèque ou privilège de prêteur de deniers sur les murs, et caution du dirigeant.</p>
+              <a class="fp-detail-lien" href="/simulateur-pro/">Simuler ce financement <span class="arrow">→</span></a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="fp-tuile">
+            <summary class="fp-tuile-tete"><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.2v2.3M12 17.5v2.3M4.2 12h2.3M17.5 12h2.3M6.5 6.5l1.6 1.6M15.9 15.9l1.6 1.6M17.5 6.5l-1.6 1.6M8.1 15.9 6.5 17.5"/></svg></span><span class="fp-tuile-texte"><b>Matériel & équipements</b><span>Investissements nécessaires à l’exploitation ou au développement.</span></span><span class="fp-chevron" aria-hidden="true"></span></summary>
+            <div class="fp-detail">
+              <p><b>Garantie habituelle —</b> gage sur le matériel financé, ou crédit-bail.</p>
+              <a class="fp-detail-lien" href="/simulateur-pro/">Simuler ce financement <span class="arrow">→</span></a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="fp-tuile">
+            <summary class="fp-tuile-tete"><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.4 8.8 13l3.2 3.2 7.4-8.6"/><path d="M14.6 7.6h4.8v4.8"/><path d="M4 20.6h16"/></svg></span><span class="fp-tuile-texte"><b>Développement & besoins de financement</b><span>Accompagnement des projets de croissance.</span></span><span class="fp-chevron" aria-hidden="true"></span></summary>
+            <div class="fp-detail">
+              <p><b>Garantie habituelle —</b> nantissement des actifs financés ou caution du dirigeant, selon la solidité financière de l’entreprise.</p>
+              <a class="fp-detail-lien" href="/simulateur-pro/">Simuler ce financement <span class="arrow">→</span></a>
+            </div>
+          </details>
+        </li>
+        <li><div class="fp-tuile-tete"><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="8.2" width="14.8" height="11.2" rx="1.6"/><path d="M4.6 8.2 12 3.8l7.4 4.4"/><path d="M10 19.4v-4.4h4v4.4"/></svg></span><span class="fp-tuile-texte"><b>SCI & immobilier patrimonial professionnel</b><span>Acquisition et détention d’actifs immobiliers.</span></span></div></li>
+        <li>
+          <details class="fp-tuile">
+            <summary class="fp-tuile-tete"><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="7.4" width="17.2" height="9.2" rx="1.6"/><path d="M3.4 11.4h17.2"/><path d="M7.4 14.2h3"/><path d="M16.4 19.6a2.2 2.2 0 0 0 2.2-2.2"/></svg></span><span class="fp-tuile-texte"><b>Crédit-bail</b><span>Étude de cette solution lorsqu’elle est adaptée à l’opération.</span></span><span class="fp-chevron" aria-hidden="true"></span></summary>
+            <div class="fp-detail">
+              <p><b>Garantie habituelle —</b> aucune garantie séparée en général : le bien reste la propriété du bailleur jusqu’à la levée de l’option d’achat.</p>
+              <a class="fp-detail-lien" href="/simulateur-pro/">Simuler ce financement <span class="arrow">→</span></a>
+            </div>
+          </details>
+        </li>
       </ul>
     </div>
   </section>
@@ -293,12 +364,12 @@
           <path d="M0 20C58 2 108 2 166 20s110 18 168 0 110-18 168 0 110 18 168 0 110-18 168 0" />
         </svg>
         <ol class="fp-frise rise">
-          <li><span class="fp-num">01</span><b>Le diagnostic</b><p>Projet, entreprise, besoin, apport, situation financière et calendrier.</p></li>
-          <li><span class="fp-num">02</span><b>La structuration</b><p>Définition du besoin et du montage à présenter.</p></li>
-          <li><span class="fp-num">03</span><b>Le dossier</b><p>Collecte et organisation des éléments nécessaires à l’analyse.</p></li>
-          <li><span class="fp-num">04</span><b>La consultation</b><p>Sollicitation des partenaires adaptés au projet.</p></li>
-          <li><span class="fp-num">05</span><b>La négociation</b><p>Comparaison des conditions proposées.</p></li>
-          <li><span class="fp-num">06</span><b>La mise en place</b><p>Accompagnement jusqu’à la finalisation du financement.</p></li>
+          <li><button type="button" class="fp-num" aria-label="Étape 1 sur 6 : Le diagnostic">01</button><b>Le diagnostic</b><p>Projet, entreprise, besoin, apport, situation financière et calendrier.</p></li>
+          <li><button type="button" class="fp-num" aria-label="Étape 2 sur 6 : La structuration">02</button><b>La structuration</b><p>Définition du besoin et du montage à présenter.</p></li>
+          <li><button type="button" class="fp-num" aria-label="Étape 3 sur 6 : Le dossier">03</button><b>Le dossier</b><p>Collecte et organisation des éléments nécessaires à l’analyse.</p></li>
+          <li><button type="button" class="fp-num" aria-label="Étape 4 sur 6 : La consultation">04</button><b>La consultation</b><p>Sollicitation des partenaires adaptés au projet.</p></li>
+          <li><button type="button" class="fp-num" aria-label="Étape 5 sur 6 : La négociation">05</button><b>La négociation</b><p>Comparaison des conditions proposées.</p></li>
+          <li><button type="button" class="fp-num" aria-label="Étape 6 sur 6 : La mise en place">06</button><b>La mise en place</b><p>Accompagnement jusqu’à la finalisation du financement.</p></li>
         </ol>
       </div>
     </div>
@@ -414,6 +485,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.e1520df6.js" defer></script>
+<script src="/assets/site.c76e37f4.js" defer></script>
 </body>
 </html>

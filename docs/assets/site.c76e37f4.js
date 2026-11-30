@@ -246,6 +246,57 @@
     requestAnimationFrame(() => requestAnimationFrame(() => { trace.style.strokeDashoffset = '0'; }));
   };
 
+
+  // ---------- Page Financement professionnel : la frise se parcourt ----------
+  // Mickael, 30/11 : « la page vit en permanence » et « de l'interaction ».
+  // Le repère avance seul d'étape en étape ; un clic prend la main et arrête
+  // la boucle sur l'étape choisie.
+  //
+  // ⚠ POSER UNE CLASSE, PAS UNE ANIMATION CSS. Une `@keyframes` sur `.fp-num`
+  //   battrait le `transform` du survol — le défaut réparé ce matin sur la
+  //   page Assurance. Une classe reste dans la cascade normale.
+  //
+  // ⚠ ET RIEN N'EST CACHÉ EN ATTENDANT SON TOUR : si ce bloc ne s'exécute pas,
+  //   la frise reste lisible et complète, simplement sans repère mobile.
+  (() => {
+    const frise = document.querySelector('.fp-frise');
+    if (!frise) return;
+    const etapes = [...frise.children];
+    if (!etapes.length) return;
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, minuteur = null, fige = false;
+
+    const poser = (n) => {
+      i = (n + etapes.length) % etapes.length;
+      etapes.forEach((li, k) => li.classList.toggle('is-actif', k === i));
+    };
+    const avancer = () => poser(i + 1);
+    const demarrer = () => {
+      if (fige || reduit || minuteur) return;
+      minuteur = setInterval(avancer, 2200);
+    };
+    const arreter = () => { clearInterval(minuteur); minuteur = null; };
+
+    // le visiteur prend la main : la boucle ne repart pas
+    const choisir = (k) => { fige = true; arreter(); frise.classList.add('est-fige'); poser(k); };
+    etapes.forEach((li, k) => {
+      li.addEventListener('click', () => choisir(k));
+      const b = li.querySelector('button.fp-num');
+      if (b) b.addEventListener('focus', () => choisir(k));
+    });
+
+    // la boucle s'interrompt sous la souris, pour laisser lire
+    frise.addEventListener('mouseenter', arreter);
+    frise.addEventListener('mouseleave', demarrer);
+
+    if (reduit || !('IntersectionObserver' in window)) return;
+    // elle ne tourne que quand la frise est à l'écran : inutile d'animer
+    // une section que personne ne regarde
+    new IntersectionObserver((entrees) => {
+      entrees.forEach(e => { if (e.isIntersecting) { poser(0); demarrer(); } else arreter(); });
+    }, { threshold: 0.3 }).observe(frise);
+  })();
+
   // ---------- Page Prêt immobilier et page Conseils (27/11/2026) ----------
   (() => {
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
