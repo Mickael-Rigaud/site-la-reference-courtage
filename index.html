@@ -4823,12 +4823,14 @@
   .nr-lecteur.joue .nr-annees button.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #fff; transform-origin: left; animation: nr-duree var(--duree, 3s) linear both; }
   @keyframes nr-duree { from { transform: scaleX(0); } }
   /* --- comment ça se passe : la frise --- */
-  .nr-etapes-s { padding-block: clamp(56px, 7vw, 96px) 0; scroll-margin-top: 90px; }
+  .nr-etapes-s { --nr-et-fond: #E4F4F9; padding-block: clamp(56px, 7vw, 96px); scroll-margin-top: 90px; background: var(--nr-et-fond); }
+  .nr-ex-tete { grid-column: 1 / -1; margin-top: clamp(28px, 4vw, 48px); }
+  .nr-ex-tete .nr-titre { margin: 8px 0 0; }
   .nr-etapes { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; position: relative; }
   .nr-etapes::before, .nr-etapes::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 25px; height: 3px; border-radius: 3px; background: var(--line-strong); }
   .nr-etapes::after { background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; transition: transform 2s cubic-bezier(.6,0,.3,1) .3s; }
   .nr-etapes li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; transition: opacity .6s calc(.3s + var(--i) * .5s), transform .6s calc(.3s + var(--i) * .5s); }
-  .nr-et-n { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--display); font-weight: 700; font-size: 21px; box-shadow: 0 0 0 6px var(--ground); transition: transform .5s cubic-bezier(.3,1.6,.5,1) calc(.3s + var(--i) * .5s); }
+  .nr-et-n { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--display); font-weight: 700; font-size: 21px; box-shadow: 0 0 0 6px var(--nr-et-fond, var(--ground)); transition: transform .5s cubic-bezier(.3,1.6,.5,1) calc(.3s + var(--i) * .5s); }
   .nr-et-n::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
   .nr-etapes.vu .nr-et-n::after { animation: nr-onde 3.2s ease-out calc(2.6s + var(--i) * .8s) infinite; }
   @keyframes nr-onde { 0% { transform: scale(1); opacity: .7; } 40%, 100% { transform: scale(1.7); opacity: 0; } }
@@ -8361,6 +8363,10 @@
           </div>
           <div class="nr-res"><b id="nr-r">10&nbsp;800&nbsp;€</b><span>par an, en plus de vos propres dossiers</span></div>
         </div>
+      <div class="nr-ex-tete">
+        <span class="eyebrow">Un exemple concret</span>
+        <h3 class="nr-titre">Et sur cinq ans, <em>à quoi ça peut ressembler&nbsp;?</em></h3>
+      </div>
       <div class="nr-lecteur nr-vu" id="nr-lecteur">
         <div class="nr-lect-g">
         <h3>Votre organisation, année après année</h3>
