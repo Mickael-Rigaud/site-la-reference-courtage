@@ -127,9 +127,13 @@ export function questions() {
       q: 'Dans quel secteur ?',
       opts: SECTEURS },
 
+    /* Après un rendez-vous (`__rdv`, posé par vue.js) : les coordonnées
+       sont déjà connues, l'écran ne demande plus que la société. */
     { id: 'identite', sec: SEC.COORD, type: 'identite',
-      q: 'Où vous envoyer votre simulation ?',
-      hint: 'Mickael Rigaud vous rappelle sous 48 h ouvrées pour affiner les chiffres avec vous.' },
+      q: (d) => (d.__rdv ? 'Votre société' : 'Où vous envoyer votre simulation ?'),
+      hint: (d) => (d.__rdv
+        ? 'Vos coordonnées sont déjà enregistrées avec votre rendez-vous.'
+        : 'Mickael Rigaud vous rappelle sous 48 h ouvrées pour affiner les chiffres avec vous.') },
 
     { id: 'resultat', type: 'resultat' },
   ];

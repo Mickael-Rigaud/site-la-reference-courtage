@@ -19,6 +19,50 @@ const $ = (s) => document.querySelector(s);
 const R = {};              // les réponses, au fil du parcours
 let pas = 0;               // où l'on en est dans la liste visible
 
+/* =====================================================================
+   LA SUITE D'UNE PRISE DE RENDEZ-VOUS (30/11/2026, demande de Mickael :
+   un rendez-vous « Financement professionnel » se complète avec CE
+   simulateur, plus avec le questionnaire générique).
+
+   ⚠ MÊME CLÉ, MÊME FORME QUE LES SIMULATEURS IMMOBILIER ET REGROUPEMENT.
+   `lrc-preparation` est écrite par la page de rendez-vous ET par
+   `/preparer/` (le lien du mail). Une seconde clé aurait donné deux
+   chemins qui dérivent.
+
+   ⚠ LES COORDONNÉES SONT REPRISES, LA SOCIÉTÉ NON. Le formulaire de
+   rendez-vous ne demande ni la société ni le SIRET : l'écran des
+   coordonnées reste donc, réduit à ces deux champs.
+
+   ⚠ `prepa` PART AVEC LA SIMULATION. C'est lui qui fait rattacher l'étude
+   au dossier du rendez-vous (`fn_dossier_courtage_ouvert`, deux heures) ;
+   sans lui, le CRM ouvre un second dossier « Financement pro » à côté du
+   « Rendez-vous ». Il vaut aussi quand le stockage est refusé
+   (navigation privée) : le visiteur ressaisit alors son e-mail, et le
+   serveur retrouve quand même le dossier par cette adresse.
+   ===================================================================== */
+const PREPA_URL = (() => {
+  try { return new URLSearchParams(location.search).get('prepa') === '1'; } catch (e) { return false; }
+})();
+const PREPARATION = (() => {
+  try {
+    const brut = sessionStorage.getItem('lrc-preparation');
+    const o = brut ? JSON.parse(brut) : null;
+    return (o && typeof o === 'object') ? o : null;
+  } catch (e) { return null; }
+})();
+const texte = (v) => (v === undefined || v === null) ? '' : String(v).trim();
+if (PREPARATION && texte(PREPARATION.email)) {
+  R.prenom = texte(PREPARATION.prenom);
+  R.nom = texte(PREPARATION.nom);
+  R.email = texte(PREPARATION.email);
+  R.telephone = texte(PREPARATION.telephone);
+  /* Le consentement a été exigé par le formulaire de rendez-vous ; on le
+     reprend, seulement quand une adresse prouve qu'il est allé au bout. */
+  R.consent = true;
+  R.__rdv = true;                       // lu par parcours.js et l'écran des coordonnées
+  R.__quand = texte(PREPARATION.quand);
+}
+
 /* ------------------------------------------------------------------ */
 /* Mise en forme — mêmes règles que le regroupement                    */
 /* ------------------------------------------------------------------ */
@@ -185,12 +229,21 @@ function ecranIdentite() {
     <input class="in" id="id-${cle}" data-id="${cle}" type="${type}" autocomplete="${ac}"
            value="${R[cle] == null ? '' : esc(R[cle])}">
   </div>`;
-  return `<div class="rg-duo">
+  /* Après un rendez-vous : les coordonnées et l'accord sont déjà donnés,
+     il ne reste que la société et son SIRET. */
+  const coordonnees = R.__rdv ? '' : `<div class="rg-duo">
       ${champ('prenom', 'Prénom', 'text', 'given-name')}
       ${champ('nom', 'Nom', 'text', 'family-name')}
       ${champ('email', 'E-mail', 'email', 'email')}
       ${champ('telephone', 'Téléphone', 'tel', 'tel')}
-    </div>
+    </div>`;
+  const accord = R.__rdv ? '' : `<div class="field">
+      <label class="lab" style="display:flex;gap:10px;align-items:flex-start;font-weight:500">
+        <input type="checkbox" id="rgpd" style="margin-top:3px" ${R.consent ? 'checked' : ''}>
+        <span>J’accepte que mes réponses soient utilisées pour étudier mon projet et me recontacter. Elles ne sont ni vendues ni cédées.</span>
+      </label>
+    </div>`;
+  return `${coordonnees}
     <!-- La société et son SIRET (30/11/2026, Élodie : « je veux aussi
          demander le siret de l'entreprise qui demande le prêt avec la
          société »). Une entreprise en création n'a pas encore de SIRET :
@@ -203,12 +256,20 @@ function ecranIdentite() {
                placeholder="123 456 789 00012" maxlength="17" value="${R.siret ? esc(siretLisible(R.siret)) : ''}">
       </div>
     </div>
-    <div class="field">
-      <label class="lab" style="display:flex;gap:10px;align-items:flex-start;font-weight:500">
-        <input type="checkbox" id="rgpd" style="margin-top:3px" ${R.consent ? 'checked' : ''}>
-        <span>J’accepte que mes réponses soient utilisées pour étudier mon projet et me recontacter. Elles ne sont ni vendues ni cédées.</span>
-      </label>
-    </div>`;
+    ${accord}`;
+}
+
+/* Le rappel du rendez-vous, en tête de chaque écran : sans lui, le
+   simulateur qui s'ouvre à la place de la confirmation se lirait comme
+   une étape obligatoire de plus. Même texte que le regroupement. */
+function rappelRdvHtml() {
+  if (!R.__rdv) return '';
+  const quand = texte(R.__quand);
+  return `<div class="rg-rdv">
+    <span class="rg-rdv-coche" aria-hidden="true">&#10003;</span>
+    <span><b>Votre demande de rendez-vous est enregistrée${quand ? ' pour le ' + esc(quand) : ''}.</b>
+    Ces questions servent à préparer l’échange : Mickael Rigaud arrive avec des chiffres plutôt qu’avec des questions.</span>
+  </div>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -451,6 +512,8 @@ function envoyerAuCrm(s, choisi, couleur) {
       consent: R.consent === true,
       consent_text: 'J’accepte que mes réponses soient utilisées pour étudier mon projet et me recontacter. Elles ne sont ni vendues ni cédées.',
       source_url: location.href,
+      /* Rattache l'étude au dossier du rendez-vous (voir en tête). */
+      prepa: PREPA_URL || R.__rdv === true,
     }),
   }).catch(() => { /* pas de nouvel essai : la requête a pu passer, un doublon serait pire */ });
 }
@@ -526,7 +589,7 @@ function peindre() {
 
   const intitule = val(q.q);
   const hint = val(q.hint);
-  $('#stage').innerHTML = (R.__correction && q.type !== 'resultat'
+  $('#stage').innerHTML = rappelRdvHtml() + (R.__correction && q.type !== 'resultat'
       ? '<button type="button" class="rg-vers-resultat" data-vers-resultat="1">Revoir mon résultat &rarr;</button>' : '')
     + (intitule ? `<h2>${esc(intitule)}</h2>` : '')
     + (hint ? `<div class="hint">${esc(hint)}</div>` : '')
@@ -550,15 +613,17 @@ function manque(q) {
   if (q.type === 'montant' && !(Number(R.montant) > 0)) return 'Indiquez le prix du projet pour continuer.';
   if (q.type === 'apport' && R.apport == null) return 'Indiquez votre apport, ou choisissez « Aucun ».';
   if (q.type === 'apport' && Number(R.apport) > Number(R.montant) + (Number(R.frais) || 0)) return 'L’apport dépasse le besoin total : vérifiez le montant.';
-  if (q.type === 'identite') {
+  if (q.type === 'identite' && !R.__rdv) {
     if (!String(R.prenom || '').trim()) return 'Indiquez votre prénom.';
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(R.email || '').trim())) return 'Indiquez une adresse e-mail valide.';
     if (String(R.telephone || '').replace(/\D/g, '').length < 9) return 'Indiquez un numéro de téléphone.';
+    if (!R.consent) return 'Cochez la case d’accord pour recevoir votre simulation.';
+  }
+  if (q.type === 'identite') {
     if (!String(R.societe || '').trim()) return 'Indiquez le nom de votre société.';
     const siret = String(R.siret || '');
     if (R.statut !== 'creation' && !siret) return 'Indiquez le SIRET de votre société.';
     if (siret && siret.length !== 14) return 'Le SIRET compte 14 chiffres.';
-    if (!R.consent) return 'Cochez la case d’accord pour recevoir votre simulation.';
   }
   return '';
 }
