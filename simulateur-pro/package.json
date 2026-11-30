@@ -1,0 +1,5 @@
+{
+  "type": "module",
+  "private": true,
+  "description": "Simulateur de pret professionnel de La Reference Courtage. `type: module` parce que moteur.js et les fichiers qui suivront sont des modules ES. Node 22 et au-dela devine le module au mot-cle `export` et s'en passe, mais pas les versions anterieures ni tous les outils : la ligne reste, comme dans simulateur-regroupement/."
+}

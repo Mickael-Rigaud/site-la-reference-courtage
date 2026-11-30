@@ -461,14 +461,15 @@ ecrire('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SI
 # prend ensuite la place de la page générée.
 #
 # ⚠ ON N'INSCRIT ICI QUE CE QUI EST EN LIGNE. Déclarer une adresse qui rend 404
-# est remonté comme une erreur par la Search Console : `/simulateur-pro/` ne
-# s'ajoutera que le jour de sa mise en ligne.
+# est remonté comme une erreur par la Search Console. `/simulateur-pro/` y est
+# entré le 30/11/2026, le jour de sa mise en ligne.
 #
 # `/preparer/` reste volontairement dehors : elle ne s'ouvre qu'avec un jeton
 # personnel envoyé par mail, la proposer à l'indexation exposerait une page
 # privée pour rien.
 POSEES_A_PART = [
     ('/simulateur-regroupement/', '0.8'),
+    ('/simulateur-pro/', '0.8'),
 ]
 
 urls = []
@@ -595,6 +596,35 @@ if os.path.isdir(SIMU_RG):
 else:
     print('⚠ simulateur-regroupement/site absent : lancer '
           'simulateur-regroupement/faire-regroupement.py')
+
+# ---------------------------------------------------------------------
+# Le simulateur de prêt professionnel (30/11/2026) : même pose que le
+# regroupement. ⚠ `simulateur-pro/faire-pro.py` DOIT ÊTRE PASSÉ AVANT, et
+# lui-même a besoin des `site/` du simulateur immobilier et du regroupement,
+# dont il emprunte les feuilles de style.
+SIMU_PRO = os.path.join(ICI, 'simulateur-pro', 'site')
+if os.path.isdir(SIMU_PRO):
+    cible_pro = os.path.join(DST, 'simulateur-pro')
+    titre_pro = 'Simulateur de financement professionnel — La Référence Courtage'
+    desc_pro = ("Murs professionnels, reprise d’entreprise, matériel : estimez la "
+                "mensualité, le coût du crédit et l’apport attendu de votre projet. "
+                "Étude sans engagement, aucun honoraire avant le déblocage des fonds.")
+    shutil.rmtree(cible_pro, ignore_errors=True)
+    shutil.copytree(SIMU_PRO, cible_pro)
+    page_pro = io.open(os.path.join(cible_pro, 'index.html'), encoding='utf-8').read()
+    tete_pro = '\n'.join([
+        '<link rel="canonical" href="%s/simulateur-pro/">' % SITE,
+        '<meta property="og:title" content="%s">' % titre_pro.replace('"', '&quot;'),
+        '<meta property="og:description" content="%s">' % desc_pro.replace('"', '&quot;'),
+        '<meta property="og:url" content="%s/simulateur-pro/">' % SITE,
+        '<meta property="og:type" content="website">',
+    ])
+    page_pro = page_pro.replace('</title>', '</title>\n' + tete_pro, 1)
+    io.open(os.path.join(cible_pro, 'index.html'), 'w',
+            encoding='utf-8', newline='\n').write(page_pro)
+    print('simulateur pro posé dans /simulateur-pro/')
+else:
+    print('⚠ simulateur-pro/site absent : lancer simulateur-pro/faire-pro.py')
 
 # ---------------------------------------------------------------------
 print('site généré dans', DST)
