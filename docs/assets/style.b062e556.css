@@ -4618,7 +4618,7 @@
 
   /* ===== 2. le parrainage ===== */
   .nr-remu { padding-block: clamp(56px, 7vw, 96px); background: var(--ground-3); }
-  .nr-remu-grille { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 18px; margin-top: 32px; align-items: stretch; }
+  .nr-remu-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 32px; align-items: stretch; }
   .nr-col { display: grid; gap: 18px; min-width: 0; }
   .nr-bloc { border-radius: 22px; padding: 24px; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 48px -36px rgba(var(--shade),.5); min-width: 0; }
   .nr-bloc h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0 14px; }
@@ -4632,17 +4632,18 @@
   :root.reveal nr-niveaux:not(.vu) i { transform: scaleX(0); }
   .nr-sponsor { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--sea-soft); color: var(--sea-ink); font-size: 14.5px; line-height: 1.5; }
   .nr-sponsor b { font-family: var(--display); font-size: 20px; }
-  .nr-calc label { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; color: var(--ink-2); margin-top: 12px; }
+  .nr-calc label { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; color: var(--ink-2); margin-top: 16px; }
   .nr-calc output { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .nr-calc input[type="range"] { width: 100%; accent-color: var(--accent); }
-  .nr-calc label.nr-coche { justify-content: flex-start; align-items: center; gap: 8px; }
   .nr-res { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
   .nr-res b { font-family: var(--display); font-size: clamp(40px, 4.6vw, 58px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
   .nr-res span { font-size: 14px; color: var(--ink-2); }
   /* le lecteur sur 5 ans */
-  .nr-lecteur { border-radius: 22px; padding: 26px; background: radial-gradient(ellipse at 80% 0%, #24597A, #15384E 55%, #0B2333); color: #fff; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .nr-lecteur { grid-column: 1 / -1; border-radius: 22px; padding: clamp(24px, 3vw, 36px); background: radial-gradient(ellipse at 80% 0%, #24597A, #15384E 55%, #0B2333); color: #fff; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 22px 44px; min-width: 0; }
+  .nr-lect-g { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .nr-lect-g .nr-total { margin-top: auto; }
   .nr-lecteur h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0; color: #fff; }
-  .nr-lecteur > p { margin: 0; color: rgba(255,255,255,.7); font-size: 14px; }
+  .nr-lect-g > p { margin: 0; color: rgba(255,255,255,.7); font-size: 14px; }
   /* ⚠ LE LECTEUR, REVU LE 30/11 (Élodie : « on a du mal à comprendre dans un
      premier temps », et du vide en haut et en bas). Années en toutes
      lettres, une rangée par niveau AVEC SON MONTANT, et des rangées qui
@@ -4668,7 +4669,27 @@
   .nr-total b { font-family: var(--display); font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.04em; color: var(--accent-2); font-variant-numeric: lining-nums tabular-nums; }
   .nr-total span { font-size: 14px; color: rgba(255,255,255,.75); }
   .nr-avert { margin: 0; font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.5; }
-  @media (max-width: 900px) { .nr-remu-grille { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .nr-remu-grille, .nr-lecteur { grid-template-columns: 1fr; } }
+  /* --- le calculateur par niveau --- */
+  .nr-calc-aide { margin: -6px 0 12px; font-size: 14px; color: var(--ink-2); }
+  .nr-pas-l { display: grid; gap: 6px; }
+  .nr-pas { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; align-items: center; gap: 12px; padding: 7px 10px 7px 14px; border-radius: 14px; background: var(--ground-3); transition: background .25s, opacity .25s; }
+  .nr-pas.zero { opacity: .55; }
+  .nr-pas.parrain { background: var(--sea-soft); }
+  .nr-pas-n { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .nr-pas-n small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .nr-pas-c { display: flex; align-items: center; gap: 4px; }
+  .nr-pas-c button { appearance: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: 700 18px/1 var(--sans); cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s, transform .15s; }
+  .nr-pas-c button:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .nr-pas-c button:active:not(:disabled) { transform: scale(.9); }
+  .nr-pas-c button:disabled { opacity: .35; cursor: default; }
+  .nr-pas-c output { min-width: 28px; text-align: center; font-family: var(--display); font-size: 19px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .nr-pas > b { text-align: right; font-family: var(--display); font-size: 17px; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nr-pas.parrain > b { color: var(--sea-ink); }
+  .nr-pas.bump > b { animation: nr-bump .35s ease; }
+  @keyframes nr-bump { 50% { transform: scale(1.18); } }
+  @media (max-width: 420px) { .nr-pas { grid-template-columns: minmax(0, 1fr) auto; } .nr-pas > b { grid-column: 1 / -1; text-align: left; margin-top: -4px; } }
+  @media (prefers-reduced-motion: reduce) { .nr-pas.bump > b { animation: none; } }
 
   /* ===== 3. mentoring A : la conversation ===== */
   .nr-mA { padding-block: clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--ground-2), #FBE9D2); }

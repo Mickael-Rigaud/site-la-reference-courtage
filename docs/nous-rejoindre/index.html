@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.a2c3cc3b.css">
+<link rel="stylesheet" href="/assets/style.b062e556.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -127,24 +127,34 @@
     <div><span class="eyebrow">Le parrainage</span>
     <h2 class="nr-titre">Votre réussite, <em>et celle des courtiers que vous accompagnez</em>.</h2>
     <p class="nr-intro">En plus de la commission sur vos propres dossiers, Pretto Galaxie verse une rémunération collective sur la production des courtiers que vous accompagnez comme mentor, qu’ils soient venus par vous, par une recommandation ou par le réseau. Elle est prise sur la part de Pretto Galaxie : vos filleuls ne gagnent pas un euro de moins.</p></div>
+    <!-- ⚠ MISE EN PAGE DU 30/11/2026 (Élodie) : les cinq niveaux et le
+         calculateur côte à côte, le lecteur sur 5 ans en dessous, sur toute la
+         largeur. Le calculateur compte les courtiers NIVEAU PAR NIVEAU ; le
+         parrainage (+ 1 %) ne porte que sur les filleuls du niveau 1 venus par
+         vous, d'où un plafond égal au nombre du niveau 1. -->
     <div class="nr-remu-grille">
-      <div class="nr-col">
         <div class="nr-bloc">
           <h3>Cinq niveaux, calculés sur la production</h3>
           <ul class="nr-niveaux nr-vu"><li style="--l:0"><span class="nr-niv">Niveau 1</span><span class="nr-qui">Vos filleuls directs</span><b>5 %</b><i style="--w:100%"></i></li><li style="--l:1"><span class="nr-niv">Niveau 2</span><span class="nr-qui">Leurs filleuls</span><b>4 %</b><i style="--w:80%"></i></li><li style="--l:2"><span class="nr-niv">Niveau 3</span><span class="nr-qui">Le niveau suivant</span><b>2 %</b><i style="--w:40%"></i></li><li style="--l:3"><span class="nr-niv">Niveau 4</span><span class="nr-qui">Le niveau suivant</span><b>1 %</b><i style="--w:20%"></i></li><li style="--l:4"><span class="nr-niv">Niveau 5</span><span class="nr-qui">Le niveau suivant</span><b>0,5 %</b><i style="--w:10%"></i></li></ul>
           <p class="nr-sponsor"><b>+ 1&nbsp;% à vie</b> en plus, seulement pour les courtiers que vous avez fait venir vous-même&nbsp;: c’est le parrainage. Un filleul arrivé par le réseau ou sur recommandation, vous l’accompagnez au niveau&nbsp;1, sans ce 1&nbsp;%.</p>
         </div>
         <div class="nr-bloc nr-calc">
-          <h3>Calculez votre niveau 1</h3>
-          <label for="nr-n">Filleuls que vous accompagnez (niveau 1) <output id="nr-n-v">2</output></label>
-          <input type="range" id="nr-n" min="1" max="10" value="2">
+          <h3>Calculez votre rémunération</h3>
+          <p class="nr-calc-aide">Combien de courtiers accompagnez-vous à chaque niveau&nbsp;?</p>
+          <div class="nr-pas-l">
+            <div class="nr-pas"><span class="nr-pas-n">Niveau 1<small>5 %</small></span><div class="nr-pas-c"><button type="button" data-niv="0" data-d="-1" aria-label="Un de moins : Niveau 1">−</button><output id="nr-c0">2</output><button type="button" data-niv="0" data-d="1" aria-label="Un de plus : Niveau 1">+</button></div><b id="nr-m0">6&nbsp;000&nbsp;€</b></div>
+            <div class="nr-pas"><span class="nr-pas-n">Niveau 2<small>4 %</small></span><div class="nr-pas-c"><button type="button" data-niv="1" data-d="-1" aria-label="Un de moins : Niveau 2">−</button><output id="nr-c1">2</output><button type="button" data-niv="1" data-d="1" aria-label="Un de plus : Niveau 2">+</button></div><b id="nr-m1">4&nbsp;800&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 3<small>2 %</small></span><div class="nr-pas-c"><button type="button" data-niv="2" data-d="-1" aria-label="Un de moins : Niveau 3">−</button><output id="nr-c2">0</output><button type="button" data-niv="2" data-d="1" aria-label="Un de plus : Niveau 3">+</button></div><b id="nr-m2">0&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 4<small>1 %</small></span><div class="nr-pas-c"><button type="button" data-niv="3" data-d="-1" aria-label="Un de moins : Niveau 4">−</button><output id="nr-c3">0</output><button type="button" data-niv="3" data-d="1" aria-label="Un de plus : Niveau 4">+</button></div><b id="nr-m3">0&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 5<small>0,5 %</small></span><div class="nr-pas-c"><button type="button" data-niv="4" data-d="-1" aria-label="Un de moins : Niveau 5">−</button><output id="nr-c4">0</output><button type="button" data-niv="4" data-d="1" aria-label="Un de plus : Niveau 5">+</button></div><b id="nr-m4">0&nbsp;€</b></div>
+            <div class="nr-pas parrain"><span class="nr-pas-n">Dont venus par vous<small>+ 1&nbsp;% de parrainage</small></span><div class="nr-pas-c"><button type="button" data-niv="p" data-d="-1" aria-label="Un de moins : Dont venus par vous">−</button><output id="nr-cp">2</output><button type="button" data-niv="p" data-d="1" aria-label="Un de plus : Dont venus par vous">+</button></div><b id="nr-mp">1&nbsp;200&nbsp;€</b></div>
+          </div>
           <label for="nr-p">Production annuelle de chacun <output id="nr-p-v">60&nbsp;000&nbsp;€</output></label>
           <input type="range" id="nr-p" min="20000" max="150000" step="5000" value="60000">
-          <label class="nr-coche"><input type="checkbox" id="nr-s" checked> Vous les avez fait venir vous-même (+ 1&nbsp;% de parrainage)</label>
-          <div class="nr-res"><b id="nr-r">7&nbsp;200&nbsp;€</b><span>par an, au seul niveau 1</span></div>
+          <div class="nr-res"><b id="nr-r">12&nbsp;000&nbsp;€</b><span>par an, en plus de vos propres dossiers</span></div>
         </div>
-      </div>
       <div class="nr-lecteur nr-vu" id="nr-lecteur">
+        <div class="nr-lect-g">
         <h3>Votre organisation, année après année</h3>
         <p>Le scénario prudent publié par Pretto Galaxie : chaque courtier produit 60&nbsp;000&nbsp;€ par an ; vous faites venir vous-même trois filleuls, puis votre organisation grandit sans recrutement massif.</p>
         <div class="nr-annees" role="group" aria-label="Choisir l’année">
@@ -152,9 +162,10 @@
           <button type="button" class="nr-play" id="nr-play" aria-label="Rejouer les cinq années">▶</button>
         </div>
         <p class="nr-recit" id="nr-recit" aria-live="polite"><b>Année 5</b> Cinq niveaux et 27 courtiers dans votre organisation.</p>
-        <div class="nr-org" id="nr-org"></div>
         <div class="nr-total"><b id="nr-tot">3&nbsp;600&nbsp;€</b><span id="nr-tot-l">par an · 1 courtier dans votre organisation</span></div>
         <p class="nr-avert">Scénario publié par Pretto Galaxie, pas une promesse : tout dépend de la production de chacun, du rythme de développement et de l’implication du mentor. La rémunération collective est assurée les 12 premiers mois, puis suppose une production personnelle d’au moins 20&nbsp;000&nbsp;€&nbsp;HT par an.</p>
+        </div>
+        <div class="nr-org" id="nr-org"></div>
       </div>
     </div>
   </div>
@@ -293,6 +304,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.929e439f.js" defer></script>
+<script src="/assets/site.e140f86a.js" defer></script>
 </body>
 </html>

@@ -437,17 +437,38 @@
       requestAnimationFrame(pas);
       setTimeout(() => { el.textContent = fmt.format(a) + suffixe; }, ms + 300);
     };
-    // le calculateur du niveau 1 : 5 % pour le mentor, + 1 % de parrainage
-    // seulement si les filleuls sont venus par vous (barème Pretto Galaxie)
-    let dernier = 7200;
+    // le calculateur : un nombre de courtiers par niveau (barème Pretto
+    // Galaxie 5 / 4 / 2 / 1 / 0,5 %), plus 1 % de parrainage sur les seuls
+    // filleuls du niveau 1 venus par vous, donc jamais plus que le niveau 1
+    const NB = [2, 2, 0, 0, 0], MAXI = [12, 60, 60, 60, 60], TX = [0.05, 0.04, 0.02, 0.01, 0.005];
+    let par = 2, dernier = 12000;
+    const euros = (v) => fmt.format(v) + ' €';
     const calc = () => {
-      const n = +$('nr-n').value, p = +$('nr-p').value, s = $('nr-s').checked;
-      $('nr-n-v').textContent = n;
-      $('nr-p-v').textContent = fmt.format(p) + ' €';
-      const v = Math.round(n * p * (0.05 + (s ? 0.01 : 0)));
-      compte($('nr-r'), dernier, v, 450, ' €'); dernier = v;
+      const p = +$('nr-p').value;
+      $('nr-p-v').textContent = euros(p);
+      par = Math.min(par, NB[0]);
+      let tot = 0;
+      NB.forEach((n, i) => {
+        const m = Math.round(n * p * TX[i]); tot += m;
+        $('nr-c' + i).textContent = n; $('nr-m' + i).textContent = euros(m);
+        $('nr-m' + i).parentElement.classList.toggle('zero', !n);
+      });
+      const mp = Math.round(par * p * 0.01); tot += mp;
+      $('nr-cp').textContent = par; $('nr-mp').textContent = euros(mp);
+      document.querySelectorAll('.nr-calc [data-niv]').forEach((b) => {
+        const k = b.dataset.niv, v = k === 'p' ? par : NB[k], max = k === 'p' ? NB[0] : MAXI[k];
+        b.disabled = +b.dataset.d < 0 ? v <= 0 : v >= max;
+      });
+      compte($('nr-r'), dernier, tot, 450, ' €'); dernier = tot;
     };
-    ['nr-n', 'nr-p', 'nr-s'].forEach((k) => $(k).addEventListener('input', calc));
+    document.querySelectorAll('.nr-calc [data-niv]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.niv, d = +b.dataset.d;
+      if (k === 'p') par = Math.max(0, Math.min(NB[0], par + d));
+      else NB[k] = Math.max(0, Math.min(MAXI[k], NB[k] + d));
+      calc();
+      const l = b.closest('.nr-pas'); l.classList.remove('bump'); void l.offsetWidth; l.classList.add('bump');
+    }));
+    $('nr-p').addEventListener('input', calc);
     // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
     const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
     const TOT = [3600, 12000, 24000, 34200, 40500];
