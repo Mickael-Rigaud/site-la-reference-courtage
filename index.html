@@ -3671,7 +3671,11 @@
      Les quatre premières sont des projets de client ; « Rejoindre l'équipe »
      n'en est pas un, et la ligne entière le dit sans qu'on ait à l'écrire. */
   .rdv-projets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .rdv-projets .rdv-projet:last-child { grid-column: 1 / -1; }
+  /* ⚠ PLUS DE TUILE EN PLEINE LARGEUR depuis qu'il y en a six (30/11/2026) :
+     les quatre projets de client occupent deux rangées, et « Rejoindre
+     l'équipe » et « Devenir partenaire » se retrouvent côte à côte sur la
+     troisième — les deux façons de travailler AVEC l'agence plutôt que de lui
+     demander un financement. La grille le dit sans qu'on ait à l'écrire. */
   .rdv-projet {
     text-align: left;
     display: flex;
@@ -3931,8 +3935,9 @@
   /* ⚠ CACHÉ PAR DÉFAUT, ET C'EST LE FORMULAIRE QUI DÉCIDE. `display: none`
      retire aussi du parcours au clavier, ce qu'un `opacity: 0` ne ferait pas :
      un champ invisible mais tabulable est pire qu'un champ absent. */
-  .rdv-form .pour-candidat { display: none; }
+  .rdv-form .pour-candidat, .rdv-form .pour-partenaire { display: none; }
   .rdv-form.est-candidature .pour-candidat { display: flex; }
+  .rdv-form.est-partenariat .pour-partenaire { display: flex; }
   .rdv-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .rdv-status { font-size: 13.5px; font-weight: 600; color: var(--sea-ink); min-height: 18px; }
 
@@ -8328,6 +8333,10 @@
                 <button type="button" class="rdv-projet" data-projet="Regroupement de crédits" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3 5.5h3.4c2.8 0 2.8 6.5 5.6 6.5"/><path d="M3.3 18.5h3.4c2.8 0 2.8-6.5 5.6-6.5"/><line x1="12.3" y1="12" x2="19.8" y2="12"/><polyline points="17 9.2 19.8 12 17 14.8"/></svg></span><span class="p-nom">Regroupement de crédits</span></button>
                 <button type="button" class="rdv-projet" data-projet="Prêt professionnel" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7.4" width="17.6" height="12.9" rx="2.1"/><path d="M9.1 7.4V5.9a1.9 1.9 0 0 1 1.9-1.9h2a1.9 1.9 0 0 1 1.9 1.9v1.5"/><line x1="3.2" y1="12.9" x2="20.8" y2="12.9"/></svg></span><span class="p-nom">Prêt professionnel</span></button>
                 <button type="button" class="rdv-projet" data-projet="Rejoindre l’équipe" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 20.4v-1.9a3.8 3.8 0 0 0-3.8-3.8H7.4a3.8 3.8 0 0 0-3.8 3.8v1.9"/><circle cx="9.2" cy="7.4" r="3.1"/><path d="M20.4 20.4v-1.9a3.8 3.8 0 0 0-2.9-3.7"/><path d="M15.6 4.4a3.8 3.8 0 0 1 0 5.9"/></svg></span><span class="p-nom">Rejoindre l’équipe</span></button>
+                <!-- ⚠ UN PONT, ET CE N'EST PAS un ornement : la page Partenariat
+                     s'ouvre sur « le pont » depuis sa refonte du 30/11. La tuile
+                     porte l'image de la page d'où vient le visiteur. -->
+                <button type="button" class="rdv-projet" data-projet="Devenir partenaire" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.4c0-5 4-8.6 9-8.6s9 3.6 9 8.6"/><line x1="3" y1="16.4" x2="3" y2="20.6"/><line x1="21" y1="16.4" x2="21" y2="20.6"/><line x1="12" y1="7.8" x2="12" y2="20.6"/><line x1="7.4" y1="10.4" x2="7.4" y2="20.6"/><line x1="16.6" y1="10.4" x2="16.6" y2="20.6"/></svg></span><span class="p-nom">Devenir partenaire</span></button>
               </div>
             </div>
             <!-- ⚠ LE PROJET SE DEMANDE AVANT LE MONTANT (25/11/2026,
@@ -8358,6 +8367,27 @@
                 <button type="button" class="rdv-pastille" data-choix="Mandataire indépendant" aria-pressed="false">Mandataire indépendant</button>
                 <button type="button" class="rdv-pastille" data-choix="Autre" aria-pressed="false">Autre</button>
               </div>
+            </div>
+            <!-- ⚠ CES DEUX CHAMPS SONT CEUX DE L'ANCIEN FORMULAIRE
+                 « Devenir partenaire », repris mot pour mot. Les six activités
+                 existent déjà dans les fiches du répertoire des apporteurs, et
+                 `partenaire-courtage` attend toujours un `cabinet`. En inventer
+                 d'autres aurait créé deux vocabulaires pour une seule liste. -->
+            <div class="form-field pour-partenaire">
+              <span class="form-pseudo-label" id="r-activite-label">Votre activité</span>
+              <p class="rdv-aide">C'est elle qui dit quel genre de dossiers vous nous adresseriez.</p>
+              <div class="rdv-choix" id="r-activite" role="group" aria-labelledby="r-activite-label">
+                <button type="button" class="rdv-pastille" data-choix="Agent immobilier" aria-pressed="false">Agent immobilier</button>
+                <button type="button" class="rdv-pastille" data-choix="Professionnel du bâtiment" aria-pressed="false">Professionnel du bâtiment</button>
+                <button type="button" class="rdv-pastille" data-choix="Conseil en gestion de patrimoine" aria-pressed="false">Conseil en gestion de patrimoine</button>
+                <button type="button" class="rdv-pastille" data-choix="Expert-comptable" aria-pressed="false">Expert-comptable</button>
+                <button type="button" class="rdv-pastille" data-choix="Notaire" aria-pressed="false">Notaire</button>
+                <button type="button" class="rdv-pastille" data-choix="Autre activité" aria-pressed="false">Autre activité</button>
+              </div>
+            </div>
+            <div class="form-field pour-partenaire">
+              <label for="r-cabinet">Votre cabinet ou votre enseigne (facultatif)</label>
+              <input type="text" id="r-cabinet" autocomplete="organization" placeholder="Agence du Port, Nice">
             </div>
             <div class="form-field pour-candidat">
               <span class="form-pseudo-label" id="r-experience-label">Votre expérience du courtage</span>
@@ -10404,6 +10434,7 @@
        ne peut plus atteindre — et un commentaire qui l’explique est publié
        tel quel dans le source de la page. */
     const MONTANT_SELON_PROJET = [
+      [/partena/i,                null,                  null],
       [/rejoindre/i,               null,                  null],
       [/regroupement/i,            null,                  null],
       [/assurance/i,               'Capital assuré',      '250 000 €'],
@@ -10426,6 +10457,9 @@
        égalité stricte ferait silencieusement retomber les candidatures dans la
        file des emprunteurs. */
     const estCandidature = (p) => /rejoindre/i.test(String(p || ''));
+    /* ⚠ MÊME RADICAL QUE DANS LA TABLE D'AIGUILLAGE, et pour la même raison :
+       « Partenariat » ne contient pas « partenaire ». */
+    const estPartenaire = (p) => /partena/i.test(String(p || ''));
     const vuProjet = document.querySelector('#rs-projet .rs-val');
 
     projetEl.addEventListener('click', (ev) => {
@@ -10436,6 +10470,7 @@
       /* Le formulaire change de visage : les deux rangées de pastilles du
          candidat paraissent. Voir `.pour-candidat`. */
       form.classList.toggle('est-candidature', estCandidature(projetChoisi));
+      form.classList.toggle('est-partenariat', estPartenaire(projetChoisi));
       if (vuProjet) {
         vuProjet.textContent = projetChoisi;
         vuProjet.classList.remove('todo-val');
@@ -10445,7 +10480,7 @@
          deux fois la même chose au candidat. */
       const etiqMot = document.getElementById('r-mot-label');
       if (etiqMot) {
-        etiqMot.textContent = estCandidature(projetChoisi)
+        etiqMot.textContent = (estCandidature(projetChoisi) || estPartenaire(projetChoisi))
           ? 'Autre chose à nous dire ? (facultatif)'
           : 'Un mot sur votre situation (facultatif)';
       }
@@ -10457,7 +10492,7 @@
        sélectionne plutôt qu'écrire »). Deux rangées de pastilles remplaçent la
        zone de texte. Elles remplissent aussi ce que le CRM ne pouvait pas
        deviner d'un texte libre : confirmé ou reconversion. */
-    const groupesChoix = ['r-situation', 'r-experience'].map((id) => {
+    const groupesChoix = ['r-situation', 'r-experience', 'r-activite'].map((id) => {
       const groupe = document.getElementById(id);
       const etat = { groupe, valeur: '' };
       if (!groupe) return etat;
@@ -10472,6 +10507,7 @@
     });
     const choixSituation = () => groupesChoix[0].valeur;
     const choixExperience = () => groupesChoix[1].valeur;
+    const choixActivite = () => groupesChoix[2].valeur;
     const ligneMontant = document.getElementById('r-ligne-montant');
     const etiquetteMontant = document.querySelector('#r-champ-montant label');
 
@@ -10534,6 +10570,20 @@
          l'expérience, c'est les mettre sous les yeux de Mickael sans ajouter
          de plomberie. Le mot libre suit, s'il y en a un. */
       const motLibre = document.getElementById('r-mot').value.trim();
+      /* ⚠ L'ACTIVITÉ ET LE CABINET PARTENT EN CHAMPS, PAS DANS LA PHRASE.
+         Les composer dans `message` aurait obligé le serveur à les en
+         extraire, et le jour où l'étiquette change d'un mot l'extraction
+         rend vide : le partenaire serait enregistré sans métier, sans
+         erreur, avec une fiche d'apparence complète. `partenaire-courtage`
+         attend `activite` et `cabinet` tels quels.
+         ⚠ LA SITUATION ET L'EXPÉRIENCE D'UN CANDIDAT RESTENT DANS `message`,
+         et c'est voulu : la branche du CRM ne les relit pas, elle range la
+         chaîne entière dans un champ d'affichage. Le risque ci-dessus
+         n'existe pas là, et toucher à une branche déjà déployée pour un
+         gain nul serait un déploiement de plus sans raison. */
+      const activite = estPartenaire(projetChoisi) ? choixActivite() : '';
+      const cabinet = estPartenaire(projetChoisi)
+        ? ((document.getElementById('r-cabinet') || {}).value || '').trim() : '';
       const mot = estCandidature(projetChoisi)
         ? ['Situation : ' + (choixSituation() || 'non précisée'),
            'Expérience : ' + (choixExperience() || 'non précisée'),
@@ -10574,6 +10624,7 @@
             body: JSON.stringify({
               date: enISO(etat.jour), minutes: etat.heure, mode: etat.mode,
               nom, telephone: tel, email, projet, montant, ville, message: mot, piege,
+              activite, cabinet,
               consentement: traceConsentement(form),
             }),
           });
@@ -10667,6 +10718,12 @@
          de générer le site si elles divergent, parce qu'un commentaire
          comme celui-ci n'a jamais empêché personne. */
       const AIGUILLAGE = [
+        /* ⚠ `partena` ET PAS `partenaire` : la tuile s'appelle « Devenir
+           partenaire » mais la page s'appelle « Partenariat », et
+           « partenariat » NE CONTIENT PAS « partenaire ». Le radical couvre
+           les deux, pour le jour où quelqu'un renommera la tuile d'après la
+           page. */
+        ['partena', ''],
         ['rejoindre', ''],
         ['professionnel', '/simulateur-pro/?prepa=1'],
         ['regroupement', '/simulateur-regroupement/?prepa=1'],
@@ -10751,6 +10808,9 @@
         if (estCandidature(projetChoisi)) {
           if (!choixSituation()) return 'Indiquez votre situation aujourd’hui.';
           if (!choixExperience()) return 'Indiquez votre expérience du courtage.';
+        }
+        if (estPartenaire(projetChoisi) && !choixActivite()) {
+          return 'Indiquez votre activité.';
         }
         return '';
       }

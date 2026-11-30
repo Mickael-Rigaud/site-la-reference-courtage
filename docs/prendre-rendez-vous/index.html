@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.86704e68.css">
+<link rel="stylesheet" href="/assets/style.cfe87e4b.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -248,6 +248,10 @@
                 <button type="button" class="rdv-projet" data-projet="Regroupement de crédits" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3 5.5h3.4c2.8 0 2.8 6.5 5.6 6.5"/><path d="M3.3 18.5h3.4c2.8 0 2.8-6.5 5.6-6.5"/><line x1="12.3" y1="12" x2="19.8" y2="12"/><polyline points="17 9.2 19.8 12 17 14.8"/></svg></span><span class="p-nom">Regroupement de crédits</span></button>
                 <button type="button" class="rdv-projet" data-projet="Prêt professionnel" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7.4" width="17.6" height="12.9" rx="2.1"/><path d="M9.1 7.4V5.9a1.9 1.9 0 0 1 1.9-1.9h2a1.9 1.9 0 0 1 1.9 1.9v1.5"/><line x1="3.2" y1="12.9" x2="20.8" y2="12.9"/></svg></span><span class="p-nom">Prêt professionnel</span></button>
                 <button type="button" class="rdv-projet" data-projet="Rejoindre l’équipe" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 20.4v-1.9a3.8 3.8 0 0 0-3.8-3.8H7.4a3.8 3.8 0 0 0-3.8 3.8v1.9"/><circle cx="9.2" cy="7.4" r="3.1"/><path d="M20.4 20.4v-1.9a3.8 3.8 0 0 0-2.9-3.7"/><path d="M15.6 4.4a3.8 3.8 0 0 1 0 5.9"/></svg></span><span class="p-nom">Rejoindre l’équipe</span></button>
+                <!-- ⚠ UN PONT, ET CE N'EST PAS un ornement : la page Partenariat
+                     s'ouvre sur « le pont » depuis sa refonte du 30/11. La tuile
+                     porte l'image de la page d'où vient le visiteur. -->
+                <button type="button" class="rdv-projet" data-projet="Devenir partenaire" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.4c0-5 4-8.6 9-8.6s9 3.6 9 8.6"/><line x1="3" y1="16.4" x2="3" y2="20.6"/><line x1="21" y1="16.4" x2="21" y2="20.6"/><line x1="12" y1="7.8" x2="12" y2="20.6"/><line x1="7.4" y1="10.4" x2="7.4" y2="20.6"/><line x1="16.6" y1="10.4" x2="16.6" y2="20.6"/></svg></span><span class="p-nom">Devenir partenaire</span></button>
               </div>
             </div>
             <!-- ⚠ LE PROJET SE DEMANDE AVANT LE MONTANT (25/11/2026,
@@ -278,6 +282,27 @@
                 <button type="button" class="rdv-pastille" data-choix="Mandataire indépendant" aria-pressed="false">Mandataire indépendant</button>
                 <button type="button" class="rdv-pastille" data-choix="Autre" aria-pressed="false">Autre</button>
               </div>
+            </div>
+            <!-- ⚠ CES DEUX CHAMPS SONT CEUX DE L'ANCIEN FORMULAIRE
+                 « Devenir partenaire », repris mot pour mot. Les six activités
+                 existent déjà dans les fiches du répertoire des apporteurs, et
+                 `partenaire-courtage` attend toujours un `cabinet`. En inventer
+                 d'autres aurait créé deux vocabulaires pour une seule liste. -->
+            <div class="form-field pour-partenaire">
+              <span class="form-pseudo-label" id="r-activite-label">Votre activité</span>
+              <p class="rdv-aide">C'est elle qui dit quel genre de dossiers vous nous adresseriez.</p>
+              <div class="rdv-choix" id="r-activite" role="group" aria-labelledby="r-activite-label">
+                <button type="button" class="rdv-pastille" data-choix="Agent immobilier" aria-pressed="false">Agent immobilier</button>
+                <button type="button" class="rdv-pastille" data-choix="Professionnel du bâtiment" aria-pressed="false">Professionnel du bâtiment</button>
+                <button type="button" class="rdv-pastille" data-choix="Conseil en gestion de patrimoine" aria-pressed="false">Conseil en gestion de patrimoine</button>
+                <button type="button" class="rdv-pastille" data-choix="Expert-comptable" aria-pressed="false">Expert-comptable</button>
+                <button type="button" class="rdv-pastille" data-choix="Notaire" aria-pressed="false">Notaire</button>
+                <button type="button" class="rdv-pastille" data-choix="Autre activité" aria-pressed="false">Autre activité</button>
+              </div>
+            </div>
+            <div class="form-field pour-partenaire">
+              <label for="r-cabinet">Votre cabinet ou votre enseigne (facultatif)</label>
+              <input type="text" id="r-cabinet" autocomplete="organization" placeholder="Agence du Port, Nice">
             </div>
             <div class="form-field pour-candidat">
               <span class="form-pseudo-label" id="r-experience-label">Votre expérience du courtage</span>
@@ -467,6 +492,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.9f0de798.js" defer></script>
+<script src="/assets/site.e744772f.js" defer></script>
 </body>
 </html>

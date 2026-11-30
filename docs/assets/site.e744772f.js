@@ -900,6 +900,7 @@
        ne peut plus atteindre — et un commentaire qui l’explique est publié
        tel quel dans le source de la page. */
     const MONTANT_SELON_PROJET = [
+      [/partena/i,                null,                  null],
       [/rejoindre/i,               null,                  null],
       [/regroupement/i,            null,                  null],
       [/assurance/i,               'Capital assuré',      '250 000 €'],
@@ -922,6 +923,9 @@
        égalité stricte ferait silencieusement retomber les candidatures dans la
        file des emprunteurs. */
     const estCandidature = (p) => /rejoindre/i.test(String(p || ''));
+    /* ⚠ MÊME RADICAL QUE DANS LA TABLE D'AIGUILLAGE, et pour la même raison :
+       « Partenariat » ne contient pas « partenaire ». */
+    const estPartenaire = (p) => /partena/i.test(String(p || ''));
     const vuProjet = document.querySelector('#rs-projet .rs-val');
 
     projetEl.addEventListener('click', (ev) => {
@@ -932,6 +936,7 @@
       /* Le formulaire change de visage : les deux rangées de pastilles du
          candidat paraissent. Voir `.pour-candidat`. */
       form.classList.toggle('est-candidature', estCandidature(projetChoisi));
+      form.classList.toggle('est-partenariat', estPartenaire(projetChoisi));
       if (vuProjet) {
         vuProjet.textContent = projetChoisi;
         vuProjet.classList.remove('todo-val');
@@ -941,7 +946,7 @@
          deux fois la même chose au candidat. */
       const etiqMot = document.getElementById('r-mot-label');
       if (etiqMot) {
-        etiqMot.textContent = estCandidature(projetChoisi)
+        etiqMot.textContent = (estCandidature(projetChoisi) || estPartenaire(projetChoisi))
           ? 'Autre chose à nous dire ? (facultatif)'
           : 'Un mot sur votre situation (facultatif)';
       }
@@ -953,7 +958,7 @@
        sélectionne plutôt qu'écrire »). Deux rangées de pastilles remplaçent la
        zone de texte. Elles remplissent aussi ce que le CRM ne pouvait pas
        deviner d'un texte libre : confirmé ou reconversion. */
-    const groupesChoix = ['r-situation', 'r-experience'].map((id) => {
+    const groupesChoix = ['r-situation', 'r-experience', 'r-activite'].map((id) => {
       const groupe = document.getElementById(id);
       const etat = { groupe, valeur: '' };
       if (!groupe) return etat;
@@ -968,6 +973,7 @@
     });
     const choixSituation = () => groupesChoix[0].valeur;
     const choixExperience = () => groupesChoix[1].valeur;
+    const choixActivite = () => groupesChoix[2].valeur;
     const ligneMontant = document.getElementById('r-ligne-montant');
     const etiquetteMontant = document.querySelector('#r-champ-montant label');
 
@@ -1030,6 +1036,20 @@
          l'expérience, c'est les mettre sous les yeux de Mickael sans ajouter
          de plomberie. Le mot libre suit, s'il y en a un. */
       const motLibre = document.getElementById('r-mot').value.trim();
+      /* ⚠ L'ACTIVITÉ ET LE CABINET PARTENT EN CHAMPS, PAS DANS LA PHRASE.
+         Les composer dans `message` aurait obligé le serveur à les en
+         extraire, et le jour où l'étiquette change d'un mot l'extraction
+         rend vide : le partenaire serait enregistré sans métier, sans
+         erreur, avec une fiche d'apparence complète. `partenaire-courtage`
+         attend `activite` et `cabinet` tels quels.
+         ⚠ LA SITUATION ET L'EXPÉRIENCE D'UN CANDIDAT RESTENT DANS `message`,
+         et c'est voulu : la branche du CRM ne les relit pas, elle range la
+         chaîne entière dans un champ d'affichage. Le risque ci-dessus
+         n'existe pas là, et toucher à une branche déjà déployée pour un
+         gain nul serait un déploiement de plus sans raison. */
+      const activite = estPartenaire(projetChoisi) ? choixActivite() : '';
+      const cabinet = estPartenaire(projetChoisi)
+        ? ((document.getElementById('r-cabinet') || {}).value || '').trim() : '';
       const mot = estCandidature(projetChoisi)
         ? ['Situation : ' + (choixSituation() || 'non précisée'),
            'Expérience : ' + (choixExperience() || 'non précisée'),
@@ -1070,6 +1090,7 @@
             body: JSON.stringify({
               date: enISO(etat.jour), minutes: etat.heure, mode: etat.mode,
               nom, telephone: tel, email, projet, montant, ville, message: mot, piege,
+              activite, cabinet,
               consentement: traceConsentement(form),
             }),
           });
@@ -1163,6 +1184,12 @@
          de générer le site si elles divergent, parce qu'un commentaire
          comme celui-ci n'a jamais empêché personne. */
       const AIGUILLAGE = [
+        /* ⚠ `partena` ET PAS `partenaire` : la tuile s'appelle « Devenir
+           partenaire » mais la page s'appelle « Partenariat », et
+           « partenariat » NE CONTIENT PAS « partenaire ». Le radical couvre
+           les deux, pour le jour où quelqu'un renommera la tuile d'après la
+           page. */
+        ['partena', ''],
         ['rejoindre', ''],
         ['professionnel', '/simulateur-pro/?prepa=1'],
         ['regroupement', '/simulateur-regroupement/?prepa=1'],
@@ -1247,6 +1274,9 @@
         if (estCandidature(projetChoisi)) {
           if (!choixSituation()) return 'Indiquez votre situation aujourd’hui.';
           if (!choixExperience()) return 'Indiquez votre expérience du courtage.';
+        }
+        if (estPartenaire(projetChoisi) && !choixActivite()) {
+          return 'Indiquez votre activité.';
         }
         return '';
       }

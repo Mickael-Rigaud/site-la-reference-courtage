@@ -3665,7 +3665,11 @@
      Les quatre premières sont des projets de client ; « Rejoindre l'équipe »
      n'en est pas un, et la ligne entière le dit sans qu'on ait à l'écrire. */
   .rdv-projets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .rdv-projets .rdv-projet:last-child { grid-column: 1 / -1; }
+  /* ⚠ PLUS DE TUILE EN PLEINE LARGEUR depuis qu'il y en a six (30/11/2026) :
+     les quatre projets de client occupent deux rangées, et « Rejoindre
+     l'équipe » et « Devenir partenaire » se retrouvent côte à côte sur la
+     troisième — les deux façons de travailler AVEC l'agence plutôt que de lui
+     demander un financement. La grille le dit sans qu'on ait à l'écrire. */
   .rdv-projet {
     text-align: left;
     display: flex;
@@ -3925,8 +3929,9 @@
   /* ⚠ CACHÉ PAR DÉFAUT, ET C'EST LE FORMULAIRE QUI DÉCIDE. `display: none`
      retire aussi du parcours au clavier, ce qu'un `opacity: 0` ne ferait pas :
      un champ invisible mais tabulable est pire qu'un champ absent. */
-  .rdv-form .pour-candidat { display: none; }
+  .rdv-form .pour-candidat, .rdv-form .pour-partenaire { display: none; }
   .rdv-form.est-candidature .pour-candidat { display: flex; }
+  .rdv-form.est-partenariat .pour-partenaire { display: flex; }
   .rdv-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .rdv-status { font-size: 13.5px; font-weight: 600; color: var(--sea-ink); min-height: 18px; }
 
