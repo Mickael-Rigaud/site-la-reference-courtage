@@ -415,33 +415,88 @@
     }));
   })();
 
-  // ---------- Page Nous rejoindre (30/11/2026) : calculateur et apparitions ----------
+  // ---------- Page Nous rejoindre, version 2 (30/11/2026) ----------
   (() => {
-    const n = document.getElementById('nr-n');
-    if (!n) return;
+    const racine = document.getElementById('nr-lecteur');
+    if (!racine) return;
     const fmt = new Intl.NumberFormat('fr-FR');
     const $ = (id) => document.getElementById(id);
-    // ⚠ NIVEAU 1 SEULEMENT, ET C'EST VOULU : 5 % de la production des filleuls
-    // directs, + 1 % de sponsoring si l'on est aussi leur parrain (barème
-    // Pretto Galaxie). Les niveaux 2 à 5 dépendent de ce que font les filleuls
-    // eux-mêmes ; les projeter ici reviendrait à promettre.
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduit) document.querySelectorAll('#page-recrutement svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
+    // ⚠ CHAQUE COMPTEUR REPOSE SA VALEUR FINALE PAR MINUTERIE : si l'onglet
+    // passe en arrière-plan, requestAnimationFrame s'arrête et le montant
+    // resterait figé sur un chiffre intermédiaire.
+    const compte = (el, de, a, ms, suffixe) => {
+      if (reduit) { el.textContent = fmt.format(a) + suffixe; return; }
+      const t0 = performance.now();
+      const pas = (t) => {
+        const p = Math.max(0, Math.min(1, (t - t0) / ms));
+        el.textContent = fmt.format(Math.round(de + (a - de) * (1 - Math.pow(1 - p, 3)))) + suffixe;
+        if (p < 1) requestAnimationFrame(pas);
+      };
+      requestAnimationFrame(pas);
+      setTimeout(() => { el.textContent = fmt.format(a) + suffixe; }, ms + 300);
+    };
+    // le calculateur du niveau 1 : 5 % + 1 % de sponsoring (barème Pretto Galaxie)
+    let dernier = 7200;
     const calc = () => {
-      const k = +n.value, p = +$('nr-p').value, s = $('nr-s').checked;
-      $('nr-n-v').textContent = k;
-      $('nr-p-v').textContent = fmt.format(p) + '\u00A0€';
-      $('nr-r').textContent = fmt.format(Math.round(k * p * (0.05 + (s ? 0.01 : 0)))) + '\u00A0€';
+      const n = +$('nr-n').value, p = +$('nr-p').value, s = $('nr-s').checked;
+      $('nr-n-v').textContent = n;
+      $('nr-p-v').textContent = fmt.format(p) + ' €';
+      const v = Math.round(n * p * (0.05 + (s ? 0.01 : 0)));
+      compte($('nr-r'), dernier, v, 450, ' €'); dernier = v;
     };
     ['nr-n', 'nr-p', 'nr-s'].forEach((k) => $(k).addEventListener('input', calc));
+    // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
+    const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
+    const TOT = [3600, 12000, 24000, 34200, 40500];
+    const org = $('nr-org'); let totPrec = 0, minuterie = null;
+    const montrer = (k) => {
+      document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.classList.toggle('on', +b.dataset.an === k));
+      org.innerHTML = ANS[k].map((nb, i) => '<div class="nr-rang"><span>Niveau ' + (i + 1) + '</span><div class="nr-points">'
+        + Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (i * .12 + j * .04).toFixed(2) + 's"></i>').join('')
+        + '</div></div>').join('');
+      const c = ANS[k].reduce((x, y) => x + y, 0);
+      $('nr-tot-l').textContent = 'par an · ' + c + ' courtier' + (c > 1 ? 's' : '') + ' dans votre organisation';
+      compte($('nr-tot'), totPrec, TOT[k], 700, ' €'); totPrec = TOT[k];
+    };
+    const jouer = () => {
+      clearInterval(minuterie); totPrec = 0; montrer(0);
+      if (reduit) { montrer(4); return; }
+      let k = 0;
+      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); return; } montrer(k); }, 1500);
+    };
+    document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.addEventListener('click', () => { clearInterval(minuterie); montrer(+b.dataset.an); }));
+    $('nr-play').addEventListener('click', jouer);
+    montrer(4);
     calc();
-    const vus = document.querySelectorAll('.nr-vu');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    // la conversation : les bulles arrivent l'une après l'autre
+    const tel = document.querySelector('.nr-tel');
+    const tape = tel.querySelector('.nr-tape');
+    const bulles = () => {
+      const b = tel.querySelectorAll('.nr-bulle');
+      b.forEach((x) => { x.style.opacity = '0'; x.style.transform = 'translateY(10px)'; });
+      b.forEach((x, i) => setTimeout(() => { x.style.opacity = '1'; x.style.transform = 'none'; }, 400 + i * 1300));
+      tape.style.display = '';
+      setTimeout(() => { tape.style.display = 'none'; }, 400 + b.length * 1300);
+    };
+    // les arrivées
+    const vus = document.querySelectorAll('#page-recrutement .nr-vu, #page-recrutement .nr-bento');
+    const allumer = (el) => {
+      el.classList.add('vu');
+      if (el === racine) jouer();
+      if (el === tel) bulles();
+      if (el.classList.contains('nr-bento')) el.querySelectorAll('[data-compte]').forEach((s) => compte(s, 0, +s.dataset.compte, 1200, ''));
+    };
+    if (reduit || !('IntersectionObserver' in window)) { tape.style.display = 'none'; return; }
     let repondu = false;
     const io = new IntersectionObserver((es, obs) => {
       repondu = true;
-      es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
-    }, { threshold: 0.25 });
+      es.forEach((e) => { if (e.isIntersecting) { allumer(e.target); obs.unobserve(e.target); } });
+    }, { threshold: 0.3 });
     vus.forEach((el) => io.observe(el));
-    setTimeout(() => { if (!repondu) vus.forEach((el) => el.classList.add('vu')); }, 3000);
+    // filet : si l'observateur reste muet, tout est montré, bulles comprises
+    setTimeout(() => { if (!repondu) { vus.forEach((el) => el.classList.add('vu')); tape.style.display = 'none'; } }, 3000);
   })();
 
   // ---------- Arrivées au défilement ----------

@@ -4580,17 +4580,19 @@
   .pa-photo figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .pc-vignette img { transition: none; } }
   /* =====================================================================
-     PAGE NOUS REJOINDRE, REFAITE (30/11/2026) : mentoring et parrainage.
-     Styles préfixés .nr-* ; les apparitions simples passent par .rise,
-     les sections animées par `.nr-vu` + `.vu` sous `:root.reveal`.
+     PAGE NOUS REJOINDRE, VERSION 2 (30/11/2026) : arborescence, parrainage,
+     mentoring en conversation, pourquoi nous rejoindre + le cadre.
+     Styles préfixés .nr-* ; les sections animées portent `.nr-vu` (ou
+     `.nr-bento`) et reçoivent `.vu` à l'arrivée, sous `:root.reveal`.
+     Le haut de page s'anime seul (CSS + SVG), sans dépendre du script.
      ===================================================================== */
   .nr-titre { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 10px 0 0; text-wrap: balance; }
   .nr-titre em { font-style: italic; color: var(--accent); }
   .nr-intro { color: var(--ink-2); max-width: 62ch; margin: 14px 0 0; font-size: 16.5px; line-height: 1.65; }
 
-  /* 1. ouverture : la galaxie */
-  .nr-hero { position: relative; overflow: hidden; color: #fff; padding-block: clamp(48px, 6vw, 90px); background: radial-gradient(ellipse at 75% 30%, #24597A 0%, #15384E 45%, #0B2333 100%); }
-  .nr-hero-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+  /* ===== 1. haut de page : l'arborescence ===== */
+  .nr-hero { position: relative; overflow: hidden; color: #fff; padding-block: clamp(44px, 5.5vw, 84px); background: radial-gradient(ellipse at 75% 35%, #24597A 0%, #15384E 45%, #0B2333 100%); }
+  .nr-hero-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 48px); align-items: center; }
   .nr-hero .eyebrow { background: rgba(255,255,255,.12); color: #fff; }
   .nr-hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.03em; margin: 16px 0 16px; color: #fff; text-wrap: balance; }
   .nr-hero h1 em { font-style: italic; color: var(--accent-2); }
@@ -4601,97 +4603,115 @@
   .nr-hero .hero-actions { margin-top: 28px; }
   .nr-hero .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
   .nr-ciel { width: 100%; height: auto; overflow: visible; }
-  .nr-etoile { fill: #fff; opacity: .5; animation: nr-scint 4s ease-in-out var(--d) infinite; }
-  @keyframes nr-scint { 50% { opacity: .1; } }
-  .nr-lien { stroke: rgba(255,164,61,.75); stroke-width: 2; stroke-dasharray: 300; stroke-dashoffset: 0; animation: nr-trace .9s ease var(--d) both; }
-  .nr-lien2 { stroke: rgba(255,255,255,.35); stroke-width: 1.4; }
-  @keyframes nr-trace { from { stroke-dashoffset: 300; } }
-  .nr-noeud circle { fill: #fff; }
-  .nr-n2 circle { fill: #9FD9F0; }
-  .nr-noeud text { fill: rgba(255,255,255,.75); font: 600 12px var(--sans); text-anchor: middle; }
-  .nr-noeud { transform-box: fill-box; transform-origin: center; animation: nr-pop .5s cubic-bezier(.3,1.6,.5,1) var(--d) both; }
+  .nr-etoile { fill: #fff; opacity: .45; animation: nr-scint 4s ease-in-out var(--d) infinite; }
+  @keyframes nr-scint { 50% { opacity: .08; } }
+  .nr-lien { stroke-dasharray: 220; animation: nr-trace .8s ease var(--d) both; }
+  .l1 { stroke: rgba(255,164,61,.85); stroke-width: 2.4; }
+  .l2 { stroke: rgba(159,217,240,.7); stroke-width: 1.7; }
+  .l3 { stroke: rgba(255,255,255,.3); stroke-width: 1.2; }
+  @keyframes nr-trace { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+  .nr-n { transform-box: fill-box; transform-origin: center; animation: nr-pop .55s cubic-bezier(.3,1.6,.5,1) var(--d) both; }
+  .n1 { fill: #fff; } .n2 { fill: #9FD9F0; } .n3 { fill: rgba(255,255,255,.75); }
   @keyframes nr-pop { from { transform: scale(0); opacity: 0; } }
-  .nr-vous circle { fill: var(--accent); filter: drop-shadow(0 0 18px rgba(255,164,61,.7)); }
+  .nr-etq { fill: rgba(255,255,255,.8); font: 600 12.5px var(--sans); text-anchor: middle; animation: nr-fondu .6s ease var(--d) both; }
+  @keyframes nr-fondu { from { opacity: 0; } }
+  .nr-flux { fill: #FFC93C; filter: drop-shadow(0 0 6px rgba(255,201,60,.9)); opacity: 0; }
+  .nr-vous circle { fill: var(--accent); }
+  .nr-vous .nr-halo { fill: rgba(244,128,28,.45); transform-box: fill-box; transform-origin: center; animation: nr-halo 2.6s ease-out 3s infinite; }
+  @keyframes nr-halo { from { transform: scale(1); opacity: .7; } to { transform: scale(2.1); opacity: 0; } }
   .nr-vous text { fill: #fff; font: 700 17px var(--display); text-anchor: middle; }
-  @media (max-width: 900px) { .nr-hero-grille { grid-template-columns: 1fr; } .nr-ciel { max-width: 520px; margin: 0 auto; display: block; } }
+  @media (max-width: 900px) { .nr-hero-grille { grid-template-columns: 1fr; } .nr-ciel { max-width: 560px; margin: 0 auto; display: block; } }
 
-  /* 2. les trois piliers */
-  .nr-piliers { padding-block: clamp(56px, 7vw, 96px); }
-  .nr-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
-  .nr-carte { border-radius: 20px; padding: 26px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: transform .2s, box-shadow .2s; }
-  .nr-carte:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -26px rgba(var(--shade),.55); }
-  .nr-carte .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-  .nr-carte .ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .nr-carte h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 4px 0 0; }
-  .nr-carte p { margin: 0; color: var(--ink-2); line-height: 1.6; font-size: 15px; }
-  .nr-carte:nth-child(2) .ic { background: var(--sea-soft); color: var(--sea-ink); }
-  .nr-carte:nth-child(3) .ic { background: #DEF0E3; color: #3E7A4E; }
-  @media (max-width: 860px) { .nr-trio { grid-template-columns: 1fr; } }
-
-  /* 3. le mentoring */
-  .nr-mentor { padding-block: clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--ground-2), #FBE9D2); }
-  .nr-mentor-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 70px); align-items: start; }
-  .nr-mickael { display: flex; gap: 16px; align-items: center; margin-top: 26px; padding: 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
-  .nr-mickael .img-mr { flex: none; width: 74px; height: 74px; border-radius: 50%; background-image: var(--photo-mr); background-size: cover; background-position: center; }
-  .nr-mickael b { display: block; font-family: var(--display); font-size: 19px; }
-  .nr-mickael span { font-size: 14px; color: var(--ink-2); }
-  .nr-chiffre-m { margin-top: 18px; font-size: 14.5px; color: var(--ink-2); }
-  .nr-chiffre-m b { font-family: var(--display); font-size: 30px; color: var(--accent); margin-right: 6px; }
-  .nr-etapes { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 14px; }
-  .nr-etapes::before { content: ""; position: absolute; left: 26px; top: 20px; bottom: 20px; width: 3px; border-radius: 2px; background: linear-gradient(var(--accent), var(--sea)); transform-origin: top; transition: transform 1.4s cubic-bezier(.6,0,.3,1); }
-  :root.reveal .nr-etapes:not(.vu)::before { transform: scaleY(0); }
-  .nr-etapes li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; padding: 16px 18px 16px 0; border-radius: 18px; transition: opacity .5s calc(var(--i) * .25s + .3s), transform .5s calc(var(--i) * .25s + .3s); }
-  :root.reveal .nr-etapes:not(.vu) li { opacity: 0; transform: translateX(-14px); }
-  .nr-pas { position: relative; z-index: 1; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid var(--accent); font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--ink); }
-  .nr-etapes b { font-family: var(--display); font-size: 19px; }
-  .nr-etapes p { margin: 4px 0 0; color: var(--ink-2); line-height: 1.6; font-size: 15px; }
-  @media (max-width: 860px) { .nr-mentor-grille { grid-template-columns: 1fr; } }
-
-  /* 4. la remuneration collective */
+  /* ===== 2. le parrainage ===== */
   .nr-remu { padding-block: clamp(56px, 7vw, 96px); background: var(--ground-3); }
-  .nr-remu-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 32px; }
+  .nr-remu-grille { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 18px; margin-top: 32px; align-items: stretch; }
+  .nr-col { display: grid; gap: 18px; min-width: 0; }
   .nr-bloc { border-radius: 22px; padding: 24px; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 48px -36px rgba(var(--shade),.5); min-width: 0; }
   .nr-bloc h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0 14px; }
   .nr-niveaux { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .nr-niveaux li { display: grid; grid-template-columns: 84px 1fr auto; gap: 4px 12px; align-items: center; }
+  .nr-niveaux li { display: grid; grid-template-columns: 84px 1fr auto; gap: 4px 12px; align-items: center; transition: transform .25s; }
+  .nr-niveaux li:hover { transform: translateX(4px); }
   .nr-niv { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .nr-qui { font-size: 14.5px; color: var(--ink-2); }
   .nr-niveaux b { font-family: var(--display); font-size: 24px; color: var(--accent); font-variant-numeric: tabular-nums; }
   .nr-niveaux i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: var(--w); transform-origin: left; transition: transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--l) * .12s); }
-  :root.reveal .nr-remu-grille:not(.vu) .nr-niveaux i { transform: scaleX(0); }
+  :root.reveal nr-niveaux:not(.vu) i { transform: scaleX(0); }
   .nr-sponsor { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--sea-soft); color: var(--sea-ink); font-size: 14.5px; line-height: 1.5; }
   .nr-sponsor b { font-family: var(--display); font-size: 20px; }
   .nr-calc label { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; color: var(--ink-2); margin-top: 12px; }
   .nr-calc output { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
   .nr-calc input[type="range"] { width: 100%; accent-color: var(--accent); }
-  .nr-coche { display: flex; justify-content: flex-start !important; gap: 8px; align-items: center; margin-top: 12px; font-size: 14.5px; color: var(--ink-2); }
-  .nr-res { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .nr-res b { display: block; font-family: var(--display); font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
+  .nr-calc label.nr-coche { justify-content: flex-start; align-items: center; gap: 8px; }
+  .nr-res { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+  .nr-res b { font-family: var(--display); font-size: clamp(40px, 4.6vw, 58px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
   .nr-res span { font-size: 14px; color: var(--ink-2); }
-  .nr-scenario { margin-top: 18px; border-radius: 22px; padding: 24px; background: linear-gradient(160deg, #15384E, #0F2C3E); color: #fff; }
-  .nr-scenario h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0 4px; color: #fff; }
-  .nr-scenario > p { margin: 0; color: rgba(255,255,255,.7); font-size: 14px; }
-  .nr-barres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; height: 230px; margin-top: 18px; }
-  .nr-an { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; min-width: 0; }
-  .nr-an i { width: 100%; max-width: 90px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); height: var(--h); transform-origin: bottom; transition: transform 1s cubic-bezier(.2,.8,.2,1); }
-  :root.reveal .nr-scenario:not(.vu) .nr-an i { transform: scaleY(0); }
-  .nr-an:nth-child(2) i { transition-delay: .12s; } .nr-an:nth-child(3) i { transition-delay: .24s; } .nr-an:nth-child(4) i { transition-delay: .36s; } .nr-an:nth-child(5) i { transition-delay: .48s; }
-  .nr-an b { font-family: var(--display); font-size: 15px; white-space: nowrap; }
-  .nr-an span { font-size: 12.5px; font-weight: 700; }
-  .nr-an small { font-size: 11.5px; color: rgba(255,255,255,.6); text-align: center; }
-  .nr-avert { margin: 14px 0 0; font-size: 12.5px; color: rgba(255,255,255,.65); line-height: 1.5; }
-  @media (max-width: 860px) { .nr-remu-grille { grid-template-columns: 1fr; } .nr-an b { font-size: 12px; } }
+  /* le lecteur sur 5 ans */
+  .nr-lecteur { border-radius: 22px; padding: 26px; background: radial-gradient(ellipse at 80% 0%, #24597A, #15384E 55%, #0B2333); color: #fff; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .nr-lecteur h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0; color: #fff; }
+  .nr-lecteur > p { margin: 0; color: rgba(255,255,255,.7); font-size: 14px; }
+  .nr-annees { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nr-annees button { appearance: none; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700; padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; transition: background .2s, color .2s; }
+  .nr-annees button.on { background: var(--accent); border-color: var(--accent); }
+  .nr-annees .nr-play { margin-left: auto; background: rgba(255,255,255,.12); }
+  .nr-org { flex: 1; min-height: 190px; display: grid; align-content: center; gap: 10px; padding: 8px 0; }
+  .nr-rang { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 10px; }
+  .nr-rang span { font-size: 12px; color: rgba(255,255,255,.6); font-weight: 600; }
+  .nr-points { display: flex; flex-wrap: wrap; gap: 6px; min-height: 16px; }
+  .nr-points i { width: 14px; height: 14px; border-radius: 50%; background: #9FD9F0; animation: nr-pop .4s cubic-bezier(.3,1.6,.5,1) both; }
+  .nr-rang:first-child .nr-points i { background: #fff; }
+  .nr-total { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.15); }
+  .nr-total b { font-family: var(--display); font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.04em; color: var(--accent-2); font-variant-numeric: lining-nums tabular-nums; }
+  .nr-total span { font-size: 14px; color: rgba(255,255,255,.75); }
+  .nr-avert { margin: 0; font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.5; }
+  @media (max-width: 900px) { .nr-remu-grille { grid-template-columns: 1fr; } }
 
-  /* 5. le cadre */
-  .nr-cadre { padding-block: clamp(56px, 7vw, 96px); }
-  .nr-faits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
-  .nr-fait { border-radius: 18px; padding: 20px; background: #fff; border: 1px solid var(--line); }
-  .nr-fait b { display: block; font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink); }
-  .nr-fait span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
-  @media (max-width: 900px) { .nr-faits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .nr-source { margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+  /* ===== 3. mentoring A : la conversation ===== */
+  .nr-mA { padding-block: clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--ground-2), #FBE9D2); }
+  .nr-mA-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 70px); align-items: center; }
+  .nr-tel { border-radius: 30px; padding: 22px 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 40px 70px -40px rgba(var(--shade),.6); display: grid; gap: 12px; max-width: 520px; justify-self: center; width: 100%; }
+  .nr-tel-tete { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .nr-tel-tete .img-mr { width: 40px; height: 40px; border-radius: 50%; background-image: var(--photo-mr); background-size: cover; background-position: center; }
+  .nr-tel-tete b { display: block; font-size: 15px; }
+  .nr-tel-tete span { font-size: 12.5px; color: #3E7A4E; }
+  .nr-bulle { max-width: 82%; padding: 11px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.5; opacity: 1; transform: none; transition: opacity .4s, transform .4s; }
+  .nr-bulle p { margin: 0; }
+  .nr-qui-b { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; opacity: .75; }
+  .nr-f { justify-self: end; background: var(--sea-soft); color: var(--ink); border-bottom-right-radius: 6px; }
+  .nr-m { justify-self: start; background: var(--ink); color: #fff; border-bottom-left-radius: 6px; }
+  :root.reveal nr-tel:not(.vu) .nr-bulle { opacity: 0; transform: translateY(10px); }
+  .nr-tape { justify-self: start; display: flex; gap: 4px; padding: 12px 14px; border-radius: 18px; background: #EEF2F5; }
+  .nr-tape i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: nr-tape 1s infinite; }
+  .nr-tape i:nth-child(2) { animation-delay: .15s; } .nr-tape i:nth-child(3) { animation-delay: .3s; }
+  @keyframes nr-tape { 50% { transform: translateY(-4px); opacity: .5; } }
+  .nr-tel-note { font-size: 11.5px; color: var(--muted); text-align: center; }
+  .nr-mini { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 8px; }
+  .nr-mini li { display: flex; gap: 10px; align-items: baseline; font-size: 15px; color: var(--ink-2); }
+  .nr-mini b { font-family: var(--display); color: var(--accent); min-width: 2ch; }
+  @media (max-width: 900px) { .nr-mA-grille { grid-template-columns: 1fr; } }
 
-  @media (prefers-reduced-motion: reduce) { .nr-etoile, .nr-lien, .nr-noeud { animation: none; } }
+  /* ===== 4. pourquoi nous rejoindre + le cadre ===== */
+  .nr-pq { padding-block: clamp(56px, 7vw, 96px); }
+  .nr-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 14px; margin-top: 30px; }
+  .nr-tuile { border-radius: 20px; padding: 22px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .nr-tuile:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 22px 40px -26px rgba(var(--shade),.55); }
+  .nr-tuile.large { grid-column: span 2; }
+  .nr-tuile.haute { grid-row: span 2; }
+  .nr-tuile.sombre { background: radial-gradient(ellipse at 80% 0%, #24597A, #15384E 60%); color: #fff; border-color: transparent; }
+  .nr-tuile.orange { background: linear-gradient(140deg, var(--accent-2), var(--accent)); color: #fff; border-color: transparent; }
+  .nr-tuile.sable { background: linear-gradient(160deg, #fff 40%, var(--accent-soft)); }
+  .nr-tuile .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .nr-tuile.sombre .ic { background: rgba(255,255,255,.14); color: #fff; }
+  .nr-tuile .ic svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .nr-tuile h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 4px 0 0; }
+  .nr-tuile p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+  .nr-tuile.sombre p, .nr-tuile.orange p { color: rgba(255,255,255,.85); }
+  .nr-tuile .gros { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; margin-top: auto; }
+  .nr-tuile .gros small { font-size: .42em; letter-spacing: 0; margin-left: 4px; }
+  .nr-source { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 900px) { .nr-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nr-tuile.haute { grid-row: auto; } }
+  @media (max-width: 520px) { .nr-bento { grid-template-columns: 1fr; } .nr-tuile.large { grid-column: auto; } }
+
+  @media (prefers-reduced-motion: reduce) { .nr-etoile, .nr-lien, .nr-n, .nr-etq, .nr-vous .nr-halo, .nr-points i, .nr-tape i { animation: none; } }
   .nr-candidater { padding-block: clamp(48px, 6vw, 80px) 0; scroll-margin-top: 90px; }
   .nr-renvoi { padding-block: 24px clamp(56px, 7vw, 90px); }
 </style>
@@ -8106,6 +8126,10 @@
        zone, engagements) a été retirée de cette page à sa demande. Elle vise
        les courtiers confirmés ET les reconversions. Mickael y est le seul
        mentor présenté : ni formation « 100K » ni autre mentor, à sa demande.
+       VERSION 2 (30/11/2026, Élodie) : arborescence animée sur trois niveaux,
+       parrainage remonté en deuxième position avec un lecteur sur 5 ans,
+       mentoring en conversation (version A, retenue parmi trois), et
+       « Pourquoi nous rejoindre » fusionné avec « Le cadre ».
        ⚠ LES CHIFFRES DU PARRAINAGE SONT CEUX PUBLIÉS PAR PRETTO GALAXIE
        (5 / 4 / 2 / 1 / 0,5 %, 1 % de sponsoring à vie, 290 € HT ramenés à
        190 € HT, 3 mois offerts, 8 à 12 filleuls par mentor, scénario sur
@@ -8122,82 +8146,85 @@
       <ul class="nr-trois"><li><b>1 mentor</b>dès le 1er dossier</li><li><b>5 niveaux</b>de rémunération</li><li><b>0&nbsp;€</b>de droit d’entrée</li></ul>
       <div class="hero-actions"><a class="btn btn-primary" href="#candidater">Candidater <span class="arrow">→</span></a><button class="btn btn-ghost" data-nav="rdv">Échanger 30 min avec Mickael</button></div>
     </div>
-    <svg class="nr-ciel" viewBox="0 0 720 460" aria-hidden="true">
-  <circle cx="331" cy="77" r="1" class="nr-etoile" style="--d:2.60s"/><circle cx="74" cy="420" r="1.4" class="nr-etoile" style="--d:0.38s"/><circle cx="596" cy="29" r="1.4" class="nr-etoile" style="--d:0.86s"/><circle cx="88" cy="222" r="1" class="nr-etoile" style="--d:0.28s"/><circle cx="92" cy="282" r="1" class="nr-etoile" style="--d:0.24s"/><circle cx="579" cy="63" r="0.8" class="nr-etoile" style="--d:2.52s"/><circle cx="596" cy="31" r="1.4" class="nr-etoile" style="--d:2.34s"/><circle cx="50" cy="113" r="0.8" class="nr-etoile" style="--d:2.23s"/><circle cx="136" cy="148" r="1" class="nr-etoile" style="--d:0.58s"/><circle cx="120" cy="292" r="1" class="nr-etoile" style="--d:2.24s"/><circle cx="698" cy="92" r="0.8" class="nr-etoile" style="--d:2.33s"/><circle cx="654" cy="96" r="1" class="nr-etoile" style="--d:0.39s"/><circle cx="64" cy="288" r="0.8" class="nr-etoile" style="--d:2.48s"/><circle cx="508" cy="348" r="1.4" class="nr-etoile" style="--d:1.71s"/><circle cx="321" cy="238" r="1.4" class="nr-etoile" style="--d:3.69s"/><circle cx="370" cy="153" r="0.8" class="nr-etoile" style="--d:3.18s"/><circle cx="715" cy="399" r="0.8" class="nr-etoile" style="--d:0.33s"/><circle cx="307" cy="268" r="1" class="nr-etoile" style="--d:3.50s"/><circle cx="459" cy="147" r="1.4" class="nr-etoile" style="--d:3.92s"/><circle cx="120" cy="262" r="1" class="nr-etoile" style="--d:0.66s"/><circle cx="350" cy="77" r="1" class="nr-etoile" style="--d:1.69s"/><circle cx="684" cy="39" r="1.4" class="nr-etoile" style="--d:2.29s"/><circle cx="321" cy="174" r="1.4" class="nr-etoile" style="--d:1.40s"/><circle cx="508" cy="296" r="1" class="nr-etoile" style="--d:0.28s"/><circle cx="95" cy="138" r="1" class="nr-etoile" style="--d:2.79s"/><circle cx="66" cy="31" r="1.4" class="nr-etoile" style="--d:2.81s"/><circle cx="662" cy="295" r="1.4" class="nr-etoile" style="--d:3.29s"/><circle cx="291" cy="366" r="1" class="nr-etoile" style="--d:3.55s"/><circle cx="355" cy="11" r="1" class="nr-etoile" style="--d:1.42s"/><circle cx="625" cy="59" r="1" class="nr-etoile" style="--d:0.24s"/><circle cx="294" cy="66" r="1.4" class="nr-etoile" style="--d:0.99s"/><circle cx="400" cy="446" r="1" class="nr-etoile" style="--d:0.32s"/><circle cx="459" cy="205" r="1.4" class="nr-etoile" style="--d:1.11s"/><circle cx="140" cy="419" r="1" class="nr-etoile" style="--d:3.46s"/><circle cx="285" cy="361" r="1" class="nr-etoile" style="--d:3.95s"/><circle cx="699" cy="452" r="1" class="nr-etoile" style="--d:3.83s"/><circle cx="154" cy="42" r="0.8" class="nr-etoile" style="--d:0.61s"/><circle cx="674" cy="119" r="0.8" class="nr-etoile" style="--d:1.94s"/><circle cx="603" cy="93" r="1" class="nr-etoile" style="--d:1.13s"/><circle cx="149" cy="214" r="1.4" class="nr-etoile" style="--d:1.48s"/><circle cx="579" cy="163" r="0.8" class="nr-etoile" style="--d:2.76s"/><circle cx="527" cy="316" r="1.4" class="nr-etoile" style="--d:2.70s"/><circle cx="55" cy="233" r="1.4" class="nr-etoile" style="--d:3.19s"/><circle cx="401" cy="203" r="1" class="nr-etoile" style="--d:1.58s"/><circle cx="493" cy="324" r="1" class="nr-etoile" style="--d:0.25s"/><circle cx="68" cy="106" r="1" class="nr-etoile" style="--d:0.65s"/><circle cx="348" cy="307" r="0.8" class="nr-etoile" style="--d:0.41s"/><circle cx="580" cy="77" r="1.4" class="nr-etoile" style="--d:0.41s"/><circle cx="372" cy="314" r="0.8" class="nr-etoile" style="--d:0.28s"/><circle cx="212" cy="314" r="1" class="nr-etoile" style="--d:0.59s"/><circle cx="258" cy="177" r="1.4" class="nr-etoile" style="--d:1.46s"/><circle cx="125" cy="59" r="1" class="nr-etoile" style="--d:3.97s"/><circle cx="477" cy="245" r="1" class="nr-etoile" style="--d:1.25s"/><circle cx="147" cy="52" r="1.4" class="nr-etoile" style="--d:1.37s"/><circle cx="271" cy="245" r="1.4" class="nr-etoile" style="--d:0.65s"/><circle cx="23" cy="105" r="1.4" class="nr-etoile" style="--d:1.45s"/><circle cx="706" cy="278" r="0.8" class="nr-etoile" style="--d:3.03s"/><circle cx="305" cy="329" r="0.8" class="nr-etoile" style="--d:2.78s"/><circle cx="267" cy="265" r="1" class="nr-etoile" style="--d:3.63s"/><circle cx="364" cy="395" r="0.8" class="nr-etoile" style="--d:2.13s"/><circle cx="514" cy="168" r="1.4" class="nr-etoile" style="--d:0.89s"/><circle cx="199" cy="412" r="0.8" class="nr-etoile" style="--d:3.27s"/><circle cx="232" cy="102" r="1.4" class="nr-etoile" style="--d:1.97s"/><circle cx="29" cy="14" r="1" class="nr-etoile" style="--d:1.89s"/><circle cx="198" cy="354" r="1.4" class="nr-etoile" style="--d:3.83s"/><circle cx="457" cy="413" r="1.4" class="nr-etoile" style="--d:3.95s"/><circle cx="373" cy="41" r="0.8" class="nr-etoile" style="--d:0.41s"/><circle cx="481" cy="100" r="1" class="nr-etoile" style="--d:0.82s"/><circle cx="639" cy="460" r="1.4" class="nr-etoile" style="--d:3.36s"/><circle cx="490" cy="334" r="1" class="nr-etoile" style="--d:3.20s"/><line x1="360" y1="230" x2="230" y2="155" class="nr-lien" style="--d:0.30s"/><line x1="360" y1="230" x2="490" y2="155" class="nr-lien" style="--d:0.45s"/><line x1="360" y1="230" x2="360" y2="380" class="nr-lien" style="--d:0.60s"/><line x1="230" y1="155" x2="90" y2="221" class="nr-lien nr-lien2" style="--d:1.10s"/><line x1="230" y1="155" x2="217" y2="22" class="nr-lien nr-lien2" style="--d:1.20s"/><line x1="490" y1="155" x2="503" y2="22" class="nr-lien nr-lien2" style="--d:1.30s"/><line x1="490" y1="155" x2="630" y2="221" class="nr-lien nr-lien2" style="--d:1.40s"/><line x1="360" y1="380" x2="487" y2="446" class="nr-lien nr-lien2" style="--d:1.50s"/><line x1="360" y1="380" x2="233" y2="446" class="nr-lien nr-lien2" style="--d:1.60s"/><g class="nr-noeud" style="--d:0.60s"><circle cx="230" cy="155" r="20"/><text x="230" y="197">filleul</text></g><g class="nr-noeud" style="--d:0.75s"><circle cx="490" cy="155" r="20"/><text x="490" y="197">filleul</text></g><g class="nr-noeud" style="--d:0.90s"><circle cx="360" cy="380" r="20"/><text x="360" y="422">filleul</text></g><g class="nr-noeud nr-n2" style="--d:1.40s"><circle cx="90" cy="221" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.50s"><circle cx="217" cy="22" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.60s"><circle cx="503" cy="22" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.70s"><circle cx="630" cy="221" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.80s"><circle cx="487" cy="446" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.90s"><circle cx="233" cy="446" r="11"/></g>
-  <g class="nr-vous"><circle cx="360" cy="230" r="40"/><text x="360" y="236">Vous</text></g>
+    <svg class="nr-ciel" viewBox="0 0 760 540" role="img" aria-label="Vous au centre, vos filleuls, leurs filleuls, puis le niveau suivant : la rémunération remonte vers vous">
+  <circle cx="463" cy="476" r="1" class="nr-etoile" style="--d:2.03s"/><circle cx="601" cy="194" r="0.7" class="nr-etoile" style="--d:3.22s"/><circle cx="487" cy="190" r="0.7" class="nr-etoile" style="--d:1.79s"/><circle cx="145" cy="92" r="1.3" class="nr-etoile" style="--d:3.24s"/><circle cx="710" cy="42" r="1.3" class="nr-etoile" style="--d:3.93s"/><circle cx="463" cy="161" r="1.3" class="nr-etoile" style="--d:0.06s"/><circle cx="541" cy="64" r="0.7" class="nr-etoile" style="--d:0.14s"/><circle cx="247" cy="30" r="1" class="nr-etoile" style="--d:1.31s"/><circle cx="605" cy="200" r="1.3" class="nr-etoile" style="--d:0.93s"/><circle cx="301" cy="511" r="0.7" class="nr-etoile" style="--d:2.65s"/><circle cx="468" cy="284" r="1" class="nr-etoile" style="--d:3.99s"/><circle cx="85" cy="260" r="1" class="nr-etoile" style="--d:3.03s"/><circle cx="525" cy="295" r="0.7" class="nr-etoile" style="--d:0.28s"/><circle cx="110" cy="410" r="0.7" class="nr-etoile" style="--d:3.39s"/><circle cx="395" cy="68" r="0.7" class="nr-etoile" style="--d:3.39s"/><circle cx="0" cy="218" r="0.7" class="nr-etoile" style="--d:3.71s"/><circle cx="53" cy="481" r="1" class="nr-etoile" style="--d:3.92s"/><circle cx="406" cy="429" r="0.7" class="nr-etoile" style="--d:2.26s"/><circle cx="203" cy="276" r="1" class="nr-etoile" style="--d:0.35s"/><circle cx="340" cy="15" r="1" class="nr-etoile" style="--d:3.03s"/><circle cx="120" cy="137" r="0.7" class="nr-etoile" style="--d:2.83s"/><circle cx="11" cy="61" r="1" class="nr-etoile" style="--d:3.19s"/><circle cx="181" cy="192" r="1" class="nr-etoile" style="--d:2.04s"/><circle cx="749" cy="134" r="1" class="nr-etoile" style="--d:2.57s"/><circle cx="119" cy="404" r="1" class="nr-etoile" style="--d:3.96s"/><circle cx="0" cy="276" r="1.3" class="nr-etoile" style="--d:1.22s"/><circle cx="20" cy="215" r="0.7" class="nr-etoile" style="--d:1.58s"/><circle cx="616" cy="102" r="0.7" class="nr-etoile" style="--d:3.96s"/><circle cx="218" cy="452" r="1" class="nr-etoile" style="--d:0.04s"/><circle cx="624" cy="336" r="1" class="nr-etoile" style="--d:1.54s"/><circle cx="76" cy="92" r="0.7" class="nr-etoile" style="--d:2.33s"/><circle cx="248" cy="15" r="1.3" class="nr-etoile" style="--d:1.47s"/><circle cx="637" cy="464" r="0.7" class="nr-etoile" style="--d:3.84s"/><circle cx="495" cy="138" r="1" class="nr-etoile" style="--d:0.73s"/><circle cx="157" cy="318" r="0.7" class="nr-etoile" style="--d:3.27s"/><circle cx="255" cy="194" r="0.7" class="nr-etoile" style="--d:2.96s"/><circle cx="567" cy="201" r="1.3" class="nr-etoile" style="--d:3.80s"/><circle cx="494" cy="80" r="1" class="nr-etoile" style="--d:0.19s"/><circle cx="111" cy="39" r="1.3" class="nr-etoile" style="--d:3.85s"/><circle cx="244" cy="401" r="1" class="nr-etoile" style="--d:1.68s"/><circle cx="610" cy="502" r="1" class="nr-etoile" style="--d:2.08s"/><circle cx="737" cy="70" r="0.7" class="nr-etoile" style="--d:0.91s"/><circle cx="572" cy="75" r="1" class="nr-etoile" style="--d:0.85s"/><circle cx="208" cy="16" r="0.7" class="nr-etoile" style="--d:1.08s"/><circle cx="456" cy="255" r="0.7" class="nr-etoile" style="--d:0.19s"/><circle cx="288" cy="377" r="1.3" class="nr-etoile" style="--d:2.29s"/><circle cx="134" cy="94" r="1" class="nr-etoile" style="--d:0.55s"/><circle cx="461" cy="338" r="1.3" class="nr-etoile" style="--d:2.93s"/><circle cx="534" cy="143" r="1.3" class="nr-etoile" style="--d:0.14s"/><circle cx="18" cy="486" r="1" class="nr-etoile" style="--d:2.80s"/><circle cx="34" cy="21" r="1.3" class="nr-etoile" style="--d:2.54s"/><circle cx="493" cy="68" r="1.3" class="nr-etoile" style="--d:1.24s"/><circle cx="139" cy="74" r="0.7" class="nr-etoile" style="--d:1.81s"/><circle cx="376" cy="45" r="1.3" class="nr-etoile" style="--d:2.95s"/><circle cx="132" cy="349" r="1" class="nr-etoile" style="--d:0.34s"/><circle cx="484" cy="79" r="1" class="nr-etoile" style="--d:3.78s"/><circle cx="30" cy="511" r="1.3" class="nr-etoile" style="--d:0.06s"/><circle cx="678" cy="391" r="1" class="nr-etoile" style="--d:2.33s"/><circle cx="623" cy="73" r="0.7" class="nr-etoile" style="--d:0.36s"/><circle cx="118" cy="263" r="1" class="nr-etoile" style="--d:2.91s"/><circle cx="397" cy="468" r="1" class="nr-etoile" style="--d:1.85s"/><circle cx="554" cy="85" r="1.3" class="nr-etoile" style="--d:3.00s"/><circle cx="30" cy="317" r="1.3" class="nr-etoile" style="--d:0.35s"/><circle cx="22" cy="235" r="1.3" class="nr-etoile" style="--d:0.45s"/><circle cx="629" cy="497" r="1" class="nr-etoile" style="--d:3.59s"/><circle cx="376" cy="308" r="0.7" class="nr-etoile" style="--d:2.71s"/><circle cx="207" cy="530" r="0.7" class="nr-etoile" style="--d:3.02s"/><circle cx="350" cy="452" r="1" class="nr-etoile" style="--d:3.57s"/><circle cx="334" cy="414" r="1.3" class="nr-etoile" style="--d:1.00s"/><circle cx="649" cy="441" r="0.7" class="nr-etoile" style="--d:3.52s"/><circle cx="393" cy="224" r="1.3" class="nr-etoile" style="--d:3.68s"/><circle cx="214" cy="139" r="0.7" class="nr-etoile" style="--d:1.99s"/><circle cx="41" cy="65" r="1" class="nr-etoile" style="--d:3.29s"/><circle cx="115" cy="461" r="1" class="nr-etoile" style="--d:1.10s"/><circle cx="219" cy="423" r="1" class="nr-etoile" style="--d:2.50s"/><circle cx="505" cy="322" r="1.3" class="nr-etoile" style="--d:3.36s"/><circle cx="639" cy="463" r="1" class="nr-etoile" style="--d:0.30s"/><circle cx="32" cy="284" r="1.3" class="nr-etoile" style="--d:0.17s"/><circle cx="725" cy="287" r="1.3" class="nr-etoile" style="--d:1.42s"/><circle cx="664" cy="19" r="1.3" class="nr-etoile" style="--d:0.54s"/><line x1="380.0" y1="270.0" x2="380.0" y2="173.2" class="nr-lien l1" style="--d:0.20s"/><line x1="380.0" y1="270.0" x2="482.2" y2="318.4" class="nr-lien l1" style="--d:0.32s"/><line x1="380.0" y1="270.0" x2="277.8" y2="318.4" class="nr-lien l1" style="--d:0.44s"/><line x1="380.0" y1="173.2" x2="295.4" y2="114.2" class="nr-lien l2" style="--d:1.00s"/><line x1="380.0" y1="173.2" x2="464.6" y2="114.2" class="nr-lien l2" style="--d:1.08s"/><line x1="482.2" y1="318.4" x2="586.9" y2="287.8" class="nr-lien l2" style="--d:1.16s"/><line x1="482.2" y1="318.4" x2="502.3" y2="408.0" class="nr-lien l2" style="--d:1.24s"/><line x1="277.8" y1="318.4" x2="257.7" y2="408.0" class="nr-lien l2" style="--d:1.32s"/><line x1="277.8" y1="318.4" x2="173.1" y2="287.8" class="nr-lien l2" style="--d:1.40s"/><line x1="295.4" y1="114.2" x2="212.5" y2="73.9" class="nr-lien l3" style="--d:1.80s"/><line x1="295.4" y1="114.2" x2="314.3" y2="36.7" class="nr-lien l3" style="--d:1.85s"/><line x1="464.6" y1="114.2" x2="445.7" y2="36.7" class="nr-lien l3" style="--d:1.90s"/><line x1="464.6" y1="114.2" x2="547.5" y2="73.9" class="nr-lien l3" style="--d:1.95s"/><line x1="586.9" y1="287.8" x2="670.9" y2="249.1" class="nr-lien l3" style="--d:2.00s"/><line x1="586.9" y1="287.8" x2="659.2" y2="340.0" class="nr-lien l3" style="--d:2.05s"/><line x1="502.3" y1="408.0" x2="593.6" y2="433.3" class="nr-lien l3" style="--d:2.10s"/><line x1="502.3" y1="408.0" x2="503.4" y2="487.0" class="nr-lien l3" style="--d:2.15s"/><line x1="257.7" y1="408.0" x2="256.6" y2="487.0" class="nr-lien l3" style="--d:2.20s"/><line x1="257.7" y1="408.0" x2="166.4" y2="433.3" class="nr-lien l3" style="--d:2.25s"/><line x1="173.1" y1="287.8" x2="100.8" y2="340.0" class="nr-lien l3" style="--d:2.30s"/><line x1="173.1" y1="287.8" x2="89.1" y2="249.1" class="nr-lien l3" style="--d:2.35s"/><circle cx="380.0" cy="173.2" r="17" class="nr-n n1" style="--d:0.45s"/><circle cx="482.2" cy="318.4" r="17" class="nr-n n1" style="--d:0.57s"/><circle cx="277.8" cy="318.4" r="17" class="nr-n n1" style="--d:0.69s"/><circle cx="295.4" cy="114.2" r="11" class="nr-n n2" style="--d:1.25s"/><circle cx="464.6" cy="114.2" r="11" class="nr-n n2" style="--d:1.33s"/><circle cx="586.9" cy="287.8" r="11" class="nr-n n2" style="--d:1.41s"/><circle cx="502.3" cy="408.0" r="11" class="nr-n n2" style="--d:1.49s"/><circle cx="257.7" cy="408.0" r="11" class="nr-n n2" style="--d:1.57s"/><circle cx="173.1" cy="287.8" r="11" class="nr-n n2" style="--d:1.65s"/><circle cx="212.5" cy="73.9" r="6.5" class="nr-n n3" style="--d:2.05s"/><circle cx="314.3" cy="36.7" r="6.5" class="nr-n n3" style="--d:2.10s"/><circle cx="445.7" cy="36.7" r="6.5" class="nr-n n3" style="--d:2.15s"/><circle cx="547.5" cy="73.9" r="6.5" class="nr-n n3" style="--d:2.20s"/><circle cx="670.9" cy="249.1" r="6.5" class="nr-n n3" style="--d:2.25s"/><circle cx="659.2" cy="340.0" r="6.5" class="nr-n n3" style="--d:2.30s"/><circle cx="593.6" cy="433.3" r="6.5" class="nr-n n3" style="--d:2.35s"/><circle cx="503.4" cy="487.0" r="6.5" class="nr-n n3" style="--d:2.40s"/><circle cx="256.6" cy="487.0" r="6.5" class="nr-n n3" style="--d:2.45s"/><circle cx="166.4" cy="433.3" r="6.5" class="nr-n n3" style="--d:2.50s"/><circle cx="100.8" cy="340.0" r="6.5" class="nr-n n3" style="--d:2.55s"/><circle cx="89.1" cy="249.1" r="6.5" class="nr-n n3" style="--d:2.60s"/><text x="278" y="352" class="nr-etq" style="--d:0.9s">Filleuls · 5 %</text><text x="258" y="436" class="nr-etq" style="--d:1.7s">Sous-filleuls · 4 %</text><text x="166" y="455" class="nr-etq" style="--d:2.5s">Niveau 3 · 2 %</text><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="3.20s" repeatCount="indefinite" path="M212.5,73.9 L295.4,114.2 L380.0,173.2 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="3.20s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="3.75s" repeatCount="indefinite" path="M445.7,36.7 L464.6,114.2 L380.0,173.2 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="3.75s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="4.30s" repeatCount="indefinite" path="M670.9,249.1 L586.9,287.8 L482.2,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="4.30s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="4.85s" repeatCount="indefinite" path="M593.6,433.3 L502.3,408.0 L482.2,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="4.85s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="5.40s" repeatCount="indefinite" path="M256.6,487.0 L257.7,408.0 L277.8,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="5.40s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="5.95s" repeatCount="indefinite" path="M100.8,340.0 L173.1,287.8 L277.8,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="5.95s" repeatCount="indefinite"/></circle>
+  <g class="nr-vous"><circle cx="380" cy="270" r="38" class="nr-halo"/><circle cx="380" cy="270" r="38"/><text x="380" y="276">Vous</text></g>
 </svg>
-  </div>
-</section>
-
-<section class="nr-piliers">
-  <div class="wrap">
-    <div class="rise"><span class="eyebrow">Pourquoi nous rejoindre</span>
-    <h2 class="nr-titre">Indépendant, <em>mais jamais isolé</em>.</h2></div>
-    <div class="nr-trio">
-      <div class="nr-carte rise"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 5.6M18 20a5 5 0 0 0-3-4.6"/></svg></span><h3>Le mentoring</h3><p>Un mentor qui a toujours une étape d’avance : vos premiers dossiers, vos premières banques, puis la montée en volume. Vous apprenez sur de vrais dossiers, pas dans un manuel.</p></div>
-      <div class="nr-carte rise"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16M12 11.5l5.5 4.5"/></svg></span><h3>Le parrainage</h3><p>Chaque courtier que vous faites entrer dans la Galaxie vous rapporte 1&nbsp;% de sa production, à vie, et 5&nbsp;% de plus si vous l’accompagnez : jusqu’à 6&nbsp;%. Sans rien retirer à sa commission.</p></div>
-      <div class="nr-carte rise"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5c0 4.6 3.3 8.4 8 9.5 4.7-1.1 8-4.9 8-9.5v-5L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></span><h3>La liberté</h3><p>Vous restez indépendant : votre organisation, vos clients, votre rythme. Abonnement sans droit d’entrée ni engagement, et pas de clause de non-concurrence.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="nr-mentor">
-  <div class="wrap nr-mentor-grille">
-    <div class="rise">
-      <span class="eyebrow">Le mentoring</span>
-      <h2 class="nr-titre">Votre mentor a déjà répondu <em>à vos questions</em>.</h2>
-      <p class="nr-intro">Structurer son activité, trouver ses premiers apporteurs, défendre un dossier difficile : votre mentor est passé par là. Son intérêt est simple, il est rémunéré sur votre production. Plus vous grandissez, plus il y gagne.</p>
-      <div class="nr-mickael"><span class="img-mr" role="img" aria-label="Mickael Rigaud"></span><div><b>Mickael Rigaud</b><span>Fondateur de La Référence Courtage · dans le financement depuis 2014</span></div></div>
-      <p class="nr-chiffre-m"><b>8 à 12</b>filleuls au plus par mentor dans la Galaxie, pour rester disponible quand ça compte.</p>
-    </div>
-    <ol class="nr-etapes nr-vu"><li style="--i:0"><span class="nr-pas">01</span><div><b>L’intégration</b><p>Vos accès, les outils Pretto Galaxie, votre cadre de travail : vous démarrez accompagné, pas seul devant un logiciel.</p></div></li><li style="--i:1"><span class="nr-pas">02</span><div><b>Vos premiers dossiers</b><p>Nous montons ensemble vos premiers dossiers et vous présentons les premières banques. C’est là que tout se joue.</p></div></li><li style="--i:2"><span class="nr-pas">03</span><div><b>La montée en volume</b><p>Organisation, apporteurs d’affaires, pilotage de l’activité : votre mentor a déjà affronté les questions que vous vous posez.</p></div></li><li style="--i:3"><span class="nr-pas">04</span><div><b>Votre propre équipe</b><p>Quand vous le souhaitez, vous accompagnez à votre tour vos premiers filleuls. Rien d’obligatoire : beaucoup produisent seuls.</p></div></li></ol>
   </div>
 </section>
 
 <section class="nr-remu">
   <div class="wrap">
-    <div class="rise"><span class="eyebrow">Le parrainage</span>
+    <div><span class="eyebrow">Le parrainage</span>
     <h2 class="nr-titre">Votre réussite, <em>et celle des courtiers que vous accompagnez</em>.</h2>
     <p class="nr-intro">En plus de la commission sur vos propres dossiers, Pretto Galaxie verse une rémunération collective sur la production des courtiers que vous faites venir et accompagnez. Elle est prise sur la part de Pretto Galaxie : vos filleuls ne gagnent pas un euro de moins.</p></div>
-    <div class="nr-remu-grille nr-vu">
-      <div class="nr-bloc">
-        <h3>Cinq niveaux, calculés sur la production</h3>
-        <ul class="nr-niveaux"><li style="--l:0"><span class="nr-niv">Niveau 1</span><span class="nr-qui">Vos filleuls directs</span><b>5 %</b><i style="--w:100%"></i></li><li style="--l:1"><span class="nr-niv">Niveau 2</span><span class="nr-qui">Leurs filleuls</span><b>4 %</b><i style="--w:80%"></i></li><li style="--l:2"><span class="nr-niv">Niveau 3</span><span class="nr-qui">Le niveau suivant</span><b>2 %</b><i style="--w:40%"></i></li><li style="--l:3"><span class="nr-niv">Niveau 4</span><span class="nr-qui">Le niveau suivant</span><b>1 %</b><i style="--w:20%"></i></li><li style="--l:4"><span class="nr-niv">Niveau 5</span><span class="nr-qui">Le niveau suivant</span><b>0,5 %</b><i style="--w:10%"></i></li></ul>
-        <p class="nr-sponsor"><b>+ 1&nbsp;% à vie</b> pour le parrain, sur la production du courtier qu’il fait entrer. Parrain et mentor à la fois : jusqu’à 6&nbsp;%.</p>
+    <div class="nr-remu-grille">
+      <div class="nr-col">
+        <div class="nr-bloc">
+          <h3>Cinq niveaux, calculés sur la production</h3>
+          <ul class="nr-niveaux nr-vu"><li style="--l:0"><span class="nr-niv">Niveau 1</span><span class="nr-qui">Vos filleuls directs</span><b>5 %</b><i style="--w:100%"></i></li><li style="--l:1"><span class="nr-niv">Niveau 2</span><span class="nr-qui">Leurs filleuls</span><b>4 %</b><i style="--w:80%"></i></li><li style="--l:2"><span class="nr-niv">Niveau 3</span><span class="nr-qui">Le niveau suivant</span><b>2 %</b><i style="--w:40%"></i></li><li style="--l:3"><span class="nr-niv">Niveau 4</span><span class="nr-qui">Le niveau suivant</span><b>1 %</b><i style="--w:20%"></i></li><li style="--l:4"><span class="nr-niv">Niveau 5</span><span class="nr-qui">Le niveau suivant</span><b>0,5 %</b><i style="--w:10%"></i></li></ul>
+          <p class="nr-sponsor"><b>+ 1&nbsp;% à vie</b> pour le parrain, sur la production du courtier qu’il fait entrer. Parrain et mentor à la fois : jusqu’à 6&nbsp;%.</p>
+        </div>
+        <div class="nr-bloc nr-calc">
+          <h3>Calculez votre niveau 1</h3>
+          <label for="nr-n">Courtiers que vous parrainez et accompagnez <output id="nr-n-v">2</output></label>
+          <input type="range" id="nr-n" min="1" max="10" value="2">
+          <label for="nr-p">Production annuelle de chacun <output id="nr-p-v">60&nbsp;000&nbsp;€</output></label>
+          <input type="range" id="nr-p" min="20000" max="150000" step="5000" value="60000">
+          <label class="nr-coche"><input type="checkbox" id="nr-s" checked> Vous êtes aussi leur parrain (+ 1&nbsp;%)</label>
+          <div class="nr-res"><b id="nr-r">7&nbsp;200&nbsp;€</b><span>par an, au seul niveau 1</span></div>
+        </div>
       </div>
-      <div class="nr-bloc nr-calc">
-        <h3>Calculez votre niveau 1</h3>
-        <label for="nr-n">Courtiers que vous parrainez et accompagnez <output id="nr-n-v">2</output></label>
-        <input type="range" id="nr-n" min="1" max="10" value="2">
-        <label for="nr-p">Production annuelle de chacun <output id="nr-p-v">60&nbsp;000&nbsp;€</output></label>
-        <input type="range" id="nr-p" min="20000" max="150000" step="5000" value="60000">
-        <label class="nr-coche"><input type="checkbox" id="nr-s" checked> Vous êtes aussi leur parrain (+ 1&nbsp;%)</label>
-        <div class="nr-res"><b id="nr-r">7&nbsp;200&nbsp;€</b><span>par an, au seul niveau 1, en plus de vos propres commissions</span></div>
+      <div class="nr-lecteur nr-vu" id="nr-lecteur">
+        <h3>Votre organisation, année après année</h3>
+        <p>Le scénario prudent publié par Pretto Galaxie : chaque courtier produit 60&nbsp;000&nbsp;€ par an, trois filleuls parrainés, puis une organisation qui grandit sans recrutement massif.</p>
+        <div class="nr-annees" role="group" aria-label="Choisir l’année">
+          <button type="button" data-an="0" class="on">Année 1</button><button type="button" data-an="1">2</button><button type="button" data-an="2">3</button><button type="button" data-an="3">4</button><button type="button" data-an="4">5</button>
+          <button type="button" class="nr-play" id="nr-play">▶ Rejouer</button>
+        </div>
+        <div class="nr-org" id="nr-org" aria-live="polite"></div>
+        <div class="nr-total"><b id="nr-tot">3&nbsp;600&nbsp;€</b><span id="nr-tot-l">par an · 1 courtier dans votre organisation</span></div>
+        <p class="nr-avert">Scénario publié par Pretto Galaxie, pas une promesse : tout dépend de la production de chacun, du rythme de développement et de l’implication du mentor. La rémunération collective est assurée les 12 premiers mois, puis suppose une production personnelle d’au moins 20&nbsp;000&nbsp;€&nbsp;HT par an.</p>
       </div>
-    </div>
-    <div class="nr-scenario nr-vu">
-      <h3>Sur cinq ans, un scénario prudent</h3>
-      <p>Chaque courtier produit 60&nbsp;000&nbsp;€ par an ; trois filleuls parrainés, puis une organisation qui grandit sans recrutement massif.</p>
-      <div class="nr-barres"><div class="nr-an" style="--h:9%"><b>3 600 €</b><i></i><span>Année 1</span><small>1 courtier</small></div><div class="nr-an" style="--h:30%"><b>12 000 €</b><i></i><span>Année 2</span><small>4 courtiers</small></div><div class="nr-an" style="--h:59%"><b>24 000 €</b><i></i><span>Année 3</span><small>10 courtiers</small></div><div class="nr-an" style="--h:84%"><b>34 200 €</b><i></i><span>Année 4</span><small>18 courtiers</small></div><div class="nr-an" style="--h:100%"><b>40 500 €</b><i></i><span>Année 5</span><small>27 courtiers</small></div></div>
-      <p class="nr-avert">Scénario publié par Pretto Galaxie. Ce n’est pas une promesse : tout dépend de la production de chacun, du rythme de développement et de l’implication du mentor. La rémunération collective est assurée les 12 premiers mois, puis suppose une production personnelle d’au moins 20&nbsp;000&nbsp;€&nbsp;HT par an.</p>
     </div>
   </div>
 </section>
 
-<section class="nr-cadre">
+<section class="nr-mA">
+  <div class="wrap nr-mA-grille">
+    <div>
+      <span class="eyebrow">Le mentoring</span>
+      <h2 class="nr-titre">Une question ? <em>Votre mentor répond.</em></h2>
+      <p class="nr-intro">Sur vos premiers dossiers, vos premières banques, vos premiers apporteurs : Mickael est passé par là. Son intérêt est simple, il est rémunéré sur votre production. Plus vous grandissez, plus il y gagne.</p>
+      <ul class="nr-mini"><li><b>01</b>L’intégration et les outils Pretto Galaxie</li><li><b>02</b>Vos premiers dossiers, montés ensemble</li><li><b>03</b>La montée en volume et vos apporteurs</li><li><b>04</b>Votre propre équipe, quand vous le voulez</li></ul>
+    </div>
+    <div class="nr-tel nr-vu">
+      <div class="nr-tel-tete"><span class="img-mr" role="img" aria-label="Mickael Rigaud"></span><div><b>Mickael Rigaud</b><span>● votre mentor</span></div></div>
+      <div class="nr-bulle nr-f" style="--i:0"><span class="nr-qui-b">Vous</span><p>Premier dossier : un couple en CDI, 25 000 € d’apport, mais un crédit auto en cours. Je l’envoie à quelle banque ?</p></div><div class="nr-bulle nr-m" style="--i:1"><span class="nr-qui-b">Mickael, votre mentor</span><p>On le regarde ensemble demain matin. Le crédit auto, on le solde avec une partie de l’apport ou on le garde ? Je te montre comment le présenter.</p></div><div class="nr-bulle nr-f" style="--i:2"><span class="nr-qui-b">Vous</span><p>Le dossier est passé. Accord de principe en 6 jours.</p></div><div class="nr-bulle nr-m" style="--i:3"><span class="nr-qui-b">Mickael, votre mentor</span><p>Bien joué. Prochaine étape : tes premiers apporteurs. Je te présente l’agent immobilier avec qui je travaille à Nice ?</p></div>
+      <div class="nr-tape" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="nr-tel-note">Échange type, à titre d’illustration</p>
+    </div>
+  </div>
+</section>
+
+<section class="nr-pq">
   <div class="wrap">
-    <div class="rise"><span class="eyebrow">Le cadre</span>
-    <h2 class="nr-titre">Ce que coûte la liberté, <em>noir sur blanc</em>.</h2></div>
-    <div class="nr-faits">
-      <div class="nr-fait"><b>3 mois</b><span>d’abonnement offerts au démarrage</span></div>
-      <div class="nr-fait"><b>290&nbsp;€&nbsp;HT</b><span>par mois, ramenés à 190&nbsp;€&nbsp;HT dès 2&nbsp;000&nbsp;€&nbsp;HT de production dans le mois</span></div>
-      <div class="nr-fait"><b>0&nbsp;€</b><span>de droit d’entrée, sans engagement de durée</span></div>
-      <div class="nr-fait"><b>100+</b><span>banques et organismes conventionnés via Pretto Galaxie</span></div>
+    <span class="eyebrow">Pourquoi nous rejoindre</span>
+    <h2 class="nr-titre">Indépendant, <em>mais jamais isolé</em>. Et noir sur blanc.</h2>
+    <div class="nr-bento">
+      <div class="nr-tuile sombre large"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5c0 4.6 3.3 8.4 8 9.5 4.7-1.1 8-4.9 8-9.5v-5L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></span><h3>La liberté</h3><p>Votre organisation, vos clients, votre rythme. Sans engagement de durée, et sans clause de non-concurrence.</p></div>
+      <div class="nr-tuile orange"><p>d’abonnement offerts</p><div class="gros"><span data-compte="3">3</span><small>mois</small></div></div>
+      <div class="nr-tuile"><p>de droit d’entrée</p><div class="gros"><span data-compte="0">0</span><small>€</small></div></div>
+      <div class="nr-tuile sable"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 5.6M18 20a5 5 0 0 0-3-4.6"/></svg></span><h3>Le mentoring</h3><p>Un mentor dès votre premier dossier, qui suit 8 à 12 filleuls au plus.</p></div>
+      <div class="nr-tuile sable"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16M12 11.5l5.5 4.5"/></svg></span><h3>Le parrainage</h3><p>1&nbsp;% à vie sur chaque courtier que vous faites venir, 5&nbsp;% de plus si vous l’accompagnez.</p></div>
+      <div class="nr-tuile large"><p>par mois, ramenés à 190&nbsp;€&nbsp;HT dès 2&nbsp;000&nbsp;€&nbsp;HT de production dans le mois</p><div class="gros"><span data-compte="290">290</span><small>€ HT</small></div></div>
+      <div class="nr-tuile large"><p>banques et organismes conventionnés via Pretto Galaxie</p><div class="gros"><span data-compte="100">100</span><small>+</small></div></div>
+      <div class="nr-tuile"><p>offre complète : immobilier, assurance, regroupement, professionnel</p><div class="gros"><span data-compte="4">4</span><small>métiers</small></div></div>
+      <div class="nr-tuile"><p>réponse sous 24&nbsp;h à vos questions de dossier</p><div class="gros"><span data-compte="24">24</span><small>h</small></div></div>
     </div>
     <p class="nr-source">Conditions publiées par Pretto Galaxie (pretto.fr/galaxie), à jour au 30 novembre 2026.</p>
   </div>
 </section>
-
 
   <section class="wrap nr-candidater" id="candidater">
     <header class="section-head">
@@ -9541,33 +9568,88 @@
     }));
   })();
 
-  // ---------- Page Nous rejoindre (30/11/2026) : calculateur et apparitions ----------
+  // ---------- Page Nous rejoindre, version 2 (30/11/2026) ----------
   (() => {
-    const n = document.getElementById('nr-n');
-    if (!n) return;
+    const racine = document.getElementById('nr-lecteur');
+    if (!racine) return;
     const fmt = new Intl.NumberFormat('fr-FR');
     const $ = (id) => document.getElementById(id);
-    // ⚠ NIVEAU 1 SEULEMENT, ET C'EST VOULU : 5 % de la production des filleuls
-    // directs, + 1 % de sponsoring si l'on est aussi leur parrain (barème
-    // Pretto Galaxie). Les niveaux 2 à 5 dépendent de ce que font les filleuls
-    // eux-mêmes ; les projeter ici reviendrait à promettre.
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduit) document.querySelectorAll('#page-recrutement svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
+    // ⚠ CHAQUE COMPTEUR REPOSE SA VALEUR FINALE PAR MINUTERIE : si l'onglet
+    // passe en arrière-plan, requestAnimationFrame s'arrête et le montant
+    // resterait figé sur un chiffre intermédiaire.
+    const compte = (el, de, a, ms, suffixe) => {
+      if (reduit) { el.textContent = fmt.format(a) + suffixe; return; }
+      const t0 = performance.now();
+      const pas = (t) => {
+        const p = Math.max(0, Math.min(1, (t - t0) / ms));
+        el.textContent = fmt.format(Math.round(de + (a - de) * (1 - Math.pow(1 - p, 3)))) + suffixe;
+        if (p < 1) requestAnimationFrame(pas);
+      };
+      requestAnimationFrame(pas);
+      setTimeout(() => { el.textContent = fmt.format(a) + suffixe; }, ms + 300);
+    };
+    // le calculateur du niveau 1 : 5 % + 1 % de sponsoring (barème Pretto Galaxie)
+    let dernier = 7200;
     const calc = () => {
-      const k = +n.value, p = +$('nr-p').value, s = $('nr-s').checked;
-      $('nr-n-v').textContent = k;
-      $('nr-p-v').textContent = fmt.format(p) + '\u00A0€';
-      $('nr-r').textContent = fmt.format(Math.round(k * p * (0.05 + (s ? 0.01 : 0)))) + '\u00A0€';
+      const n = +$('nr-n').value, p = +$('nr-p').value, s = $('nr-s').checked;
+      $('nr-n-v').textContent = n;
+      $('nr-p-v').textContent = fmt.format(p) + ' €';
+      const v = Math.round(n * p * (0.05 + (s ? 0.01 : 0)));
+      compte($('nr-r'), dernier, v, 450, ' €'); dernier = v;
     };
     ['nr-n', 'nr-p', 'nr-s'].forEach((k) => $(k).addEventListener('input', calc));
+    // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
+    const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
+    const TOT = [3600, 12000, 24000, 34200, 40500];
+    const org = $('nr-org'); let totPrec = 0, minuterie = null;
+    const montrer = (k) => {
+      document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.classList.toggle('on', +b.dataset.an === k));
+      org.innerHTML = ANS[k].map((nb, i) => '<div class="nr-rang"><span>Niveau ' + (i + 1) + '</span><div class="nr-points">'
+        + Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (i * .12 + j * .04).toFixed(2) + 's"></i>').join('')
+        + '</div></div>').join('');
+      const c = ANS[k].reduce((x, y) => x + y, 0);
+      $('nr-tot-l').textContent = 'par an · ' + c + ' courtier' + (c > 1 ? 's' : '') + ' dans votre organisation';
+      compte($('nr-tot'), totPrec, TOT[k], 700, ' €'); totPrec = TOT[k];
+    };
+    const jouer = () => {
+      clearInterval(minuterie); totPrec = 0; montrer(0);
+      if (reduit) { montrer(4); return; }
+      let k = 0;
+      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); return; } montrer(k); }, 1500);
+    };
+    document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.addEventListener('click', () => { clearInterval(minuterie); montrer(+b.dataset.an); }));
+    $('nr-play').addEventListener('click', jouer);
+    montrer(4);
     calc();
-    const vus = document.querySelectorAll('.nr-vu');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    // la conversation : les bulles arrivent l'une après l'autre
+    const tel = document.querySelector('.nr-tel');
+    const tape = tel.querySelector('.nr-tape');
+    const bulles = () => {
+      const b = tel.querySelectorAll('.nr-bulle');
+      b.forEach((x) => { x.style.opacity = '0'; x.style.transform = 'translateY(10px)'; });
+      b.forEach((x, i) => setTimeout(() => { x.style.opacity = '1'; x.style.transform = 'none'; }, 400 + i * 1300));
+      tape.style.display = '';
+      setTimeout(() => { tape.style.display = 'none'; }, 400 + b.length * 1300);
+    };
+    // les arrivées
+    const vus = document.querySelectorAll('#page-recrutement .nr-vu, #page-recrutement .nr-bento');
+    const allumer = (el) => {
+      el.classList.add('vu');
+      if (el === racine) jouer();
+      if (el === tel) bulles();
+      if (el.classList.contains('nr-bento')) el.querySelectorAll('[data-compte]').forEach((s) => compte(s, 0, +s.dataset.compte, 1200, ''));
+    };
+    if (reduit || !('IntersectionObserver' in window)) { tape.style.display = 'none'; return; }
     let repondu = false;
     const io = new IntersectionObserver((es, obs) => {
       repondu = true;
-      es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
-    }, { threshold: 0.25 });
+      es.forEach((e) => { if (e.isIntersecting) { allumer(e.target); obs.unobserve(e.target); } });
+    }, { threshold: 0.3 });
     vus.forEach((el) => io.observe(el));
-    setTimeout(() => { if (!repondu) vus.forEach((el) => el.classList.add('vu')); }, 3000);
+    // filet : si l'observateur reste muet, tout est montré, bulles comprises
+    setTimeout(() => { if (!repondu) { vus.forEach((el) => el.classList.add('vu')); tape.style.display = 'none'; } }, 3000);
   })();
 
   // ---------- Arrivées au défilement ----------
