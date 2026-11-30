@@ -3666,7 +3666,12 @@
      ⚠ LE SURVOL EST SOUS `@media (hover: hover)` : au doigt, `:hover` reste
      collé sur la dernière tuile touchée après le clic, et deux lignes
      paraissent choisies. */
-  .rdv-projets { display: grid; gap: 7px; }
+  /* ⚠ DEUX COLONNES, ET LA CINQUIÈME TUILE PREND TOUTE LA LARGEUR
+     (30/11/2026, Mickael : « pour le type de projet mets les sur 2 colonnes »).
+     Les quatre premières sont des projets de client ; « Rejoindre l'équipe »
+     n'en est pas un, et la ligne entière le dit sans qu'on ait à l'écrire. */
+  .rdv-projets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .rdv-projets .rdv-projet:last-child { grid-column: 1 / -1; }
   .rdv-projet {
     text-align: left;
     display: flex;
@@ -3859,6 +3864,13 @@
     border-radius: 12px;
   }
   .rs-item { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  /* ⚠ LE FORMAT NE S'AFFICHE QU'UNE FOIS L'ÉTAPE 2 ATTEINTE (30/11/2026,
+     Mickael : « vu qu'on est à l'étape 1 enlève le format »). Avant cela,
+     « Par téléphone · 20 min » est un défaut que personne n'a choisi — la
+     même chose que le projet pré-coché retiré le 25/11. Il ne se recache plus
+     ensuite : une valeur déjà choisie qui s'efface donne l'impression de
+     l'avoir perdue. */
+  .rdv-resume.avant-le-format #rs-format { display: none; }
   .rs-lab { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
             color: var(--muted); font-weight: 700; }
   .rs-val { font-size: 14px; font-weight: 650; color: var(--ink); padding: 0 3px;
@@ -3986,6 +3998,9 @@
     .rdv-jalon button { flex-direction: column; align-items: flex-start; gap: 5px; }
     .rdv-jalon .j-nom { font-size: 11.5px; }
     .rdv-resume { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    /* Deux tuiles de projet côte à côte sur un téléphone couperaient les
+       libellés les plus longs en deux lignes : on repasse à une colonne. */
+    .rdv-projets { grid-template-columns: minmax(0, 1fr); }
     /* Le bouton qui fait avancer passe en premier au doigt. */
     .rdv-nav { flex-direction: column-reverse; }
     .rdv-nav .btn { width: 100%; }
@@ -8264,7 +8279,7 @@
              `majRecap()` remplit depuis toujours. -->
         <div class="rdv-resume" id="rdv-resume">
           <span class="rs-item" id="rs-projet"><span class="rs-lab">Projet</span><span class="rs-val todo-val">À choisir</span></span>
-          <span class="rs-item"><span class="rs-lab">Format</span><span class="rs-val" id="r-mode">Par téléphone · 20 min</span></span>
+          <span class="rs-item" id="rs-format"><span class="rs-lab">Format</span><span class="rs-val" id="r-mode">Par téléphone · 20 min</span></span>
           <span class="rs-item"><span class="rs-lab">Jour</span><span class="rs-val todo-val" id="r-date">À choisir</span></span>
           <span class="rs-item"><span class="rs-lab">Heure</span><span class="rs-val todo-val" id="r-heure">À choisir</span></span>
         </div>
@@ -10646,6 +10661,7 @@
     const etapes = Array.from(form.querySelectorAll('.rdv-etape'));
     const jalons = Array.from(document.querySelectorAll('#rdv-jalons .rdv-jalon'));
     let etapeVue = 1;
+    let etapeAtteinte = 1;   /* la plus loin où l'on soit allé, jamais en arrière */
 
     /* Ce qui manque pour quitter une étape, ou '' si l'on peut avancer.
        ⚠ ON N'ANNONCE QU'UN MANQUE À LA FOIS : trois reproches d'un coup se
@@ -10667,8 +10683,14 @@
       return '';
     }
 
-    function vaEtape(n, enArriere) {
+    /* `sansFocus` : au tout premier affichage. Poser le focus sur le titre
+       dès l'arrivée sur la page y dessine un anneau de mise au point, comme si
+       l'on venait de tabuler dessus. */
+    function vaEtape(n, enArriere, sansFocus) {
       etapeVue = n;
+      if (n > etapeAtteinte) etapeAtteinte = n;
+      const resumeBoite = document.getElementById('rdv-resume');
+      if (resumeBoite) resumeBoite.classList.toggle('avant-le-format', etapeAtteinte < 2);
       form.classList.toggle('va-en-arriere', !!enArriere);
       etapes.forEach((e) => e.classList.toggle('est-vue', Number(e.dataset.etape) === n));
       jalons.forEach((j) => {
@@ -10683,7 +10705,7 @@
          le bouton « Continuer » d'un bloc devenu invisible, et le lecteur
          d'écran n'annonce jamais la nouvelle question. */
       const titre = etapes[n - 1] && etapes[n - 1].querySelector('.rdv-etape-titre');
-      if (titre) titre.focus({ preventScroll: true });
+      if (titre && !sansFocus) titre.focus({ preventScroll: true });
       const carte = document.querySelector('.rdv-carte');
       if (carte) {
         const haut = carte.getBoundingClientRect().top + window.scrollY - 90;
@@ -10744,7 +10766,7 @@
       }).observe(resume, { childList: true, characterData: true, subtree: true });
     }
 
-    vaEtape(1);
+    vaEtape(1, false, true);   /* au chargement : pas de focus, donc pas d'anneau */
 
     dessineJours();
     dessineCreneaux();

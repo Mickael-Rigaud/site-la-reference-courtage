@@ -1236,6 +1236,7 @@
     const etapes = Array.from(form.querySelectorAll('.rdv-etape'));
     const jalons = Array.from(document.querySelectorAll('#rdv-jalons .rdv-jalon'));
     let etapeVue = 1;
+    let etapeAtteinte = 1;   /* la plus loin où l'on soit allé, jamais en arrière */
 
     /* Ce qui manque pour quitter une étape, ou '' si l'on peut avancer.
        ⚠ ON N'ANNONCE QU'UN MANQUE À LA FOIS : trois reproches d'un coup se
@@ -1257,8 +1258,14 @@
       return '';
     }
 
-    function vaEtape(n, enArriere) {
+    /* `sansFocus` : au tout premier affichage. Poser le focus sur le titre
+       dès l'arrivée sur la page y dessine un anneau de mise au point, comme si
+       l'on venait de tabuler dessus. */
+    function vaEtape(n, enArriere, sansFocus) {
       etapeVue = n;
+      if (n > etapeAtteinte) etapeAtteinte = n;
+      const resumeBoite = document.getElementById('rdv-resume');
+      if (resumeBoite) resumeBoite.classList.toggle('avant-le-format', etapeAtteinte < 2);
       form.classList.toggle('va-en-arriere', !!enArriere);
       etapes.forEach((e) => e.classList.toggle('est-vue', Number(e.dataset.etape) === n));
       jalons.forEach((j) => {
@@ -1273,7 +1280,7 @@
          le bouton « Continuer » d'un bloc devenu invisible, et le lecteur
          d'écran n'annonce jamais la nouvelle question. */
       const titre = etapes[n - 1] && etapes[n - 1].querySelector('.rdv-etape-titre');
-      if (titre) titre.focus({ preventScroll: true });
+      if (titre && !sansFocus) titre.focus({ preventScroll: true });
       const carte = document.querySelector('.rdv-carte');
       if (carte) {
         const haut = carte.getBoundingClientRect().top + window.scrollY - 90;
@@ -1334,7 +1341,7 @@
       }).observe(resume, { childList: true, characterData: true, subtree: true });
     }
 
-    vaEtape(1);
+    vaEtape(1, false, true);   /* au chargement : pas de focus, donc pas d'anneau */
 
     dessineJours();
     dessineCreneaux();
