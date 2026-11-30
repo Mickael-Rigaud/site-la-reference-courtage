@@ -2743,26 +2743,18 @@
 
   /* ---- la rue vit (30/11/2026, deuxième demande de dynamisme) ----
      ⚠ `transform-box: fill-box` SUR CHAQUE GROUPE ANIMÉ. Sans lui, l'origine
-     d'un `transform` SVG se calcule sur le repère entier du dessin : le
-     passant part à l'autre bout de la rue et le volet pivote dans le ciel. */
+     d'un `transform` SVG se calcule sur le repère entier du dessin, et le
+     volet pivote dans le ciel au lieu de tourner sur son gond. */
   /* ⚠ PLUS DE PASSANTS NI DE SCOOTER (30/11/2026). Mickael : « enlève les
      bonhommes qui bougent, ça va ralentir le site pour rien ». C'étaient
      quatre animations infinies qui traversaient en permanence les 1 600
-     unités du dessin. Les pigeons et les volets restent : ils bougent sur
-     place, de quelques pixels. */
-  .fp-pigeon, .fp-volet { transform-box: fill-box; will-change: transform; }
+     unités du dessin. Les pigeons sont partis à leur tour le même jour
+     (« enlève les pigeons stp »). Il ne reste que les deux volets, qui
+     pivotent sur place : tout le reste du mouvement passe par le SURVOL. */
+  .fp-volet { transform-box: fill-box; will-change: transform; }
 
 
 
-  .fp-pigeon { animation: fp-picore 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
-  .fp-pigeon-b { animation-duration: 4.3s; animation-delay: -1.6s; }
-  .fp-pigeon-c { animation-duration: 3.9s; animation-delay: -2.8s; }
-  @keyframes fp-picore {
-    0%, 62%, 100% { transform: rotate(0deg) translateY(0); }
-    70%           { transform: rotate(22deg) translateY(2px); }
-    80%           { transform: rotate(0deg) translateY(-3px); }
-    88%           { transform: rotate(18deg) translateY(1px); }
-  }
 
   /* les volets s'ouvrent et se referment : le battant pivote sur son gond,
      donc l'origine est au bord extérieur, pas au centre */
@@ -2950,8 +2942,7 @@
       opacity: 1; transform: none; transition: none;
     }
     .fp-chemin path.is-drawn { transition: none; }
-    .fp-store, .fp-parasol, .fp-enseigne-plaque,
-    .fp-pigeon, .fp-volet { animation: none; }
+    .fp-store, .fp-parasol, .fp-enseigne-plaque, .fp-volet { animation: none; }
     details.fp-tuile[open] .fp-detail { animation: none; }
     .fp-chevron { transition: none; }
     .fp-frise li, .fp-frise li.is-actif { transition: none; transform: none; }
@@ -7630,23 +7621,24 @@
             <circle cx="1090" cy="370" r="7"/><circle cx="1106" cy="369" r="7"/><circle cx="1120" cy="372" r="6"/>
           </g>
 
-          <!-- ===== LA RUE VIT =====
-               Mickael, 30/11 : « la page vit en permanence ». Trois passants,
-               un scooter, trois pigeons, deux volets qui s'ouvrent. Tout est
-               en dernier dans le SVG, donc DEVANT les stores et les parasols.
-               ⚠ Chaque groupe animé porte `transform-box: fill-box` côté CSS :
-               sans lui l'origine du transform se calcule sur le repère entier
-               du dessin et le passant part à l'autre bout de la rue. -->
+          <!-- ===== CE QUI BOUGE ENCORE DANS LA RUE =====
+               Deux volets qui s'ouvrent et se referment, et rien d'autre ici.
+               La scène a d'abord porté trois passants, un scooter et trois
+               pigeons ; Mickael les a fait retirer le 30/11 en deux fois —
+               « ça va ralentir le site pour rien », puis « enlève les pigeons ».
+               Le mouvement de cette page passe désormais par le SURVOL.
+               ⚠ CE COMMENTAIRE PART EN LIGNE : `generer-site.py` ne retire pas
+               les commentaires HTML, il est lisible dans le source de la page
+               publiée. Un commentaire laissé faux est une information fausse
+               en ligne — c'est pour ça qu'il est corrigé ici et pas plus tard.
+               ⚠ `transform-box: fill-box` est indispensable côté CSS : sans
+               lui, l'origine du transform se calcule sur le repère entier du
+               dessin et le volet pivote dans le ciel. -->
           <g class="fp-volets">
             <g class="fp-volet"><rect x="250" y="164" width="11" height="48" fill="#5C7F6B"/></g>
             <g class="fp-volet fp-volet-b"><rect x="1389" y="194" width="11" height="48" fill="#5C7F6B"/></g>
           </g>
 
-          <g class="fp-pigeons">
-            <g class="fp-pigeon"><ellipse cx="420" cy="392" rx="11" ry="7" fill="#7E8794"/><circle cx="430" cy="385" r="4.6" fill="#8D96A3"/><path d="M433 384.4h4l-4 2z" fill="#D9A441"/></g>
-            <g class="fp-pigeon fp-pigeon-b"><ellipse cx="868" cy="396" rx="10" ry="6.4" fill="#737C89"/><circle cx="877" cy="390" r="4.2" fill="#848D9A"/><path d="M880 389.4h3.6l-3.6 1.9z" fill="#D9A441"/></g>
-            <g class="fp-pigeon fp-pigeon-c"><ellipse cx="1312" cy="393" rx="10.5" ry="6.6" fill="#7E8794"/><circle cx="1322" cy="386.6" r="4.4" fill="#8D96A3"/><path d="M1325 386h3.8l-3.8 2z" fill="#D9A441"/></g>
-          </g>
 
 
         </svg>
