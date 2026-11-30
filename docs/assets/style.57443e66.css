@@ -4672,6 +4672,10 @@
   @media (max-width: 900px) { .nr-remu-grille, .nr-lecteur { grid-template-columns: 1fr; } }
   /* --- le calculateur par niveau --- */
   .nr-calc-aide { margin: -6px 0 12px; font-size: 14px; color: var(--ink-2); }
+  .nr-prod { margin-top: 14px; padding: 4px 14px 12px; border-radius: 14px; border: 1px dashed var(--line-strong); }
+  .nr-prod label { margin-top: 10px; }
+  .nr-prod-r { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+  .nr-prod-r b { color: var(--ink); font-variant-numeric: tabular-nums; }
   .nr-pas-l { display: grid; gap: 6px; }
   .nr-pas { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; align-items: center; gap: 12px; padding: 7px 10px 7px 14px; border-radius: 14px; background: var(--ground-3); transition: background .25s, opacity .25s; }
   .nr-pas.zero { opacity: .55; }

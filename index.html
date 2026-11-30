@@ -4678,6 +4678,10 @@
   @media (max-width: 900px) { .nr-remu-grille, .nr-lecteur { grid-template-columns: 1fr; } }
   /* --- le calculateur par niveau --- */
   .nr-calc-aide { margin: -6px 0 12px; font-size: 14px; color: var(--ink-2); }
+  .nr-prod { margin-top: 14px; padding: 4px 14px 12px; border-radius: 14px; border: 1px dashed var(--line-strong); }
+  .nr-prod label { margin-top: 10px; }
+  .nr-prod-r { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+  .nr-prod-r b { color: var(--ink); font-variant-numeric: tabular-nums; }
   .nr-pas-l { display: grid; gap: 6px; }
   .nr-pas { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; align-items: center; gap: 12px; padding: 7px 10px 7px 14px; border-radius: 14px; background: var(--ground-3); transition: background .25s, opacity .25s; }
   .nr-pas.zero { opacity: .55; }
@@ -8252,8 +8256,18 @@
             <div class="nr-pas zero"><span class="nr-pas-n">Niveau 5<small>0,5 %</small></span><div class="nr-pas-c"><button type="button" data-niv="4" data-d="-1" aria-label="Un de moins : Niveau 5">−</button><output id="nr-c4">0</output><button type="button" data-niv="4" data-d="1" aria-label="Un de plus : Niveau 5">+</button></div><b id="nr-m4">0&nbsp;€</b></div>
             <div class="nr-pas parrain"><span class="nr-pas-n">Dont venus par vous<small>+ 1&nbsp;% de parrainage</small></span><div class="nr-pas-c"><button type="button" data-niv="p" data-d="-1" aria-label="Un de moins : Dont venus par vous">−</button><output id="nr-cp">2</output><button type="button" data-niv="p" data-d="1" aria-label="Un de plus : Dont venus par vous">+</button></div><b id="nr-mp">1&nbsp;200&nbsp;€</b></div>
           </div>
-          <label for="nr-p">Production annuelle de chacun <output id="nr-p-v">60&nbsp;000&nbsp;€</output></label>
-          <input type="range" id="nr-p" min="20000" max="150000" step="5000" value="60000">
+          <!-- ⚠ LA PRODUCTION SE DÉDUIT DES DOSSIERS (30/11/2026, Élodie) :
+               dossiers financés par an × rémunération moyenne par dossier.
+               2 500 € HT par dossier est une valeur de départ choisie par
+               Élodie, Pretto Galaxie n'en publie pas ; 24 × 2 500 € retombe
+               sur les 60 000 € du scénario publié. -->
+          <div class="nr-prod">
+            <label for="nr-d">Dossiers financés par filleul et par an <output id="nr-d-v">24</output></label>
+            <input type="range" id="nr-d" min="4" max="60" step="1" value="24">
+            <label for="nr-e">Rémunération moyenne par dossier <output id="nr-e-v">2&nbsp;500&nbsp;€&nbsp;HT</output></label>
+            <input type="range" id="nr-e" min="1000" max="5000" step="100" value="2500">
+            <p class="nr-prod-r">Soit <b id="nr-p-v">60&nbsp;000&nbsp;€&nbsp;HT</b> de production par filleul et par an</p>
+          </div>
           <div class="nr-res"><b id="nr-r">12&nbsp;000&nbsp;€</b><span>par an, en plus de vos propres dossiers</span></div>
         </div>
       <div class="nr-lecteur nr-vu" id="nr-lecteur">
@@ -9647,8 +9661,10 @@
     let par = 2, dernier = 12000;
     const euros = (v) => fmt.format(v) + ' €';
     const calc = () => {
-      const p = +$('nr-p').value;
-      $('nr-p-v').textContent = euros(p);
+      const d = +$('nr-d').value, e = +$('nr-e').value, p = d * e;
+      $('nr-d-v').textContent = d;
+      $('nr-e-v').textContent = euros(e) + '\u00a0HT';
+      $('nr-p-v').textContent = euros(p) + '\u00a0HT';
       par = Math.min(par, NB[0]);
       let tot = 0;
       NB.forEach((n, i) => {
@@ -9671,7 +9687,7 @@
       calc();
       const l = b.closest('.nr-pas'); l.classList.remove('bump'); void l.offsetWidth; l.classList.add('bump');
     }));
-    $('nr-p').addEventListener('input', calc);
+    ['nr-d', 'nr-e'].forEach((k) => $(k).addEventListener('input', calc));
     // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
     const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
     const TOT = [3600, 12000, 24000, 34200, 40500];

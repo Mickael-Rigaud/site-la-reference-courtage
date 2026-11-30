@@ -444,8 +444,10 @@
     let par = 2, dernier = 12000;
     const euros = (v) => fmt.format(v) + ' €';
     const calc = () => {
-      const p = +$('nr-p').value;
-      $('nr-p-v').textContent = euros(p);
+      const d = +$('nr-d').value, e = +$('nr-e').value, p = d * e;
+      $('nr-d-v').textContent = d;
+      $('nr-e-v').textContent = euros(e) + '\u00a0HT';
+      $('nr-p-v').textContent = euros(p) + '\u00a0HT';
       par = Math.min(par, NB[0]);
       let tot = 0;
       NB.forEach((n, i) => {
@@ -468,7 +470,7 @@
       calc();
       const l = b.closest('.nr-pas'); l.classList.remove('bump'); void l.offsetWidth; l.classList.add('bump');
     }));
-    $('nr-p').addEventListener('input', calc);
+    ['nr-d', 'nr-e'].forEach((k) => $(k).addEventListener('input', calc));
     // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
     const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
     const TOT = [3600, 12000, 24000, 34200, 40500];
