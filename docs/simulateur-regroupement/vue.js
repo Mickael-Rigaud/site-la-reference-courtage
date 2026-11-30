@@ -14,8 +14,8 @@
    `.lampe`. Renommer l'une d'elles ne casse rien visiblement : la page
    s'affiche, simplement nue. Il faut donc la regarder, pas la supposer.
    ===================================================================== */
-import { questions, TYPES_CREDIT, CREDITS_MAX } from './parcours.js?v=4a6174fe';
-import { verdict, totaux, fourchettePrete, seuilsPrets, BAREME, dureesProposees } from './moteur.js?v=4a6174fe';
+import { questions, TYPES_CREDIT, CREDITS_MAX } from './parcours.js?v=70c94bce';
+import { verdict, totaux, fourchettePrete, seuilsPrets, BAREME, dureesProposees } from './moteur.js?v=70c94bce';
 
 const $ = (s) => document.querySelector(s);
 const R = {};              // les réponses, au fil du parcours
@@ -1450,6 +1450,11 @@ function envoyerAuCrm(v) {
       consent: R.consent === true,
       consent_text: 'J’accepte que mes réponses soient utilisées pour étudier mon projet et me recontacter. Elles ne sont ni vendues ni cédées.',
       source_url: location.href,
+      /* ⚠ OUBLIÉ JUSQU'AU 30/11/2026 : sans `prepa`, le serveur ne
+         rattachait pas l'étude au dossier du rendez-vous et en ouvrait un
+         second. Même règle que le simulateur immobilier : le lien
+         `?prepa=1`, ou des coordonnées reprises du rendez-vous. */
+      prepa: (() => { try { return new URLSearchParams(location.search).get('prepa') === '1'; } catch (e) { return false; } })() || R.__rdv === true,
     }),
   }).catch(() => {
     /* ⚠ ON NE REMET PAS `envoye` À FAUX. Un réseau qui coupe au mauvais
