@@ -872,11 +872,23 @@
     const projetEl = document.getElementById('r-projet');
     const tuilesProjet = Array.from(projetEl.querySelectorAll('.rdv-projet'));
     let projetChoisi = '';
+    /* ⚠ LE MÊME TEST EST ÉCRIT À TROIS ENDROITS, et les trois doivent rester
+       d'accord : ici, dans `rdv-worker/src/emails.js` (`estCandidature`, qui
+       décide du vert et du sujet « CANDIDATURE »), et dans la fonction Supabase
+       `rdv-courtage` (qui range la demande dans `courtage_candidatures` au lieu
+       d'ouvrir une affaire). Tous testent LE MOT, jamais l'égalité avec le
+       libellé : la liste des projets peut être reformulée un jour, et une
+       égalité stricte ferait silencieusement retomber les candidatures dans la
+       file des emprunteurs. */
+    const estCandidature = (p) => /rejoindre/i.test(String(p || ''));
     projetEl.addEventListener('click', (ev) => {
       const tuile = ev.target.closest('.rdv-projet');
       if (!tuile) return;
       projetChoisi = tuile.dataset.projet || '';
       tuilesProjet.forEach((t) => t.setAttribute('aria-pressed', t === tuile ? 'true' : 'false'));
+      /* Le formulaire change de visage : le champ du parcours paraît, celui
+         du projet se retire. Voir `.pour-candidat` / `.pour-client`. */
+      form.classList.toggle('est-candidature', estCandidature(projetChoisi));
       montantSelonProjet();
     });
     const ligneMontant = document.getElementById('r-ligne-montant');
@@ -935,7 +947,13 @@
       const projet = projetChoisi;
       const montant = document.getElementById('r-montant').value.trim();
       const ville = document.getElementById('r-ville').value.trim();
-      const mot = document.getElementById('r-mot').value.trim();
+      /* ⚠ ON LIT LE CHAMP QUI EST À L'ÉCRAN, pas les deux. L'autre garde ce
+         que le visiteur y avait tapé avant de changer de projet : l'envoyer
+         ferait arriver, sur une candidature, une phrase sur un apport
+         immobilier — et personne ne comprendrait d'où elle sort. */
+      const mot = (estCandidature(projetChoisi)
+        ? document.getElementById('r-parcours')
+        : document.getElementById('r-mot')).value.trim();
       const piege = document.getElementById('r-piege').value;
 
       if (!etat.jour || etat.heure === null) { statusEl.textContent = 'Choisissez un jour et un horaire.'; return; }

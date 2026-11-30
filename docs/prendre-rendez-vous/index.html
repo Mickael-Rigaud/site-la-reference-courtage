@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.7fa26972.css">
+<link rel="stylesheet" href="/assets/style.360750cc.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -304,9 +304,25 @@
                 <input type="text" id="r-ville" autocomplete="address-level2" placeholder="Nice">
               </div>
             </div>
-            <div class="form-field">
+            <div class="form-field pour-client">
               <label for="r-mot">Un mot sur votre situation (facultatif)</label>
               <textarea id="r-mot" placeholder="Apport, calendrier, situation…"></textarea>
+            </div>
+            <!-- ⚠ CE CHAMP N'EXISTE QUE POUR « REJOINDRE L'ÉQUIPE » (30/11/2026,
+                 Mickael : « quand on clique sur "rejoindre l'équipe" je voudrais
+                 qu'un champ apparaisse pour demander la situation
+                 professionnelle actuelle, l'expérience »). Il remplace le champ
+                 générique ci-dessus plutôt que de s'ajouter à lui : deux boîtes
+                 qui demandent « votre situation » l'une sous l'autre, et le
+                 candidat ne sait plus laquelle remplir.
+                 ⚠ SON TEXTE PART DANS `message`, la clé qui existe déjà de bout
+                 en bout jusqu'à `courtage_candidatures`, où il s'affiche en tête
+                 de la fiche. Une clé neuve aurait demandé de modifier le worker
+                 ET la fonction Supabase pour arriver exactement au même
+                 endroit. -->
+            <div class="form-field pour-candidat" id="r-champ-parcours">
+              <label for="r-parcours">Votre situation aujourd’hui et votre expérience</label>
+              <textarea id="r-parcours" placeholder="Courtier depuis trois ans en agence, une trentaine de dossiers par an — ou en reconversion, et pourquoi…"></textarea>
             </div>
             <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
               <label for="r-piege">Ne pas remplir</label>
@@ -420,6 +436,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.10682b04.js" defer></script>
+<script src="/assets/site.1759f256.js" defer></script>
 </body>
 </html>

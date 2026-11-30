@@ -3850,6 +3850,12 @@
   .rdv-form .form-field label { font-size: 11.5px; letter-spacing: 0.05em; }
   .rdv-form input, .rdv-form select, .rdv-form textarea { padding: 11px 14px; font-size: 14.5px; }
   .rdv-form textarea { min-height: 84px; }
+  /* ⚠ CACHÉ PAR DÉFAUT, ET C'EST LE FORMULAIRE QUI DÉCIDE. `display: none`
+     retire aussi du parcours au clavier, ce qu'un `opacity: 0` ne ferait pas :
+     un champ invisible mais tabulable est pire qu'un champ absent. */
+  .rdv-form .pour-candidat { display: none; }
+  .rdv-form.est-candidature .pour-candidat { display: flex; }
+  .rdv-form.est-candidature .pour-client { display: none; }
   .rdv-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .rdv-status { font-size: 13.5px; font-weight: 600; color: var(--sea-ink); min-height: 18px; }
 
@@ -8206,9 +8212,25 @@
                 <input type="text" id="r-ville" autocomplete="address-level2" placeholder="Nice">
               </div>
             </div>
-            <div class="form-field">
+            <div class="form-field pour-client">
               <label for="r-mot">Un mot sur votre situation (facultatif)</label>
               <textarea id="r-mot" placeholder="Apport, calendrier, situation…"></textarea>
+            </div>
+            <!-- ⚠ CE CHAMP N'EXISTE QUE POUR « REJOINDRE L'ÉQUIPE » (30/11/2026,
+                 Mickael : « quand on clique sur "rejoindre l'équipe" je voudrais
+                 qu'un champ apparaisse pour demander la situation
+                 professionnelle actuelle, l'expérience »). Il remplace le champ
+                 générique ci-dessus plutôt que de s'ajouter à lui : deux boîtes
+                 qui demandent « votre situation » l'une sous l'autre, et le
+                 candidat ne sait plus laquelle remplir.
+                 ⚠ SON TEXTE PART DANS `message`, la clé qui existe déjà de bout
+                 en bout jusqu'à `courtage_candidatures`, où il s'affiche en tête
+                 de la fiche. Une clé neuve aurait demandé de modifier le worker
+                 ET la fonction Supabase pour arriver exactement au même
+                 endroit. -->
+            <div class="form-field pour-candidat" id="r-champ-parcours">
+              <label for="r-parcours">Votre situation aujourd’hui et votre expérience</label>
+              <textarea id="r-parcours" placeholder="Courtier depuis trois ans en agence, une trentaine de dossiers par an — ou en reconversion, et pourquoi…"></textarea>
             </div>
             <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
               <label for="r-piege">Ne pas remplir</label>
@@ -10158,11 +10180,23 @@
     const projetEl = document.getElementById('r-projet');
     const tuilesProjet = Array.from(projetEl.querySelectorAll('.rdv-projet'));
     let projetChoisi = '';
+    /* ⚠ LE MÊME TEST EST ÉCRIT À TROIS ENDROITS, et les trois doivent rester
+       d'accord : ici, dans `rdv-worker/src/emails.js` (`estCandidature`, qui
+       décide du vert et du sujet « CANDIDATURE »), et dans la fonction Supabase
+       `rdv-courtage` (qui range la demande dans `courtage_candidatures` au lieu
+       d'ouvrir une affaire). Tous testent LE MOT, jamais l'égalité avec le
+       libellé : la liste des projets peut être reformulée un jour, et une
+       égalité stricte ferait silencieusement retomber les candidatures dans la
+       file des emprunteurs. */
+    const estCandidature = (p) => /rejoindre/i.test(String(p || ''));
     projetEl.addEventListener('click', (ev) => {
       const tuile = ev.target.closest('.rdv-projet');
       if (!tuile) return;
       projetChoisi = tuile.dataset.projet || '';
       tuilesProjet.forEach((t) => t.setAttribute('aria-pressed', t === tuile ? 'true' : 'false'));
+      /* Le formulaire change de visage : le champ du parcours paraît, celui
+         du projet se retire. Voir `.pour-candidat` / `.pour-client`. */
+      form.classList.toggle('est-candidature', estCandidature(projetChoisi));
       montantSelonProjet();
     });
     const ligneMontant = document.getElementById('r-ligne-montant');
@@ -10221,7 +10255,13 @@
       const projet = projetChoisi;
       const montant = document.getElementById('r-montant').value.trim();
       const ville = document.getElementById('r-ville').value.trim();
-      const mot = document.getElementById('r-mot').value.trim();
+      /* ⚠ ON LIT LE CHAMP QUI EST À L'ÉCRAN, pas les deux. L'autre garde ce
+         que le visiteur y avait tapé avant de changer de projet : l'envoyer
+         ferait arriver, sur une candidature, une phrase sur un apport
+         immobilier — et personne ne comprendrait d'où elle sort. */
+      const mot = (estCandidature(projetChoisi)
+        ? document.getElementById('r-parcours')
+        : document.getElementById('r-mot')).value.trim();
       const piege = document.getElementById('r-piege').value;
 
       if (!etat.jour || etat.heure === null) { statusEl.textContent = 'Choisissez un jour et un horaire.'; return; }

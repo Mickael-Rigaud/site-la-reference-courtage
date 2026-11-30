@@ -3844,6 +3844,12 @@
   .rdv-form .form-field label { font-size: 11.5px; letter-spacing: 0.05em; }
   .rdv-form input, .rdv-form select, .rdv-form textarea { padding: 11px 14px; font-size: 14.5px; }
   .rdv-form textarea { min-height: 84px; }
+  /* ⚠ CACHÉ PAR DÉFAUT, ET C'EST LE FORMULAIRE QUI DÉCIDE. `display: none`
+     retire aussi du parcours au clavier, ce qu'un `opacity: 0` ne ferait pas :
+     un champ invisible mais tabulable est pire qu'un champ absent. */
+  .rdv-form .pour-candidat { display: none; }
+  .rdv-form.est-candidature .pour-candidat { display: flex; }
+  .rdv-form.est-candidature .pour-client { display: none; }
   .rdv-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .rdv-status { font-size: 13.5px; font-weight: 600; color: var(--sea-ink); min-height: 18px; }
 
