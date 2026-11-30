@@ -3612,48 +3612,19 @@
   #page-rdv .rdv-day[aria-pressed="true"],
   #page-rdv .rdv-slot[aria-pressed="true"] { background: var(--sea); }
   #page-rdv .rdv-mode[aria-pressed="true"] { background: var(--sea-soft); }
-  #page-rdv .rdv-side { background: #FFFFFF; }
+  #page-rdv .rdv-carte { background: #FFFFFF; }
   #page-rdv .rdv-arrow { background: color-mix(in oklab, #FFFFFF 92%, transparent); }
   /* le mois passe parfois sur la mer du décor : on renforce son contraste */
   #page-rdv .rdv-step-hint { color: var(--ink-2); font-weight: 600; }
 
   /* ---------- PRISE DE RENDEZ-VOUS ---------- */
-  .rdv-hero { padding: clamp(40px, 6vw, 76px) 0 clamp(24px, 3vw, 38px); }
-  .rdv-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 352px;
-    gap: clamp(24px, 3.5vw, 52px);
-    align-items: start;
-    padding-bottom: clamp(60px, 8vw, 100px);
-  }
-
-  .rdv-step { margin-bottom: 34px; }
-  .rdv-step-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .rdv-step-num {
-    width: 30px; height: 30px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--sea-soft);
-    color: var(--sea-ink);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .rdv-step h3 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 19px;
-    letter-spacing: -0.005em;
-    color: var(--ink);
-  }
-  .rdv-step-hint { font-size: 13px; color: var(--muted); margin: -8px 0 14px 42px; }
+  .rdv-hero { padding: clamp(40px, 6vw, 76px) 0 clamp(20px, 2.6vw, 32px); }
+  /* ⚠ `.rdv-grid`, `.rdv-step`, `.rdv-step-head` et `.rdv-step-num` ont été
+     RETIRÉS le 30/11/2026 avec les deux colonnes : plus aucun élément ne les
+     portait. Du style qu'aucun sélecteur ne peut plus atteindre se lit comme
+     du style vivant par le prochain qui passe.
+     `.rdv-step-hint` reste : le nom du mois, au-dessus de la semaine. */
+  .rdv-step-hint { font-size: 13px; color: var(--muted); margin: 6px 0 12px; }
 
   /* type de rendez-vous */
   .rdv-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -3810,36 +3781,131 @@
   .rdv-slot:disabled:hover { border-color: var(--line); transform: none; }
   .rdv-loading { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); }
 
-  /* panneau récapitulatif */
-  .rdv-side {
-    position: sticky;
-    top: calc(var(--nav-h) + 18px);
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 24px 24px 26px;
+  /* ===== LE PARCOURS EN TROIS ÉTAPES (30/11/2026) =====
+     Une seule carte, centrée, posée sur le décor de la promenade. Le
+     formulaire n'est plus une colonne de dix champs : il n'y en a jamais plus
+     de cinq à l'écran. */
+  .rdv-carte {
+    max-width: 780px;
+    margin: 0 auto clamp(60px, 8vw, 100px);
+    padding: clamp(20px, 3vw, 36px);
     background: var(--ground-3);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: 0 24px 48px -28px rgba(var(--shade), .45);
+    border-radius: 22px;
+    box-shadow: 0 30px 70px -34px rgba(var(--shade), .5);
   }
-  .rdv-side h3 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 18px;
-    color: var(--ink);
+
+  /* --- la barre de progression --- */
+  .rdv-jalons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+    gap: 6px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
   }
-  .rdv-recap { display: flex; flex-direction: column; gap: 12px; }
-  .rdv-recap-line {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    font-size: 14.5px;
-    color: var(--ink);
+  /* ⚠ LES TROIS TRAITS DOIVENT S'ALIGNER. « Vos coordonnées » passe sur deux
+     lignes au téléphone : sans `stretch` + `height: 100%`, son trait descend
+     sous les deux autres et la barre cesse de se lire comme une barre. */
+  .rdv-jalon { display: flex; }
+  .rdv-jalon button {
+    width: 100%;
+    height: 100%;
+    display: flex; align-items: center; gap: 9px;
+    padding: 6px 2px 12px;
+    background: none; border: 0;
+    border-bottom: 3px solid var(--line);
+    text-align: left;
+    color: var(--muted);
+    cursor: default;
+    transition: color .25s, border-color .25s;
   }
-  .rdv-recap-line svg { color: var(--sea); flex-shrink: 0; margin-top: 2px; }
-  .rdv-recap-line .todo-val { color: var(--muted); font-style: italic; }
+  .rdv-jalon .j-num {
+    width: 24px; height: 24px; flex-shrink: 0;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--line); color: var(--ink-2);
+    font-family: var(--display); font-weight: 700; font-size: 12.5px;
+    transition: background .25s, color .25s, transform .25s cubic-bezier(.2,.8,.2,1);
+  }
+  .rdv-jalon .j-nom { font-size: 13px; font-weight: 650; line-height: 1.2; }
+  .rdv-jalon.est-vue button { color: var(--ink); border-bottom-color: var(--sea); }
+  .rdv-jalon.est-vue .j-num { background: var(--sea); color: #FFFFFF; transform: scale(1.08); }
+  /* ⚠ SEULE UNE ÉTAPE DÉJÀ FAITE SE RECLIQUE. Revenir en arrière est sûr ;
+     sauter en avant permettrait d'arriver à l'envoi sans avoir choisi. */
+  .rdv-jalon.est-faite button {
+    color: var(--ink-2); cursor: pointer;
+    border-bottom-color: color-mix(in oklab, var(--sea) 45%, var(--line));
+  }
+  .rdv-jalon.est-faite .j-num { background: var(--sea-soft); color: var(--sea-ink); }
+  @media (hover: hover) {
+    .rdv-jalon.est-faite button:hover { color: var(--ink); }
+    .rdv-jalon.est-faite button:hover .j-num { transform: scale(1.14); }
+  }
+
+  /* --- le récapitulatif, visible à chaque étape --- */
+  .rdv-resume {
+    display: flex; flex-wrap: wrap; gap: 10px 26px;
+    padding: 12px 16px; margin-bottom: 24px;
+    background: color-mix(in oklab, var(--sea-soft) 55%, #FFFFFF);
+    border: 1px solid color-mix(in oklab, var(--sea) 18%, var(--line));
+    border-radius: 12px;
+  }
+  .rs-item { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .rs-lab { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+            color: var(--muted); font-weight: 700; }
+  .rs-val { font-size: 14px; font-weight: 650; color: var(--ink); padding: 0 3px;
+            border-radius: 5px; }
+  .rs-val.todo-val { color: var(--muted); font-style: italic; font-weight: 500; }
+  /* ⚠ UN CHANGEMENT SE VOIT. Le récapitulatif remplace le fait de « tout voir
+     d'un coup d'œil » : il faut donc que l'œil soit appelé quand il bouge,
+     sinon on ne sait pas que son choix a été pris. */
+  @keyframes rdv-allume {
+    0%   { background: color-mix(in oklab, var(--sea) 30%, transparent); }
+    100% { background: transparent; }
+  }
+  .rs-val.vient-de-changer { animation: rdv-allume .9s ease-out; }
+
+  /* --- une étape à la fois --- */
+  .rdv-etape { display: none; }
+  .rdv-etape.est-vue { display: grid; gap: 14px; animation: rdv-entre .34s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rdv-entre { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+  @keyframes rdv-recule { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+  .rdv-form.va-en-arriere .rdv-etape.est-vue { animation-name: rdv-recule; }
+  .rdv-etape-titre {
+    margin: 0 0 6px;
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(20px, 2.4vw, 25px);
+    letter-spacing: -0.01em; color: var(--ink);
+  }
+  .rdv-etape-titre:focus { outline: none; }
+  .rdv-etape-titre:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; border-radius: 4px; }
+  .rdv-nav { display: flex; gap: 10px; margin-top: 12px; }
+  .rdv-nav .btn { justify-content: center; }
+  .rdv-nav .rdv-suivant, .rdv-nav button[type="submit"] { flex: 1; }
+
+  /* --- les pastilles : on sélectionne, on n'écrit pas --- */
+  .rdv-aide { font-size: 12.5px; color: var(--muted); margin: -4px 0 2px; line-height: 1.45; }
+  .rdv-choix { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rdv-pastille {
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--line);
+    font-size: 13.5px; font-weight: 600; color: var(--ink);
+    transition: border-color .2s, background .2s, box-shadow .2s,
+                transform .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .rdv-pastille[aria-pressed="true"] {
+    border-color: var(--sea); background: var(--sea-soft);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--sea) 16%, transparent);
+  }
+  @media (hover: hover) {
+    .rdv-pastille:hover { transform: translateY(-2px);
+      border-color: color-mix(in oklab, var(--sea) 45%, transparent); }
+  }
+
   .rdv-form { display: grid; gap: 14px; }
   .rdv-form .form-field label { font-size: 11.5px; letter-spacing: 0.05em; }
   .rdv-form input, .rdv-form select, .rdv-form textarea { padding: 11px 14px; font-size: 14.5px; }
@@ -3849,7 +3915,6 @@
      un champ invisible mais tabulable est pire qu'un champ absent. */
   .rdv-form .pour-candidat { display: none; }
   .rdv-form.est-candidature .pour-candidat { display: flex; }
-  .rdv-form.est-candidature .pour-client { display: none; }
   .rdv-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   .rdv-status { font-size: 13.5px; font-weight: 600; color: var(--sea-ink); min-height: 18px; }
 
@@ -3906,9 +3971,18 @@
   }
 
   @media (max-width: 900px) {
-    .rdv-grid { grid-template-columns: 1fr; }
-    .rdv-side { position: static; }
     .rdv-modes { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    /* Trois jalons sur la largeur d'un téléphone : le nom passe sous le
+       numéro plutôt que de disparaître. Savoir où l'on en est vaut plus que
+       deux lignes gagnées. */
+    .rdv-jalon button { flex-direction: column; align-items: flex-start; gap: 5px; }
+    .rdv-jalon .j-nom { font-size: 11.5px; }
+    .rdv-resume { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    /* Le bouton qui fait avancer passe en premier au doigt. */
+    .rdv-nav { flex-direction: column-reverse; }
+    .rdv-nav .btn { width: 100%; }
   }
   @media (max-width: 560px) {
     /* Sept pastilles serrees entre deux fleches sur la largeur d'un telephone,

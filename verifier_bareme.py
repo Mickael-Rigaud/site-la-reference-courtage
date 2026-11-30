@@ -23,6 +23,7 @@ est désormais tenu.
 """
 import io
 import os
+import unicodedata
 import re
 
 
@@ -377,6 +378,25 @@ def _controler_aiguillage_simulateurs(racine, source, ecarts):
                           "l'un d'eux est posé hors de la liste, ou une tuile n'en "
                           "porte pas" % (tuiles, len(libelles)))
         choix = [c.strip().lower() for c in libelles]
+
+        # ⚠ LES LIBELLÉS DOIVENT ÊTRE EN FORME NFC. La table `PROJETS` de la
+        #   fonction Supabase `rdv-courtage` les compare À L'IDENTIQUE. Or
+        #   « Prêt » s'écrit de deux façons en Unicode : un ê précomposé
+        #   (U+00EA), ou un e suivi d'un accent combinant (U+0065 U+0302). Les
+        #   deux s'affichent exactement pareil et ne sont pas égaux.
+        #   Si un outil de la chaîne d'édition recrachait un libellé décomposé,
+        #   l'affaire créée dans le CRM perdrait son objectif et son type de
+        #   financement — sans erreur, sans trace, et sans que rien ne se voie
+        #   à l'œil. C'est la panne du 30/11 au matin, en pire : invisible.
+        #   On l'arrête ICI, avant la mise en ligne, plutôt qu'après.
+        for libelle in libelles:
+            if unicodedata.normalize('NFC', libelle) != libelle:
+                lettres = ' '.join('U+%04X' % ord(c) for c in libelle if ord(c) > 127)
+                ecarts.append(
+                    "le libellé « %s » n'est pas en forme Unicode NFC (%s) : il "
+                    "s'affiche comme les autres mais le CRM ne le reconnaîtra pas, "
+                    "et l'affaire perdra son objectif sans la moindre erreur"
+                    % (libelle, lettres))
         for mot, url in a[0]:
             if not any(mot in c for c in choix):
                 ecarts.append(

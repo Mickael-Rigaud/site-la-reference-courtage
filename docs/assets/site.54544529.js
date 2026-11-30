@@ -798,23 +798,20 @@
     const dateLongue = d =>
       d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 
-    const ICONES = {
-      Visio: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-        + 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-        + '<polygon points="23 7 16 12 23 17 23 7"/>'
-        + '<rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>',
-      'Téléphone': `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
-    };
+    /* ⚠ `ICONES` A ÉTÉ RETIRÉ LE 30/11/2026 avec le bandeau en trois
+       lignes. Le récapitulatif dit maintenant « Format » en toutes lettres
+       au-dessus de la valeur : l'icône ne distinguait plus rien, et son
+       `innerHTML` visait un élément disparu — ce qui arrêtait `majRecap()`
+       avant le jour et l'heure. */
     function majRecap() {
       document.getElementById('r-mode').textContent =
         (etat.mode === 'Visio' ? 'En visio' : 'Par téléphone') + ' · ' + etat.duree;
-      document.getElementById('r-mode-ico').innerHTML = ICONES[etat.mode];
       const dEl = document.getElementById('r-date');
       const hEl = document.getElementById('r-heure');
       if (etat.jour) { dEl.textContent = dateLongue(etat.jour); dEl.classList.remove('todo-val'); }
-      else { dEl.textContent = 'Choisissez un jour'; dEl.classList.add('todo-val'); }
+      else { dEl.textContent = 'À choisir'; dEl.classList.add('todo-val'); }
       if (etat.heure !== null) { hEl.textContent = enHeure(etat.heure); hEl.classList.remove('todo-val'); }
-      else { hEl.textContent = 'Choisissez un horaire'; hEl.classList.add('todo-val'); }
+      else { hEl.textContent = 'À choisir'; hEl.classList.add('todo-val'); }
     }
 
     const montantEl = document.getElementById('r-montant');
@@ -876,16 +873,52 @@
        égalité stricte ferait silencieusement retomber les candidatures dans la
        file des emprunteurs. */
     const estCandidature = (p) => /rejoindre/i.test(String(p || ''));
+    const vuProjet = document.querySelector('#rs-projet .rs-val');
+
     projetEl.addEventListener('click', (ev) => {
       const tuile = ev.target.closest('.rdv-projet');
       if (!tuile) return;
       projetChoisi = tuile.dataset.projet || '';
       tuilesProjet.forEach((t) => t.setAttribute('aria-pressed', t === tuile ? 'true' : 'false'));
-      /* Le formulaire change de visage : le champ du parcours paraît, celui
-         du projet se retire. Voir `.pour-candidat` / `.pour-client`. */
+      /* Le formulaire change de visage : les deux rangées de pastilles du
+         candidat paraissent. Voir `.pour-candidat`. */
       form.classList.toggle('est-candidature', estCandidature(projetChoisi));
+      if (vuProjet) {
+        vuProjet.textContent = projetChoisi;
+        vuProjet.classList.remove('todo-val');
+      }
+      /* ⚠ LE LIBELLÉ DU MOT LIBRE SUIT LE PROJET. « Un mot sur votre
+         situation » juste sous « Votre situation aujourd'hui » demanderait
+         deux fois la même chose au candidat. */
+      const etiqMot = document.getElementById('r-mot-label');
+      if (etiqMot) {
+        etiqMot.textContent = estCandidature(projetChoisi)
+          ? 'Autre chose à nous dire ? (facultatif)'
+          : 'Un mot sur votre situation (facultatif)';
+      }
       montantSelonProjet();
     });
+
+    /* ⚠ ON SÉLECTIONNE, ON N'ÉCRIT PAS (30/11/2026, Mickael : « pour votre
+       situation aujourd'hui et votre expérience je voudrais un système où l'on
+       sélectionne plutôt qu'écrire »). Deux rangées de pastilles remplaçent la
+       zone de texte. Elles remplissent aussi ce que le CRM ne pouvait pas
+       deviner d'un texte libre : confirmé ou reconversion. */
+    const groupesChoix = ['r-situation', 'r-experience'].map((id) => {
+      const groupe = document.getElementById(id);
+      const etat = { groupe, valeur: '' };
+      if (!groupe) return etat;
+      groupe.addEventListener('click', (ev) => {
+        const p = ev.target.closest('.rdv-pastille');
+        if (!p) return;
+        etat.valeur = p.dataset.choix || '';
+        groupe.querySelectorAll('.rdv-pastille').forEach(
+          (x) => x.setAttribute('aria-pressed', x === p ? 'true' : 'false'));
+      });
+      return etat;
+    });
+    const choixSituation = () => groupesChoix[0].valeur;
+    const choixExperience = () => groupesChoix[1].valeur;
     const ligneMontant = document.getElementById('r-ligne-montant');
     const etiquetteMontant = document.querySelector('#r-champ-montant label');
 
@@ -942,13 +975,17 @@
       const projet = projetChoisi;
       const montant = document.getElementById('r-montant').value.trim();
       const ville = document.getElementById('r-ville').value.trim();
-      /* ⚠ ON LIT LE CHAMP QUI EST À L'ÉCRAN, pas les deux. L'autre garde ce
-         que le visiteur y avait tapé avant de changer de projet : l'envoyer
-         ferait arriver, sur une candidature, une phrase sur un apport
-         immobilier — et personne ne comprendrait d'où elle sort. */
-      const mot = (estCandidature(projetChoisi)
-        ? document.getElementById('r-parcours')
-        : document.getElementById('r-mot')).value.trim();
+      /* ⚠ POUR UN CANDIDAT, LES DEUX CHOIX PARTENT EN TÊTE DU MESSAGE.
+         `message` est la seule clé qui voyage jusqu'à `courtage_candidatures`,
+         où elle s'affiche en tête de la fiche : y mettre la situation et
+         l'expérience, c'est les mettre sous les yeux de Mickael sans ajouter
+         de plomberie. Le mot libre suit, s'il y en a un. */
+      const motLibre = document.getElementById('r-mot').value.trim();
+      const mot = estCandidature(projetChoisi)
+        ? ['Situation : ' + (choixSituation() || 'non précisée'),
+           'Expérience : ' + (choixExperience() || 'non précisée'),
+           motLibre].filter(Boolean).join('\n')
+        : motLibre;
       const piege = document.getElementById('r-piege').value;
 
       if (!etat.jour || etat.heure === null) { statusEl.textContent = 'Choisissez un jour et un horaire.'; return; }
@@ -1139,7 +1176,116 @@
       etat.heure = null;
       chargeDisponibilites();
       dessineCreneaux(); majRecap();
+      vaEtape(1);          /* on repart du début, pas de l'écran d'envoi */
     });
+
+    /* ================= LE PARCOURS EN TROIS ÉTAPES (30/11/2026) =================
+       Mickael : « je trouve le formulaire très long par rapport au rdv [...] une
+       page moderne, ergonomique, interactive et dynamique ».
+       Une étape à l'écran, un bandeau qui rappelle ce qui est déjà choisi.
+       ============================================================================ */
+    const etapes = Array.from(form.querySelectorAll('.rdv-etape'));
+    const jalons = Array.from(document.querySelectorAll('#rdv-jalons .rdv-jalon'));
+    let etapeVue = 1;
+
+    /* Ce qui manque pour quitter une étape, ou '' si l'on peut avancer.
+       ⚠ ON N'ANNONCE QU'UN MANQUE À LA FOIS : trois reproches d'un coup se
+       lisent comme un refus, un seul se lit comme une indication. */
+    function manquePour(n) {
+      if (n === 1) {
+        if (!projetChoisi) return 'Choisissez votre projet pour continuer.';
+        if (estCandidature(projetChoisi)) {
+          if (!choixSituation()) return 'Indiquez votre situation aujourd’hui.';
+          if (!choixExperience()) return 'Indiquez votre expérience du courtage.';
+        }
+        return '';
+      }
+      if (n === 2) {
+        if (!etat.jour) return 'Choisissez un jour.';
+        if (etat.heure === null) return 'Choisissez un horaire.';
+        return '';
+      }
+      return '';
+    }
+
+    function vaEtape(n, enArriere) {
+      etapeVue = n;
+      form.classList.toggle('va-en-arriere', !!enArriere);
+      etapes.forEach((e) => e.classList.toggle('est-vue', Number(e.dataset.etape) === n));
+      jalons.forEach((j) => {
+        const k = Number(j.dataset.jalon);
+        j.classList.toggle('est-vue', k === n);
+        j.classList.toggle('est-faite', k < n);
+        const b = j.querySelector('button');
+        if (b) b.setAttribute('aria-current', k === n ? 'step' : 'false');
+      });
+      statusEl.textContent = '';
+      /* ⚠ LE FOCUS SUIT L'ÉTAPE. Sans cela, qui navigue au clavier reste sur
+         le bouton « Continuer » d'un bloc devenu invisible, et le lecteur
+         d'écran n'annonce jamais la nouvelle question. */
+      const titre = etapes[n - 1] && etapes[n - 1].querySelector('.rdv-etape-titre');
+      if (titre) titre.focus({ preventScroll: true });
+      const carte = document.querySelector('.rdv-carte');
+      if (carte) {
+        const haut = carte.getBoundingClientRect().top + window.scrollY - 90;
+        if (window.scrollY > haut) window.scrollTo({ top: haut, behavior: 'smooth' });
+      }
+    }
+
+    form.addEventListener('click', (ev) => {
+      const avance = ev.target.closest('.rdv-suivant');
+      const recule = ev.target.closest('.rdv-retour');
+      if (avance) {
+        const souci = manquePour(etapeVue);
+        if (souci) { statusEl.textContent = souci; return; }
+        vaEtape(Number(avance.dataset.va), false);
+      } else if (recule) {
+        vaEtape(Number(recule.dataset.va), true);
+      }
+    });
+
+    /* ⚠ UN JALON DÉJÀ FRANCHI SE RECLIQUE, PAS LES AUTRES. Sauter en avant
+       mènerait à l'envoi sans projet ni créneau. */
+    jalons.forEach((j) => {
+      const b = j.querySelector('button');
+      if (!b) return;
+      b.addEventListener('click', () => {
+        const k = Number(j.dataset.jalon);
+        if (k < etapeVue) vaEtape(k, true);
+      });
+    });
+
+    /* ⚠ CHOISIR UN HORAIRE FAIT AVANCER TOUT SEUL : c'est le dernier choix de
+       l'étape, et rester devant une grille déjà répondue donne l'impression que
+       le clic n'a pas pris. On laisse une demi-seconde pour que le créneau
+       choisi se voie avant de tourner la page. */
+    const slotsBoite = document.getElementById('rdv-slots');
+    if (slotsBoite) {
+      slotsBoite.addEventListener('click', (ev) => {
+        if (!ev.target.closest('.rdv-slot')) return;
+        setTimeout(() => {
+          if (etapeVue === 2 && !manquePour(2)) vaEtape(3, false);
+        }, 480);
+      });
+    }
+
+    /* ⚠ LE BANDEAU S'ALLUME QUAND UNE VALEUR CHANGE. On l'observe au lieu de
+       modifier `majRecap()`, qui n'a pas à connaître la décoration. */
+    const resume = document.getElementById('rdv-resume');
+    if (resume && window.MutationObserver) {
+      new MutationObserver((mutations) => {
+        mutations.forEach((m) => {
+          const cible = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+          const val = cible && cible.closest && cible.closest('.rs-val');
+          if (!val) return;
+          val.classList.remove('vient-de-changer');
+          void val.offsetWidth;           /* on redemarre l'animation */
+          val.classList.add('vient-de-changer');
+        });
+      }).observe(resume, { childList: true, characterData: true, subtree: true });
+    }
+
+    vaEtape(1);
 
     dessineJours();
     dessineCreneaux();

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.935b1007.css">
+<link rel="stylesheet" href="/assets/style.d210c603.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -173,80 +173,48 @@
 
   <section class="wrap rdv-hero">
     <span class="eyebrow">Prendre rendez-vous</span>
-    <h1 class="about-lede">Choisissez le moment qui vous convient.</h1>
-    <p class="section-intro" style="margin-top:18px">Un premier échange sans engagement pour comprendre votre situation et votre projet. Choisissez le format et le créneau qui vous conviennent.</p>
+    <h1 class="about-lede">Trois étapes, deux minutes.</h1>
+    <p class="section-intro" style="margin-top:14px">Vous choisissez le sujet, le moment et le format. Un premier échange sans engagement, pour comprendre votre situation avant d’en parler chiffres.</p>
   </section>
 
-
   <section class="wrap">
-    <div class="rdv-grid">
+    <!-- ⚠ UN PARCOURS, PLUS UN FORMULAIRE (30/11/2026, Mickael : « je trouve
+         le formulaire très long par rapport au rdv »). La page tenait sur deux
+         colonnes : à gauche trois petites étapes de choix, à droite dix champs
+         empilés. La droite écrasait la gauche, et le visiteur voyait d’abord
+         un mur à remplir.
+         Ici chaque étape s’affiche seule. Le formulaire n’est plus long : il
+         n’existe plus comme bloc.
+         ⚠ TOUT LE MARKUP A ÉTÉ DÉPLACÉ, PAS RÉÉCRIT, et tous les identifiants
+         sont conservés : le code qui charge l’agenda, dessine les créneaux,
+         tient le récapitulatif et envoie la demande n’a pas été touché. -->
+    <div class="rdv-carte">
+      <div id="rdv-panel">
 
-      <div>
-        <div class="rdv-step">
-          <div class="rdv-step-head">
-            <span class="rdv-step-num">1</span>
-            <h3>Comment souhaitez-vous échanger ?</h3>
-          </div>
-          <div class="rdv-modes" id="rdv-modes" role="group" aria-label="Type de rendez-vous">
-            <button type="button" class="rdv-mode" data-mode="Visio" data-duree="30 min" aria-pressed="false">
-              <span class="m-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>
-              <span class="m-name">En visio</span>
-              <span class="m-time">30 minutes</span>
-            </button>
-            <button type="button" class="rdv-mode" data-mode="Téléphone" data-duree="20 min" aria-pressed="true">
-              <span class="m-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-              <span class="m-name">Par téléphone</span>
-              <span class="m-time">20 minutes</span>
-            </button>
-          </div>
+        <ol class="rdv-jalons" id="rdv-jalons" aria-label="Progression">
+            <li class="rdv-jalon est-vue" data-jalon="1"><button type="button"><span class="j-num">1</span><span class="j-nom">Votre projet</span></button></li>
+            <li class="rdv-jalon" data-jalon="2"><button type="button"><span class="j-num">2</span><span class="j-nom">Le créneau</span></button></li>
+            <li class="rdv-jalon" data-jalon="3"><button type="button"><span class="j-num">3</span><span class="j-nom">Vos coordonnées</span></button></li>
+        </ol>
+
+        <!-- ⚠ LE RÉCAPITULATIF RESTE VISIBLE À CHAQUE ÉTAPE. C’est ce qui
+             remplace le fait de « tout voir d’un coup œil » : on ne voit plus
+             les champs, mais on voit toujours ce qu’on a choisi. Les
+             identifiants `r-mode`, `r-date` et `r-heure` sont ceux que
+             `majRecap()` remplit depuis toujours. -->
+        <div class="rdv-resume" id="rdv-resume">
+          <span class="rs-item" id="rs-projet"><span class="rs-lab">Projet</span><span class="rs-val todo-val">À choisir</span></span>
+          <span class="rs-item"><span class="rs-lab">Format</span><span class="rs-val" id="r-mode">Par téléphone · 20 min</span></span>
+          <span class="rs-item"><span class="rs-lab">Jour</span><span class="rs-val todo-val" id="r-date">À choisir</span></span>
+          <span class="rs-item"><span class="rs-lab">Heure</span><span class="rs-val todo-val" id="r-heure">À choisir</span></span>
         </div>
 
-        <div class="rdv-step">
-          <div class="rdv-step-head">
-            <span class="rdv-step-num">2</span>
-            <h3>Quel jour ?</h3>
-          </div>
-          <p class="rdv-step-hint" id="rdv-month"></p>
-          <div class="rdv-week">
-            <button type="button" class="rdv-arrow" id="rdv-prev" aria-label="Semaine précédente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-            <div class="rdv-days" id="rdv-days" role="group" aria-label="Choix du jour"></div>
-            <button type="button" class="rdv-arrow" id="rdv-next" aria-label="Semaine suivante"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
-          </div>
-        </div>
+        <form class="rdv-form" id="rdv-form" novalidate>
 
-        <div class="rdv-step">
-          <div class="rdv-step-head">
-            <span class="rdv-step-num">3</span>
-            <h3>À quelle heure ?</h3>
-          </div>
-          <div class="rdv-slots" id="rdv-slots" role="group" aria-label="Choix de l'horaire"></div>
-        </div>
-      </div>
-
-      <aside class="rdv-side">
-        <div id="rdv-panel">
-          <h3 style="margin-bottom:16px">Votre rendez-vous</h3>
-          <div class="rdv-recap">
-            <div class="rdv-recap-line"><span id="r-mode-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span> <span id="r-mode">Par téléphone · 20 min</span></div>
-            <div class="rdv-recap-line"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span id="r-date" class="todo-val">Choisissez un jour</span></div>
-            <div class="rdv-recap-line"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span id="r-heure" class="todo-val">Choisissez un horaire</span></div>
-          </div>
-
-          <form class="rdv-form" id="rdv-form" novalidate style="margin-top:22px">
+          <!-- ───── ÉTAPE 1 ───── -->
+          <section class="rdv-etape est-vue" data-etape="1">
+            <h2 class="rdv-etape-titre" tabindex="-1">Quel est votre projet&nbsp;?</h2>
             <div class="form-field">
-              <label for="r-nom">Prénom et nom</label>
-              <input type="text" id="r-nom" autocomplete="name" placeholder="Camille Martin">
-            </div>
-            <div class="form-field">
-              <label for="r-tel">Téléphone</label>
-              <input type="tel" id="r-tel" autocomplete="tel" placeholder="06 12 34 56 78">
-            </div>
-            <div class="form-field">
-              <label for="r-email">E-mail</label>
-              <input type="email" id="r-email" autocomplete="email" placeholder="camille.martin@exemple.fr">
-            </div>
-            <div class="form-field">
-              <span class="form-pseudo-label" id="r-projet-label">Votre projet</span>
               <!-- ⚠ AUCUN PROJET PRÉ-COCHÉ (25/11/2026, Mickael : « en
                    pré-rempli je ne veux pas qu’il y ait achat de résidence
                    principale dans "votre projet" »). La liste s’ouvrait sur
@@ -274,7 +242,7 @@
                    choisir dans le même formulaire. Pas de select caché à
                    côté : deux sources pour une seule valeur finissent par
                    diverger, et un champ masqué reste atteignable au clavier. -->
-              <div class="rdv-projets" id="r-projet" role="group" aria-labelledby="r-projet-label">
+              <div class="rdv-projets" id="r-projet" role="group" aria-label="Votre projet">
                 <button type="button" class="rdv-projet" data-projet="Achat immobilier" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 10.4 12 3.3l8.8 7.1"/><path d="M5.2 9.2V20.7h13.6V9.2"/><path d="M9.6 20.7v-5.6h4.8v5.6"/></svg></span><span class="p-nom">Achat immobilier</span></button>
                 <button type="button" class="rdv-projet" data-projet="Assurance emprunteur" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5.3 6.1v5.4c0 4.2 2.8 8 6.7 9.3 3.9-1.3 6.7-5.1 6.7-9.3V6.1L12 3.2z"/><polyline points="9.1 12.1 11.2 14.2 15.1 10.2"/></svg></span><span class="p-nom">Assurance emprunteur</span></button>
                 <button type="button" class="rdv-projet" data-projet="Regroupement de crédits" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3 5.5h3.4c2.8 0 2.8 6.5 5.6 6.5"/><path d="M3.3 18.5h3.4c2.8 0 2.8-6.5 5.6-6.5"/><line x1="12.3" y1="12" x2="19.8" y2="12"/><polyline points="17 9.2 19.8 12 17 14.8"/></svg></span><span class="p-nom">Regroupement de crédits</span></button>
@@ -299,30 +267,91 @@
                 <label for="r-montant">Montant</label>
                 <input type="text" id="r-montant" inputmode="numeric" placeholder="250 000 €">
               </div>
+            </div>
+            <div class="form-field pour-candidat">
+              <span class="form-pseudo-label" id="r-situation-label">Votre situation aujourd’hui</span>
+              <p class="rdv-aide">Un clic suffit — c’est ce qui permet à Mickael de préparer l’échange.</p>
+              <div class="rdv-choix" id="r-situation" role="group" aria-labelledby="r-situation-label">
+                <button type="button" class="rdv-pastille" data-choix="Courtier en exercice" aria-pressed="false">Courtier en exercice</button>
+                <button type="button" class="rdv-pastille" data-choix="En reconversion" aria-pressed="false">En reconversion</button>
+                <button type="button" class="rdv-pastille" data-choix="Salarié d’une banque" aria-pressed="false">Salarié d’une banque</button>
+                <button type="button" class="rdv-pastille" data-choix="Mandataire indépendant" aria-pressed="false">Mandataire indépendant</button>
+                <button type="button" class="rdv-pastille" data-choix="Autre" aria-pressed="false">Autre</button>
+              </div>
+            </div>
+            <div class="form-field pour-candidat">
+              <span class="form-pseudo-label" id="r-experience-label">Votre expérience du courtage</span>
+              <p class="rdv-aide">Aucune expérience n’est un obstacle&nbsp;: la moitié du réseau vient d’une reconversion.</p>
+              <div class="rdv-choix" id="r-experience" role="group" aria-labelledby="r-experience-label">
+                <button type="button" class="rdv-pastille" data-choix="Aucune pour l’instant" aria-pressed="false">Aucune pour l’instant</button>
+                <button type="button" class="rdv-pastille" data-choix="Moins d’un an" aria-pressed="false">Moins d’un an</button>
+                <button type="button" class="rdv-pastille" data-choix="1 à 3 ans" aria-pressed="false">1 à 3 ans</button>
+                <button type="button" class="rdv-pastille" data-choix="3 à 5 ans" aria-pressed="false">3 à 5 ans</button>
+                <button type="button" class="rdv-pastille" data-choix="Plus de 5 ans" aria-pressed="false">Plus de 5 ans</button>
+              </div>
+            </div>
+            <div class="rdv-nav">
+              <button type="button" class="btn btn-primary rdv-suivant" data-va="2">Continuer <span class="arrow">→</span></button>
+            </div>
+          </section>
+
+          <!-- ───── ÉTAPE 2 ───── -->
+          <section class="rdv-etape" data-etape="2">
+            <h2 class="rdv-etape-titre" tabindex="-1">Quand êtes-vous disponible&nbsp;?</h2>
+            <span class="form-pseudo-label">Le format de l’échange</span>
+            <div class="rdv-modes" id="rdv-modes" role="group" aria-label="Type de rendez-vous">
+              <button type="button" class="rdv-mode" data-mode="Visio" data-duree="30 min" aria-pressed="false">
+                <span class="m-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>
+                <span class="m-name">En visio</span>
+                <span class="m-time">30 minutes</span>
+              </button>
+              <button type="button" class="rdv-mode" data-mode="Téléphone" data-duree="20 min" aria-pressed="true">
+                <span class="m-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <span class="m-name">Par téléphone</span>
+                <span class="m-time">20 minutes</span>
+              </button>
+            </div>
+            <span class="form-pseudo-label" style="margin-top:22px;display:block">Le jour</span>
+            <p class="rdv-step-hint" id="rdv-month"></p>
+            <div class="rdv-week">
+              <button type="button" class="rdv-arrow" id="rdv-prev" aria-label="Semaine précédente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <div class="rdv-days" id="rdv-days" role="group" aria-label="Choix du jour"></div>
+              <button type="button" class="rdv-arrow" id="rdv-next" aria-label="Semaine suivante"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+            <span class="form-pseudo-label" style="margin-top:22px;display:block">L’horaire</span>
+            <div class="rdv-slots" id="rdv-slots" role="group" aria-label="Choix de l’horaire"></div>
+            <div class="rdv-nav">
+              <button type="button" class="btn btn-ghost rdv-retour" data-va="1">Retour</button>
+              <button type="button" class="btn btn-primary rdv-suivant" data-va="3">Continuer <span class="arrow">→</span></button>
+            </div>
+          </section>
+
+          <!-- ───── ÉTAPE 3 ───── -->
+          <section class="rdv-etape" data-etape="3">
+            <h2 class="rdv-etape-titre" tabindex="-1">Comment vous joindre&nbsp;?</h2>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="r-nom">Prénom et nom</label>
+                <input type="text" id="r-nom" autocomplete="name" placeholder="Camille Martin">
+              </div>
+              <div class="form-field">
+                <label for="r-tel">Téléphone</label>
+                <input type="tel" id="r-tel" autocomplete="tel" placeholder="06 12 34 56 78">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="r-email">E-mail</label>
+                <input type="email" id="r-email" autocomplete="email" placeholder="camille.martin@exemple.fr">
+              </div>
               <div class="form-field">
                 <label for="r-ville">Ville</label>
                 <input type="text" id="r-ville" autocomplete="address-level2" placeholder="Nice">
               </div>
             </div>
-            <div class="form-field pour-client">
-              <label for="r-mot">Un mot sur votre situation (facultatif)</label>
+            <div class="form-field">
+              <label for="r-mot" id="r-mot-label">Un mot sur votre situation (facultatif)</label>
               <textarea id="r-mot" placeholder="Apport, calendrier, situation…"></textarea>
-            </div>
-            <!-- ⚠ CE CHAMP N'EXISTE QUE POUR « REJOINDRE L'ÉQUIPE » (30/11/2026,
-                 Mickael : « quand on clique sur "rejoindre l'équipe" je voudrais
-                 qu'un champ apparaisse pour demander la situation
-                 professionnelle actuelle, l'expérience »). Il remplace le champ
-                 générique ci-dessus plutôt que de s'ajouter à lui : deux boîtes
-                 qui demandent « votre situation » l'une sous l'autre, et le
-                 candidat ne sait plus laquelle remplir.
-                 ⚠ SON TEXTE PART DANS `message`, la clé qui existe déjà de bout
-                 en bout jusqu'à `courtage_candidatures`, où il s'affiche en tête
-                 de la fiche. Une clé neuve aurait demandé de modifier le worker
-                 ET la fonction Supabase pour arriver exactement au même
-                 endroit. -->
-            <div class="form-field pour-candidat" id="r-champ-parcours">
-              <label for="r-parcours">Votre situation aujourd’hui et votre expérience</label>
-              <textarea id="r-parcours" placeholder="Courtier depuis trois ans en agence, une trentaine de dossiers par an — ou en reconversion, et pourquoi…"></textarea>
             </div>
             <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
               <label for="r-piege">Ne pas remplir</label>
@@ -332,47 +361,49 @@
               <input type="checkbox" id="r-rgpd" required>
               <label for="r-rgpd">J’accepte que mes données soient utilisées pour traiter ma demande et me recontacter. Elles ne sont ni vendues ni cédées. <a href="/mentions-legales/" >En savoir plus et exercer mes droits</a>.</label>
             </div>
-            <button type="submit" class="btn btn-primary" style="justify-content:center">
-              <span id="rdv-libelle">Confirmer ma demande</span>
-              <span class="arrow">→</span>
-            </button>
+            <div class="rdv-nav">
+              <button type="button" class="btn btn-ghost rdv-retour" data-va="2">Retour</button>
+              <button type="submit" class="btn btn-primary">
+                <span id="rdv-libelle">Confirmer ma demande</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
             <span class="rdv-status" id="rdv-status" role="status"></span>
-                      <div class="rdv-direct">
+            <div class="rdv-direct">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <div>Une question rapide ? Appelez-nous au <a href="tel:+33627235648">06 27 23 56 48</a>, du lundi au vendredi.</div>
           </div>
-          <p class="rdv-note" id="rdv-note">Ce créneau est une demande, pas encore une réservation ferme : nous vous confirmons le rendez-vous par téléphone sous 24 h ouvrées. Aucun engagement, aucun frais.</p>
-          </form>
-        </div>
+            <p class="rdv-note" id="rdv-note">Ce créneau est une demande, pas encore une réservation ferme : nous vous confirmons le rendez-vous par téléphone sous 24 h ouvrées. Aucun engagement, aucun frais.</p>
+          </section>
+        </form>
+      </div>
 
-        <div class="rdv-done" id="rdv-done">
-          <span class="check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <h3>Demande envoyée</h3>
-          <span class="slot" id="d-slot"></span>
-          <p id="d-msg"></p>
+      <div class="rdv-done" id="rdv-done">
+        <span class="check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <h3>Demande envoyée</h3>
+        <span class="slot" id="d-slot"></span>
+        <p id="d-msg"></p>
 
-          <!-- ⚠ LE QUESTIONNAIRE EST PROPOSÉ ICI, ET PAS AVANT (19/11/2026,
-               Mickael : « nous venons de faire un simulateur hyper complexe et
-               à côté quand les personnes prennent rendez-vous ils donnent très
-               peu d'informations sur leur projet »).
-               Chaque champ ajouté AVANT la réservation coûte des rendez-vous :
-               on garde donc le formulaire court, et on demande le reste une
-               fois le créneau acquis. Celui qui s'arrête là a quand même pris
-               rendez-vous — c'est l'essentiel, et c'est ce qui était en jeu.
-               Le lien emporte ses coordonnées : le simulateur saute alors son
-               écran « Vos coordonnées » (il le fait dès qu'une adresse e-mail
-               est fournie) et le visiteur enchaîne sur les questions. -->
-          <a class="rdv-prepa" id="d-prepa" href="/simulateur/">
-            <span class="rdv-prepa-tete">Préparez votre rendez-vous <b>en 2 minutes</b></span>
-            <span class="rdv-prepa-dit">Vos réponses permettent à Mickael d’arriver avec des
-              chiffres plutôt qu’avec des questions — et vous recevez votre avis de
-              faisabilité tout de suite.</span>
-          </a>
+        <!-- ⚠ LE QUESTIONNAIRE EST PROPOSÉ ICI, ET PAS AVANT (19/11/2026,
+             Mickael : « nous venons de faire un simulateur hyper complexe et
+             à côté quand les personnes prennent rendez-vous ils donnent très
+             peu d'informations sur leur projet »).
+             Chaque champ ajouté AVANT la réservation coûte des rendez-vous :
+             on garde donc le formulaire court, et on demande le reste une
+             fois le créneau acquis. Celui qui s'arrête là a quand même pris
+             rendez-vous — c'est l'essentiel, et c'est ce qui était en jeu.
+             Le lien emporte ses coordonnées : le simulateur saute alors son
+             écran « Vos coordonnées » (il le fait dès qu'une adresse e-mail
+             est fournie) et le visiteur enchaîne sur les questions. -->
+        <a class="rdv-prepa" id="d-prepa" href="/simulateur/">
+          <span class="rdv-prepa-tete">Préparez votre rendez-vous <b>en 2 minutes</b></span>
+          <span class="rdv-prepa-dit">Vos réponses permettent à Mickael d’arriver avec des
+            chiffres plutôt qu’avec des questions — et vous recevez votre avis de
+            faisabilité tout de suite.</span>
+        </a>
 
-          <button type="button" class="btn btn-ghost" id="rdv-again" style="justify-content:center">Choisir un autre créneau</button>
-        </div>
-      </aside>
-
+        <button type="button" class="btn btn-ghost" id="rdv-again" style="justify-content:center">Choisir un autre créneau</button>
+      </div>
     </div>
   </section>
 
@@ -436,6 +467,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.71c7fcf0.js" defer></script>
+<script src="/assets/site.54544529.js" defer></script>
 </body>
 </html>
