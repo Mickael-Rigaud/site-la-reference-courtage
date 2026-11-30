@@ -4935,8 +4935,8 @@
   @keyframes pt-halo { from { transform: scale(1); opacity: .45; } to { transform: scale(1.9); opacity: 0; } }
   .pt-pont text { font-family: var(--sans); fill: var(--ink); font-size: 12.5px; font-weight: 600; text-anchor: middle; }
   .pt-pont .pt-petit { font-size: 11px; fill: var(--ink-2); font-weight: 500; }
-  .pt-pont .pt-grand { font-family: var(--display); font-size: 17px; font-weight: 700; fill: #fff; }
-  .pt-pont .pt-sous { font-size: 11px; letter-spacing: .12em; fill: #fff; }
+  .pt-pont .pt-grand { font-family: var(--display); font-size: 17px; font-weight: 700; fill: #fff; } /* rond de 74 : le titre y tient avec de la marge */
+  .pt-pont .pt-sous { font-size: 11.5px; letter-spacing: .14em; fill: #fff; }
   .pt-ic-s { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .pt-banque { fill: #fff; stroke: #9FD9F0; }
   .pt-flux { fill: var(--accent-2); }
