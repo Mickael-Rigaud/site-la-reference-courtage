@@ -2372,6 +2372,316 @@
   @media (max-width: 860px) { .as-sortie { grid-template-columns: minmax(0, 1fr); } }
 
   /* =====================================================================
+     PAGE FINANCEMENT PROFESSIONNEL (30/11/2026)
+     Mickael : « dans le même style que les autres pages modifiées ». Le
+     rythme repris est celui des pages Regroupement et Assurance : ouverture
+     au ciel de l'accueil avec sa scène, bande teintée, bande `alt`, frise à
+     chemin dessiné, encart outil, sortie marine.
+
+     ⚠ AUCUN CHIFFRE DANS CETTE PAGE, ET C'EST VOULU. Les deux autres portent
+     un cas chiffré surveillé par `verifier_bareme.py`. Le barème du
+     simulateur professionnel a changé deux fois en trois jours et s'annonce
+     indicatif : un montant recopié ici serait un second endroit à tenir à
+     jour, qui divergerait au premier arbitrage.
+     ===================================================================== */
+
+  /* ---- 1. l'ouverture : le ciel de l'accueil, et son soleil ---- */
+  /* ⚠ `section.slab` EST PLUS SPÉCIFIQUE QUE `.fp-ouverture` SEULE : sans le
+     sélecteur `section.slab.fp-ouverture`, le `padding` de `.slab` gagne et
+     la scène se décolle du bas de la section. Troisième fois que ce piège
+     se présente — voir `section.slab.as-ouverture`. */
+  section.slab.fp-ouverture {
+    position: relative; overflow: hidden;
+    padding-block: clamp(34px, 5vw, 62px) 0;
+    background: linear-gradient(176deg,
+      var(--sky-1) 0%, var(--sky-2) 26%, var(--sky-3) 64%, var(--sky-4) 100%);
+  }
+  /* ⚠ `position: relative; z-index: 1` N'EST PAS DECORATIF. `.hero-sun` est
+     en `position: absolute` dans une section dont le contenu est statique :
+     sans contexte d'empilement ici, le halo se PEINT PAR-DESSUS la carte des
+     reperes, dont tout le haut vire au jaune. Mesure a 1 024 px : le soleil
+     occupe x 722-968, la carte x 636-968 — ils se recouvrent sur toute la
+     largeur de la carte. Les pages Regroupement et Assurance n'ont pas le
+     probleme : leur colonne de droite commence plus bas que le halo. */
+  .fp-tete {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.25fr .75fr;
+    gap: clamp(26px, 4vw, 54px); align-items: start;
+  }
+  .fp-tete-texte { min-width: 0; }
+  .fp-actions {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: clamp(20px, 2.6vw, 28px);
+  }
+
+  .fp-reperes {
+    min-width: 0; padding: clamp(20px, 2.4vw, 28px);
+    border-radius: var(--radius); border: 1px solid var(--line);
+    border-left: 4px solid var(--c);
+    background: linear-gradient(140deg, var(--ground-3) 0%, color-mix(in oklab, var(--c) 9%, var(--ground-3)) 180%);
+    box-shadow: 0 26px 48px -28px rgba(0, 0, 0, .35);
+  }
+  .fp-reperes ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+  .fp-reperes li {
+    display: grid; grid-template-columns: auto 1fr; gap: 11px; align-items: start;
+    font-size: 15px; line-height: 1.5; color: var(--ink);
+  }
+  .fp-reperes li i {
+    width: 18px; height: 18px; margin-top: 2px; border-radius: 50%;
+    background: color-mix(in oklab, var(--c) 16%, var(--ground-3));
+    position: relative;
+  }
+  .fp-reperes li i::after {
+    content: ""; position: absolute; left: 5px; top: 5px;
+    width: 7px; height: 4px; border-left: 2px solid var(--c);
+    border-bottom: 2px solid var(--c); transform: rotate(-45deg);
+  }
+  .fp-reperes-note {
+    margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 12px; line-height: 1.5; color: var(--muted);
+  }
+
+  /* la scène du cours Saleya. ⚠ `line-height: 0` et la marge basse négative :
+     sans elles, la ligne de base du SVG inline laisse un filet du fond de la
+     section sous la rue. */
+  .fp-scene { position: relative; line-height: 0; margin: clamp(26px, 3.4vw, 44px) 0 -1px; }
+  .fp-scene svg { display: block; width: 100%; height: auto; }
+
+  /* ---- 2. ce que nous finançons ---- */
+  section.slab.fp-zone-types {
+    background: linear-gradient(180deg,
+      color-mix(in oklab, var(--sea-soft) 70%, var(--ground)) 0%,
+      color-mix(in oklab, var(--sea-soft) 42%, var(--ground)) 100%);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .fp-tuiles {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 18px); list-style: none; margin: 0; padding: 0;
+  }
+  /* le septième financement occupe la rangée entière : sinon il reste seul
+     dans la colonne de gauche et la grille a l'air inachevée */
+  .fp-tuiles li:last-child { grid-column: 1 / -1; }
+  .fp-tuiles li {
+    display: grid; grid-template-columns: auto 1fr; gap: 13px; align-items: start;
+    min-width: 0; padding: 16px 18px;
+    border-radius: 14px; border: 1px solid var(--line);
+    background: linear-gradient(150deg, var(--ground-3) 55%, color-mix(in oklab, var(--c) 8%, var(--ground-3)) 100%);
+    box-shadow: 0 16px 30px -24px color-mix(in oklab, var(--ink) 60%, transparent);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .fp-ico {
+    display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 11px; color: var(--c);
+    background: color-mix(in oklab, var(--c) 13%, var(--ground-3));
+  }
+  .fp-ico svg { width: 21px; height: 21px; transition: transform .25s ease; }
+  .fp-tuile-texte { min-width: 0; display: block; }
+  .fp-tuiles b {
+    display: block; font-family: var(--display); font-weight: 600;
+    font-size: 15px; line-height: 1.3; color: var(--ink); margin-bottom: 4px;
+  }
+  .fp-tuiles .fp-tuile-texte span { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  @media (max-width: 860px) {
+    .fp-tuiles { grid-template-columns: minmax(0, 1fr); }
+    .fp-tuiles li:last-child { grid-column: auto; }
+  }
+
+  /* ---- 3. ce qu'une banque regarde ---- */
+  .fp-criteres {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.6vw, 34px);
+  }
+  .fp-critere { min-width: 0; }
+  .fp-vignette {
+    display: grid; place-items: center; width: 54px; height: 54px;
+    margin-bottom: 14px; border-radius: 16px;
+    background: color-mix(in oklab, var(--c) 14%, var(--ground-3));
+    color: var(--c);
+    box-shadow: 0 10px 22px -14px color-mix(in oklab, var(--c) 80%, transparent);
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .fp-vignette svg { width: 25px; height: 25px; }
+  .fp-critere b {
+    display: block; font-family: var(--display); font-weight: 600;
+    font-size: 17px; line-height: 1.25; color: var(--ink); margin-bottom: 8px;
+  }
+  .fp-critere p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+  @media (max-width: 900px) { .fp-criteres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .fp-criteres { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---- 4. la frise des six étapes ---- */
+  /* ⚠ PAS D'`overflow` SUR LE CADRE. Sur la page Assurance, `overflow-x: auto`
+     faisait calculer `overflow-y: auto` au navigateur : le halo du premier
+     numéro au survol se faisait couper sur les deux bords, le numéro étant à
+     `left: 0` `top: 0`. Les colonnes s'empilent au lieu de défiler. */
+  .fp-frise-cadre { position: relative; }
+  .fp-chemin {
+    position: absolute; left: 0; right: 0; top: 2px; height: 40px; width: 100%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .fp-chemin path {
+    fill: none; stroke: color-mix(in oklab, var(--c) 34%, transparent);
+    stroke-width: 2.5; stroke-linecap: round;
+  }
+  .fp-frise {
+    display: grid; grid-template-columns: repeat(6, minmax(126px, 1fr));
+    gap: clamp(12px, 1.4vw, 18px);
+    list-style: none; margin: 0; padding: 0; position: relative; min-width: 0;
+  }
+  .fp-frise li { min-width: 0; display: grid; gap: 10px; align-content: start; }
+  .fp-num {
+    position: relative; z-index: 1;
+    display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 50%; color: #FFFFFF;
+    background: linear-gradient(145deg, color-mix(in oklab, var(--c) 78%, #FFFFFF), var(--c));
+    box-shadow: 0 6px 14px -6px color-mix(in oklab, var(--c) 75%, transparent);
+    font-family: var(--display); font-weight: 700; font-size: 14px;
+    font-variant-numeric: lining-nums tabular-nums;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .fp-frise b {
+    font-family: var(--display); font-weight: 600; font-size: 15px;
+    line-height: 1.25; color: var(--ink);
+  }
+  .fp-frise p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+  /* ⚠ LE SEUIL DU CHEMIN SUIT CELUI DE LA GRILLE. Laissé plus bas, le tracé
+     resterait horizontal alors que les numéros seraient déjà sur deux
+     rangées — un trait qui traverse des colonnes empilées. Mesure : à
+     1 100 px de fenêtre la colonne de texte fait 1 012 px, les six colonnes
+     en demandent 6 x 126 + 5 x 14 = 826. Elles tiennent. */
+  @media (max-width: 1100px) {
+    .fp-chemin { display: none; }
+    .fp-frise { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+  @media (max-width: 760px) { .fp-frise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .fp-frise { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+  /* ---- 5. l'encart simulateur ---- */
+  section.slab.fp-zone-outil { background: var(--ground-2); }
+  .fp-outil {
+    display: grid; grid-template-columns: 1.4fr .6fr;
+    gap: clamp(24px, 3.4vw, 46px); align-items: center;
+    padding: clamp(22px, 3vw, 38px);
+    border-radius: var(--radius); background: var(--ground-3);
+    border: 1px solid var(--line); border-left: 4px solid var(--c);
+    box-shadow: 0 26px 48px -30px color-mix(in oklab, var(--ink) 70%, transparent);
+  }
+  .fp-outil-texte { min-width: 0; }
+  .fp-outil h2 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(22px, 2.6vw, 29px); line-height: 1.15;
+    color: var(--ink); margin: 12px 0 12px; text-wrap: balance;
+  }
+  .fp-outil p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .fp-outil .fp-outil-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .fp-outil-actions { display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 860px) { .fp-outil { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---- 6. la sortie ----
+     ⚠ LE FOND MARINE EXIGE LES DEUX CLASSES. `section.fp-zone.zone-marine` :
+     avec une seule des deux, le sélecteur ne mord pas et la section reste
+     crème, sans la moindre erreur. Le halo de soleil, lui, s'applique — il
+     est keyé sur `.zone-marine` seul, ce qui rend le défaut encore plus
+     discret. On reprend les valeurs ici plutôt que de toucher à la règle
+     partagée : y toucher ferait bouger Regroupement, Assurance et l'accueil. */
+  section.fp-zone { position: relative; overflow: hidden; }
+  section.fp-zone.zone-marine {
+    background: linear-gradient(170deg, #1B4460 0%, #15384E 60%, #112E41 100%);
+  }
+  .fp-sortie {
+    display: grid; grid-template-columns: 1.3fr .7fr;
+    gap: clamp(24px, 3.4vw, 46px); align-items: center;
+    padding: clamp(24px, 3.2vw, 40px);
+    border-radius: var(--radius); background: var(--ground-3);
+    border: 1px solid var(--line);
+    box-shadow: 0 34px 60px -30px rgba(0, 0, 0, .45);
+  }
+  .fp-sortie h2 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(22px, 2.6vw, 29px); line-height: 1.15;
+    color: var(--ink); margin: 12px 0 12px; text-wrap: balance;
+  }
+  .fp-sortie p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .fp-sortie-actions { display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 860px) { .fp-sortie { grid-template-columns: minmax(0, 1fr); } }
+
+  @media (max-width: 900px) { .fp-tete { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---- le survol ----
+     ⚠ TOUT EST SOUS `@media (hover: hover)`. Sur un écran tactile, un
+     `:hover` se déclenche au toucher ET Y RESTE jusqu'au prochain appui
+     ailleurs : la carte resterait soulevée et le visiteur croirait avoir
+     sélectionné quelque chose. */
+  @media (hover: hover) {
+    .fp-tuiles li:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in oklab, var(--c) 38%, var(--line));
+      box-shadow: 0 22px 38px -22px color-mix(in oklab, var(--ink) 55%, transparent);
+    }
+    .fp-tuiles li:hover .fp-ico svg { transform: rotate(-6deg) scale(1.08); }
+    .fp-critere:hover .fp-vignette {
+      transform: scale(1.06) translateY(-4px);
+      background: var(--c); color: #FFFFFF;
+    }
+    /* ⚠ LE SECOND SÉLECTEUR N'EST PAS UN DOUBLON. La cascade d'arrivée pose
+       `:root.reveal .fp-frise.is-in .fp-num { transform: none }`, plus
+       spécifique que `.fp-frise li:hover .fp-num` : sans lui, le halo
+       s'appliquerait et l'agrandissement non — un effet à moitié visible,
+       donc presque impossible à repérer à l'œil. */
+    .fp-frise li:hover .fp-num,
+    :root.reveal .fp-frise.is-in li:hover .fp-num {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 7px color-mix(in oklab, var(--c) 16%, transparent),
+                  0 10px 20px -8px color-mix(in oklab, var(--c) 75%, transparent);
+    }
+  }
+
+  /* ---- la scène qui respire ----
+     Trois mouvements seulement, et tous très lents : les stores qui se
+     gonflent, les parasols qui s'inclinent, l'enseigne qui balance. Au-delà,
+     une rue animée devient une vitrine clignotante.
+     ⚠ `transform-box: fill-box` SUR CHAQUE GROUPE ANIMÉ : sans lui, l'origine
+     d'un `transform` SVG se calcule sur le repère entier du dessin et le
+     store part à l'autre bout de la rue. */
+  .fp-store, .fp-parasol, .fp-enseigne-plaque {
+    transform-box: fill-box; will-change: transform;
+  }
+  .fp-store { transform-origin: 50% 0%; animation: fp-gonfle 7.4s ease-in-out infinite; }
+  .fp-store:nth-child(2) { animation-duration: 8.6s; animation-delay: -1.9s; }
+  .fp-store:nth-child(3) { animation-duration: 6.9s; animation-delay: -3.4s; }
+  .fp-store:nth-child(4) { animation-duration: 8.1s; animation-delay: -0.8s; }
+  .fp-store:nth-child(5) { animation-duration: 7.7s; animation-delay: -2.6s; }
+  @keyframes fp-gonfle {
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(1.035); }
+  }
+
+  .fp-parasol { transform-origin: 50% 100%; animation: fp-brise 9.2s ease-in-out infinite; }
+  .fp-parasol:nth-child(2) { animation-duration: 10.8s; animation-delay: -2.7s; }
+  .fp-parasol:nth-child(3) { animation-duration: 8.4s; animation-delay: -5.1s; }
+  @keyframes fp-brise {
+    0%, 100% { transform: rotate(-0.7deg); }
+    50%      { transform: rotate(0.7deg); }
+  }
+
+  .fp-enseigne-plaque { transform-origin: 50% 0%; animation: fp-balance 5.6s ease-in-out infinite; }
+  @keyframes fp-balance {
+    0%, 100% { transform: rotate(-2.2deg); }
+    50%      { transform: rotate(2.2deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fp-store, .fp-parasol, .fp-enseigne-plaque { animation: none; }
+    .fp-tuiles li, .fp-ico svg, .fp-vignette, .fp-num { transition: none; }
+    .fp-tuiles li:hover, .fp-critere:hover .fp-vignette,
+    .fp-tuiles li:hover .fp-ico svg, .fp-frise li:hover .fp-num { transform: none; }
+  }
+
+
+  /* =====================================================================
      LA PAGE REGROUPEMENT, RÉÉCRITE (26/11/2026)
      Mickael : « trop brouillon […] très mal organisée […] plus attractif,
      moderne et dynamique ».
@@ -6796,79 +7106,269 @@
 
 <!-- ============ PRÊT PROFESSIONNEL ============ -->
 <article class="page" id="page-pret-pro" style="--c: #BE8A00">
-  <div class="page-fond">
-      <svg viewBox="0 0 1600 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="d4-mer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#79DAEC"/><stop offset="55%" stop-color="#45BEDD"/><stop offset="100%" stop-color="#22A0C6"/></linearGradient><radialGradient id="d4-halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#FFD98A" stop-opacity="0.9"/><stop offset="55%" stop-color="#FFC98F" stop-opacity="0.4"/><stop offset="100%" stop-color="#FFC98F" stop-opacity="0"/></radialGradient></defs><circle cx="1200" cy="74" r="144" fill="url(#d4-halo)"/><circle cx="1200" cy="74" r="36" fill="#FFD055"/><circle cx="1200" cy="74" r="28" fill="#FFE9A8" opacity="0.7"/><g transform="translate(360,50) scale(1)" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"><path d="M 0,12 q 10,-9 20,0 q 10,-9 20,0"/><path d="M 52,0 q 8,-7 16,0 q 8,-7 16,0"/></g><polygon points="-34,150 68,124 170,150" fill="#B8492F"/><polygon points="170,150 272,124 374,150" fill="#B8492F"/><polygon points="374,150 476,124 578,150" fill="#B8492F"/><polygon points="578,150 680,124 782,150" fill="#B8492F"/><polygon points="782,150 884,124 986,150" fill="#B8492F"/><polygon points="986,150 1088,124 1190,150" fill="#B8492F"/><polygon points="1190,150 1292,124 1394,150" fill="#B8492F"/><polygon points="1394,150 1496,124 1598,150" fill="#B8492F"/><polygon points="1598,150 1700,124 1802,150" fill="#B8492F"/><rect x="-20" y="150" width="1640" height="150" fill="#D9553F"/><rect x="-20" y="146" width="1640" height="7" fill="#FBF3E6" opacity="0.85"/><g fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"><rect x="70" y="176" width="30" height="38"/><rect x="175" y="176" width="30" height="38"/><rect x="280" y="176" width="30" height="38"/><rect x="385" y="176" width="30" height="38"/><rect x="490" y="176" width="30" height="38"/><rect x="595" y="176" width="30" height="38"/><rect x="700" y="176" width="30" height="38"/><rect x="805" y="176" width="30" height="38"/><rect x="910" y="176" width="30" height="38"/><rect x="1015" y="176" width="30" height="38"/><rect x="1120" y="176" width="30" height="38"/><rect x="1225" y="176" width="30" height="38"/><rect x="1330" y="176" width="30" height="38"/><rect x="1435" y="176" width="30" height="38"/><rect x="1540" y="176" width="30" height="38"/></g><g fill="#A9CFE2"><rect x="61" y="176" width="8" height="38"/><rect x="101" y="176" width="8" height="38"/><rect x="166" y="176" width="8" height="38"/><rect x="206" y="176" width="8" height="38"/><rect x="271" y="176" width="8" height="38"/><rect x="311" y="176" width="8" height="38"/><rect x="376" y="176" width="8" height="38"/><rect x="416" y="176" width="8" height="38"/><rect x="481" y="176" width="8" height="38"/><rect x="521" y="176" width="8" height="38"/><rect x="586" y="176" width="8" height="38"/><rect x="626" y="176" width="8" height="38"/><rect x="691" y="176" width="8" height="38"/><rect x="731" y="176" width="8" height="38"/><rect x="796" y="176" width="8" height="38"/><rect x="836" y="176" width="8" height="38"/><rect x="901" y="176" width="8" height="38"/><rect x="941" y="176" width="8" height="38"/><rect x="1006" y="176" width="8" height="38"/><rect x="1046" y="176" width="8" height="38"/><rect x="1111" y="176" width="8" height="38"/><rect x="1151" y="176" width="8" height="38"/><rect x="1216" y="176" width="8" height="38"/><rect x="1256" y="176" width="8" height="38"/><rect x="1321" y="176" width="8" height="38"/><rect x="1361" y="176" width="8" height="38"/><rect x="1426" y="176" width="8" height="38"/><rect x="1466" y="176" width="8" height="38"/><rect x="1531" y="176" width="8" height="38"/><rect x="1571" y="176" width="8" height="38"/></g><rect x="-20" y="240" width="1640" height="18" fill="#8E2A20"/><path d="M 60,300 L 60,266 A 30,34 0 0 1 120,266 L 120,300 Z" fill="#6B3327"/><path d="M 56,264 A 33,37 0 0 1 124,264" fill="none" stroke="#FBF3E6" stroke-width="5"/><path d="M 270,300 L 270,266 A 30,34 0 0 1 330,266 L 330,300 Z" fill="#6B3327"/><path d="M 266,264 A 33,37 0 0 1 334,264" fill="none" stroke="#FBF3E6" stroke-width="5"/><path d="M 480,300 L 480,266 A 30,34 0 0 1 540,266 L 540,300 Z" fill="#6B3327"/><path d="M 476,264 A 33,37 0 0 1 544,264" fill="none" stroke="#FBF3E6" stroke-width="5"/><path d="M 690,300 L 690,266 A 30,34 0 0 1 750,266 L 750,300 Z" fill="#6B3327"/><path d="M 686,264 A 33,37 0 0 1 754,264" fill="none" stroke="#FBF3E6" stroke-width="5"/><path d="M 900,300 L 900,266 A 30,34 0 0 1 960,266 L 960,300 Z" fill="#6B3327"/><path d="M 896,264 A 33,37 0 0 1 964,264" fill="none" stroke="#FBF3E6" stroke-width="5"/><path d="M 1110,300 L 1110,266 A 30,34 0 0 1 1170,266 L 1170,300 Z" fill="#6B3327"/><path d="M 1106,264 A 33,37 0 0 1 1174,264" fill="none" stroke="#FBF3E6" stroke-width="5"/><path d="M 1320,300 L 1320,266 A 30,34 0 0 1 1380,266 L 1380,300 Z" fill="#6B3327"/><path d="M 1316,264 A 33,37 0 0 1 1384,264" fill="none" stroke="#FBF3E6" stroke-width="5"/><path d="M 1530,300 L 1530,266 A 30,34 0 0 1 1590,266 L 1590,300 Z" fill="#6B3327"/><path d="M 1526,264 A 33,37 0 0 1 1594,264" fill="none" stroke="#FBF3E6" stroke-width="5"/><rect y="300" width="1600" height="120" fill="#F0E4CE"/><g transform="translate(250,336) scale(1.05)"><rect x="-2" y="-40" width="4" height="40" fill="#B08A5E"/><path d="M -38,-40 A 38,21 0 0 1 38,-40 Z" fill="#E0563C"/><path d="M -19,-40 A 19,21 0 0 1 19,-40 Z" fill="#FFF7E6"/></g><g transform="translate(640,336) scale(1.05)"><rect x="-2" y="-40" width="4" height="40" fill="#B08A5E"/><path d="M -38,-40 A 38,21 0 0 1 38,-40 Z" fill="#F4801C"/><path d="M -19,-40 A 19,21 0 0 1 19,-40 Z" fill="#FFDE97"/></g><g transform="translate(1030,336) scale(1.05)"><rect x="-2" y="-40" width="4" height="40" fill="#B08A5E"/><path d="M -38,-40 A 38,21 0 0 1 38,-40 Z" fill="#0FA3C4"/><path d="M -19,-40 A 19,21 0 0 1 19,-40 Z" fill="#FFF7E6"/></g><g transform="translate(1420,336) scale(1.05)"><rect x="-2" y="-40" width="4" height="40" fill="#B08A5E"/><path d="M -38,-40 A 38,21 0 0 1 38,-40 Z" fill="#FFC93C"/><path d="M -19,-40 A 19,21 0 0 1 19,-40 Z" fill="#E0563C"/></g><g transform="translate(250,336)"><rect x="-58" y="0" width="116" height="42" fill="#C99A62"/><g><circle cx="-38" cy="4" r="10" fill="#E24C86"/><circle cx="-14" cy="0" r="11" fill="#FFC93C"/><circle cx="12" cy="4" r="10" fill="#F4801C"/><circle cx="38" cy="0" r="11" fill="#E0563C"/></g></g><g transform="translate(640,336)"><rect x="-58" y="0" width="116" height="42" fill="#C99A62"/><g><circle cx="-38" cy="4" r="10" fill="#E24C86"/><circle cx="-14" cy="0" r="11" fill="#FFC93C"/><circle cx="12" cy="4" r="10" fill="#F4801C"/><circle cx="38" cy="0" r="11" fill="#E0563C"/></g></g><g transform="translate(1030,336)"><rect x="-58" y="0" width="116" height="42" fill="#C99A62"/><g><circle cx="-38" cy="4" r="10" fill="#E24C86"/><circle cx="-14" cy="0" r="11" fill="#FFC93C"/><circle cx="12" cy="4" r="10" fill="#F4801C"/><circle cx="38" cy="0" r="11" fill="#E0563C"/></g></g><g transform="translate(1420,336)"><rect x="-58" y="0" width="116" height="42" fill="#C99A62"/><g><circle cx="-38" cy="4" r="10" fill="#E24C86"/><circle cx="-14" cy="0" r="11" fill="#FFC93C"/><circle cx="12" cy="4" r="10" fill="#F4801C"/><circle cx="38" cy="0" r="11" fill="#E0563C"/></g></g></svg>
-  </div>
 
+  <!-- ===== 1. L'OUVERTURE =====
+       ⚠ PAS D'EXEMPLE CHIFFRÉ ICI, contrairement aux pages Regroupement et
+       Assurance. Leurs montants sont stables et surveillés par
+       `verifier_bareme.py` ; le barème du simulateur professionnel, lui, a
+       changé deux fois en trois jours et s'annonce explicitement indicatif.
+       Figer une mensualité dans cette page créerait un second endroit à tenir
+       à jour, qui divergerait au prochain arbitrage. L'ouverture met donc en
+       avant le simulateur, qui calcule depuis le barème vivant, et les trois
+       repères non chiffrés de l'ancien encadré latéral. -->
+  <section class="slab fp-ouverture">
+    <span class="hero-sun" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="fp-tete">
+        <div class="fp-tete-texte">
+          <span class="eyebrow">Financement professionnel</span>
+          <h1 class="headline">Votre projet d’entreprise,<br>présenté comme il doit l’être.</h1>
+          <p class="lede">Création, reprise, murs, matériel ou développement : nous structurons
+            votre demande et sollicitons les partenaires adaptés à votre projet
+            professionnel — les services dédiés, pas le guichet d’à côté.</p>
+          <div class="fp-actions">
+            <a class="btn btn-primary" href="/simulateur-pro/">Simuler mon financement <span class="arrow">→</span></a>
+            <button class="btn btn-ghost" data-nav="rdv">Prendre rendez-vous</button>
+          </div>
+        </div>
 
-  <section class="wrap presta-hero">
-    <span class="eyebrow">Prestation</span>
-    <h1 class="presta-title">Financer votre entreprise, ses projets et son développement.</h1>
-    <p class="section-intro">Création, reprise, acquisition de locaux, matériel, développement ou besoin de financement : nous structurons votre demande et recherchons les partenaires adaptés à votre projet professionnel.</p>
+        <!-- les trois points de l'ancien encadré latéral, au caractère près -->
+        <aside class="fp-reperes rise">
+          <span class="eyebrow">Ce que cela change</span>
+          <ul>
+            <li><i></i><span>Interlocuteurs des services professionnels, pas des agences</span></li>
+            <li><i></i><span>Montage adapté à la structure et à la fiscalité</span></li>
+            <li><i></i><span>Accompagnement jusqu’à la mise en place</span></li>
+          </ul>
+          <p class="fp-reperes-note">Premier échange sans engagement. Aucun honoraire
+            avant la mise en place.</p>
+        </aside>
+      </div>
+    </div>
+      <div class="fp-scene">
+        <svg viewBox="0 56 1600 364" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Le cours Saleya à Nice : les façades ocre, les stores des commerces et les parasols du marché">
+
+          <!-- la colline du Château, au fond à droite : sur la scène du port
+               elle est à gauche, ce qui distingue les deux d'un coup d'œil. -->
+          <path d="M1600 206c-96-44-196-62-288-58-70 3-130 16-176 34v238h464z" fill="#8FB98C" opacity=".45"/>
+          <path d="M1600 248c-70-32-146-44-212-42-54 2-100 12-136 26v188h348z" fill="#4E7A54" opacity=".38"/>
+
+          <!-- la rangée de façades. Les hauteurs et les largeurs sont
+               irrégulières : une rangée régulière ne ressemble à aucune rue. -->
+          <g class="fp-rang">
+            <path d="M18 160h196v230H18z" fill="#E8B96A"/>
+            <path d="M8 160h216l-10-16H18z" fill="#C06B4C"/>
+            <path d="M214 128h178v262H214z" fill="#E2A594"/>
+            <path d="M204 128h198l-10-16H214z" fill="#B85E44"/>
+            <path d="M392 176h150v214H392z" fill="#EFD3A0"/>
+            <path d="M382 176h170l-10-16H392z" fill="#C06B4C"/>
+            <path d="M542 140h206v250H542z" fill="#D99E54"/>
+            <path d="M532 140h226l-10-16H542z" fill="#A95338"/>
+            <path d="M748 182h164v208H748z" fill="#E4B892"/>
+            <path d="M738 182h184l-10-16H748z" fill="#C06B4C"/>
+            <path d="M912 150h190v240H912z" fill="#E8B96A"/>
+            <path d="M902 150h210l-10-16H912z" fill="#B85E44"/>
+            <path d="M1102 188h152v202h-152z" fill="#E2A594"/>
+            <path d="M1092 188h172l-10-16H1102z" fill="#C06B4C"/>
+            <path d="M1254 158h188v232h-188z" fill="#EFD3A0"/>
+            <path d="M1244 158h208l-10-16H1254z" fill="#A95338"/>
+            <path d="M1442 192h150v198h-150z" fill="#D99E54"/>
+            <path d="M1432 192h170l-10-16H1442z" fill="#C06B4C"/>
+          </g>
+
+          <!-- fenêtres et volets niçois. Le vert des volets est celui de la
+               vieille ville, pas un gris : c'est lui qui rend la rangée
+               reconnaissable. -->
+          <g class="fp-fenetres">
+            <g fill="#F7EEDF"><rect x="52" y="196" width="34" height="46" rx="2"/><rect x="146" y="196" width="34" height="46" rx="2"/><rect x="52" y="272" width="34" height="46" rx="2"/><rect x="146" y="272" width="34" height="46" rx="2"/><rect x="250" y="164" width="36" height="48" rx="2"/><rect x="320" y="164" width="36" height="48" rx="2"/><rect x="250" y="244" width="36" height="48" rx="2"/><rect x="320" y="244" width="36" height="48" rx="2"/><rect x="424" y="212" width="32" height="44" rx="2"/><rect x="482" y="212" width="32" height="44" rx="2"/><rect x="424" y="288" width="32" height="44" rx="2"/><rect x="578" y="176" width="36" height="48" rx="2"/><rect x="648" y="176" width="36" height="48" rx="2"/><rect x="578" y="256" width="36" height="48" rx="2"/><rect x="648" y="256" width="36" height="48" rx="2"/><rect x="782" y="218" width="32" height="44" rx="2"/><rect x="846" y="218" width="32" height="44" rx="2"/><rect x="782" y="294" width="32" height="44" rx="2"/><rect x="948" y="186" width="36" height="48" rx="2"/><rect x="1020" y="186" width="36" height="48" rx="2"/><rect x="948" y="266" width="36" height="48" rx="2"/><rect x="1020" y="266" width="36" height="48" rx="2"/><rect x="1136" y="224" width="32" height="44" rx="2"/><rect x="1192" y="224" width="32" height="44" rx="2"/><rect x="1136" y="300" width="32" height="44" rx="2"/><rect x="1292" y="194" width="36" height="48" rx="2"/><rect x="1364" y="194" width="36" height="48" rx="2"/><rect x="1292" y="274" width="36" height="48" rx="2"/><rect x="1364" y="274" width="36" height="48" rx="2"/><rect x="1478" y="228" width="32" height="44" rx="2"/><rect x="1536" y="228" width="32" height="44" rx="2"/></g>
+            <g fill="#6A8F7A"><rect x="52" y="196" width="10" height="46"/><rect x="76" y="196" width="10" height="46"/><rect x="146" y="196" width="10" height="46"/><rect x="170" y="196" width="10" height="46"/><rect x="250" y="164" width="11" height="48"/><rect x="275" y="164" width="11" height="48"/><rect x="320" y="164" width="11" height="48"/><rect x="345" y="164" width="11" height="48"/><rect x="578" y="176" width="11" height="48"/><rect x="603" y="176" width="11" height="48"/><rect x="648" y="176" width="11" height="48"/><rect x="673" y="176" width="11" height="48"/><rect x="948" y="186" width="11" height="48"/><rect x="973" y="186" width="11" height="48"/><rect x="1020" y="186" width="11" height="48"/><rect x="1045" y="186" width="11" height="48"/><rect x="1292" y="194" width="11" height="48"/><rect x="1317" y="194" width="11" height="48"/><rect x="1364" y="194" width="11" height="48"/><rect x="1389" y="194" width="11" height="48"/></g>
+          </g>
+
+          <!-- les stores bannes des commerces, au rez-de-chaussée. Ils sont la
+               raison d'être de la scène : c'est le commerce qu'on finance. -->
+          <g class="fp-stores">
+            <g class="fp-store"><path d="M30 344h172v12a44 44 0 0 1-44 44H74a44 44 0 0 1-44-44z" fill="#BE8A00"/><path d="M58 344h28v56H58zM114 344h28v56h-28zM170 344h28v45a44 44 0 0 1-28 11z" fill="#F2E3CE"/></g>
+            <g class="fp-store"><path d="M402 356h132v10a40 40 0 0 1-40 40h-52a40 40 0 0 1-40-40z" fill="#9A6E00"/><path d="M426 356h24v50h-24zM474 356h24v50h-24z" fill="#F2E3CE"/></g>
+            <g class="fp-store"><path d="M556 336h178v12a46 46 0 0 1-46 46h-86a46 46 0 0 1-46-46z" fill="#BE8A00"/><path d="M586 336h28v52h-28zM644 336h28v52h-28zM702 336h28v42a46 46 0 0 1-28 10z" fill="#F2E3CE"/></g>
+            <g class="fp-store"><path d="M926 348h162v11a42 42 0 0 1-42 42h-78a42 42 0 0 1-42-42z" fill="#9A6E00"/><path d="M954 348h26v53h-26zM1008 348h26v53h-26zM1062 348h26v44a42 42 0 0 1-26 9z" fill="#F2E3CE"/></g>
+            <g class="fp-store"><path d="M1268 352h160v11a42 42 0 0 1-42 42h-76a42 42 0 0 1-42-42z" fill="#BE8A00"/><path d="M1296 352h26v53h-26zM1350 352h26v53h-26zM1402 352h26v45a42 42 0 0 1-26 8z" fill="#F2E3CE"/></g>
+          </g>
+
+          <!-- l'enseigne suspendue, le seul élément qui bouge franchement -->
+          <g class="fp-enseigne">
+            <rect x="836" y="300" width="4" height="26" fill="#6A8F7A"/>
+            <g class="fp-enseigne-plaque">
+              <rect x="806" y="326" width="64" height="34" rx="4" fill="#F7EEDF" stroke="#6A8F7A" stroke-width="3"/>
+              <rect x="818" y="338" width="40" height="4" rx="2" fill="#BE8A00"/>
+              <rect x="818" y="347" width="26" height="4" rx="2" fill="#C8B49A"/>
+            </g>
+          </g>
+
+          <!-- le sol du cours, puis les parasols du marché devant -->
+          <path d="M0 388h1600v32H0z" fill="#E5D4BA"/>
+          <path d="M0 388h1600v6H0z" fill="#CBB696"/>
+
+          <g class="fp-parasols">
+            <g class="fp-parasol"><rect x="254" y="340" width="5" height="60" fill="#A98C62"/><path d="M174 342c0-42 36-66 82-66s82 24 82 66z" fill="#F7EEDF"/><path d="M174 342c0-42 36-66 82-66v66z" fill="#E8DCC6"/><rect x="174" y="338" width="164" height="8" rx="4" fill="#CBB696"/></g>
+            <g class="fp-parasol"><rect x="690" y="348" width="5" height="54" fill="#A98C62"/><path d="M618 350c0-38 32-60 74-60s74 22 74 60z" fill="#F7EEDF"/><path d="M618 350c0-38 32-60 74-60v60z" fill="#E8DCC6"/><rect x="618" y="346" width="148" height="8" rx="4" fill="#CBB696"/></g>
+            <g class="fp-parasol"><rect x="1130" y="344" width="5" height="58" fill="#A98C62"/><path d="M1054 346c0-40 34-63 78-63s78 23 78 63z" fill="#F7EEDF"/><path d="M1054 346c0-40 34-63 78-63v63z" fill="#E8DCC6"/><rect x="1054" y="342" width="156" height="8" rx="4" fill="#CBB696"/></g>
+          </g>
+
+          <!-- les cagettes du marché : le détail qui dit « commerce » sans mot -->
+          <g fill="#C08A50">
+            <rect x="196" y="372" width="54" height="26" rx="3"/><rect x="258" y="378" width="46" height="20" rx="3"/>
+            <rect x="636" y="376" width="50" height="22" rx="3"/><rect x="694" y="370" width="54" height="28" rx="3"/>
+            <rect x="1074" y="374" width="52" height="24" rx="3"/><rect x="1134" y="378" width="44" height="20" rx="3"/>
+          </g>
+          <g fill="#C94F3D">
+            <circle cx="214" cy="370" r="7"/><circle cx="230" cy="368" r="7"/><circle cx="244" cy="371" r="6"/>
+            <circle cx="710" cy="366" r="7"/><circle cx="728" cy="365" r="7"/><circle cx="744" cy="368" r="6"/>
+          </g>
+          <g fill="#E8B96A">
+            <circle cx="1090" cy="370" r="7"/><circle cx="1106" cy="369" r="7"/><circle cx="1120" cy="372" r="6"/>
+          </g>
+        </svg>
+      </div>
   </section>
 
-  <section class="wrap presta-body">
-    <div>
-      <div class="presta-bloc">
-        <h2>Ce qu'il faut savoir</h2>
-          <p>Un financement professionnel ne s'analyse pas comme un crédit immobilier classique. L'établissement étudie l'entreprise, le dirigeant, la rentabilité du projet, la capacité de remboursement, l'apport et les garanties proposées.</p>
-          <p>La qualité du dossier et le choix des partenaires sollicités sont donc essentiels. Notre rôle consiste à structurer l'opération, présenter clairement ses fondamentaux et accompagner le dirigeant dans sa recherche de financement.</p>
-      </div>
+  <!-- ===== 2. CE QUE NOUS FINANÇONS : les sept financements ===== -->
+  <section class="slab fp-zone-types">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="eyebrow">Ce que nous finançons</span>
+        <h2>Sept projets, un seul interlocuteur.</h2>
+        <p class="section-intro">De la création à la reprise, en passant par les murs,
+          le matériel et le développement.</p>
+      </header>
+      <ul class="fp-tuiles rise">
+        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4v6.4"/><path d="M12 10.8c-3 0-5.2-2-5.2-4.6 3 0 5.2 2 5.2 4.6Z"/><path d="M12 10.8c3 0 5.2-2 5.2-4.6-3 0-5.2 2-5.2 4.6Z"/><path d="M6.8 13.6h10.4l-1 6H7.8Z"/></svg></span><span class="fp-tuile-texte"><b>Création d’entreprise</b><span>Financement du démarrage et des premiers investissements.</span></span></li>
+        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19.4V9.6L12 4.6l7.4 5v9.8"/><path d="M9.6 19.4v-5.4h4.8v5.4"/><path d="m14.8 7.6 4.6-2.2"/></svg></span><span class="fp-tuile-texte"><b>Reprise d’entreprise ou fonds de commerce</b><span>Financement de l’acquisition et structuration du projet.</span></span></li>
+        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6.2" width="7.2" height="13.2"/><rect x="12.8" y="9.6" width="7.2" height="9.8"/><path d="M6.4 9.2h2.4M6.4 12.4h2.4M6.4 15.6h2.4M15.2 12.4h2.4M15.2 15.6h2.4"/></svg></span><span class="fp-tuile-texte"><b>Murs & immobilier professionnel</b><span>Bureaux, commerces, entrepôts et locaux d’activité.</span></span></li>
+        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 4.2v2.3M12 17.5v2.3M4.2 12h2.3M17.5 12h2.3M6.5 6.5l1.6 1.6M15.9 15.9l1.6 1.6M17.5 6.5l-1.6 1.6M8.1 15.9 6.5 17.5"/></svg></span><span class="fp-tuile-texte"><b>Matériel & équipements</b><span>Investissements nécessaires à l’exploitation ou au développement.</span></span></li>
+        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.4 8.8 13l3.2 3.2 7.4-8.6"/><path d="M14.6 7.6h4.8v4.8"/><path d="M4 20.6h16"/></svg></span><span class="fp-tuile-texte"><b>Développement & besoins de financement</b><span>Accompagnement des projets de croissance.</span></span></li>
+        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="8.2" width="14.8" height="11.2" rx="1.6"/><path d="M4.6 8.2 12 3.8l7.4 4.4"/><path d="M10 19.4v-4.4h4v4.4"/></svg></span><span class="fp-tuile-texte"><b>SCI & immobilier patrimonial professionnel</b><span>Acquisition et détention d’actifs immobiliers.</span></span></li>
+        <li><span class="fp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="7.4" width="17.2" height="9.2" rx="1.6"/><path d="M3.4 11.4h17.2"/><path d="M7.4 14.2h3"/><path d="M16.4 19.6a2.2 2.2 0 0 0 2.2-2.2"/></svg></span><span class="fp-tuile-texte"><b>Crédit-bail</b><span>Étude de cette solution lorsqu’elle est adaptée à l’opération.</span></span></li>
+      </ul>
+    </div>
+  </section>
 
-      <div class="presta-bloc">
-        <h2>Ce que nous prenons en charge</h2>
-        <ul class="presta-liste">
-            <li><b>Création d'entreprise</b> — <span>Financement du démarrage et des premiers investissements.</span></li>
-            <li><b>Reprise d'entreprise ou fonds de commerce</b> — <span>Financement de l'acquisition et structuration du projet.</span></li>
-            <li><b>Murs &amp; immobilier professionnel</b> — <span>Bureaux, commerces, entrepôts et locaux d'activité.</span></li>
-            <li><b>Matériel &amp; équipements</b> — <span>Investissements nécessaires à l'exploitation ou au développement.</span></li>
-            <li><b>Développement &amp; besoins de financement</b> — <span>Accompagnement des projets de croissance.</span></li>
-            <li><b>SCI &amp; immobilier patrimonial professionnel</b> — <span>Acquisition et détention d'actifs immobiliers.</span></li>
-            <li><b>Crédit-bail</b> — <span>Étude de cette solution lorsqu'elle est adaptée à l'opération.</span></li>
-        </ul>
+  <!-- ===== 3. CE QU'UNE BANQUE REGARDE =====
+       Le paragraphe « ce qu'il faut savoir » de l'ancienne page, découpé en
+       quatre critères : une banque qui « étudie l'entreprise, le dirigeant, la
+       rentabilité et les garanties » se lit mieux en quatre blocs qu'en pavé. -->
+  <section class="slab alt">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="eyebrow">Ce qu’il faut savoir</span>
+        <h2>Ce qu’une banque regarde vraiment.</h2>
+        <p class="section-intro">Un financement professionnel ne s’analyse pas comme un
+          crédit immobilier. L’établissement étudie quatre choses, et la façon dont le
+          dossier les présente pèse autant que le projet lui-même.</p>
+      </header>
+      <div class="fp-criteres">
+        <article class="fp-critere rise">
+          <span class="fp-vignette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.4" y="7" width="15.2" height="12.6" rx="2"/><path d="M9 7V4.8h6V7"/><path d="M4.4 12h15.2"/></svg></span>
+          <b>L’entreprise</b>
+          <p>Ancienneté, bilans clos, chiffre d’affaires, rentabilité. Une création ne s’instruit pas comme une société de cinq ans.</p>
+        </article>
+        <article class="fp-critere rise">
+          <span class="fp-vignette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.6 20c0-3.5 2.9-5.6 6.4-5.6s6.4 2.1 6.4 5.6"/></svg></span>
+          <b>Le dirigeant</b>
+          <p>Son parcours, son expérience du métier, sa situation personnelle — et le plus souvent sa caution.</p>
+        </article>
+        <article class="fp-critere rise">
+          <span class="fp-vignette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.6 9 12l3.4 3.4L20 7.4"/><path d="M15.2 7.4H20v4.8"/></svg></span>
+          <b>La rentabilité du projet</b>
+          <p>Ce que l’opération dégagera pour rembourser. Le dossier se juge sur la capacité de remboursement, pas sur le seul taux d’endettement.</p>
+        </article>
+        <article class="fp-critere rise">
+          <span class="fp-vignette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4 5 6v5.4c0 4 2.9 7.6 7 9.2 4.1-1.6 7-5.2 7-9.2V6Z"/></svg></span>
+          <b>L’apport et les garanties</b>
+          <p>Le niveau d’apport attendu, son origine, et ce que l’établissement prend en garantie sur l’opération.</p>
+        </article>
       </div>
+    </div>
+  </section>
 
-      <div class="presta-bloc">
-        <h2>Comment nous procédons</h2>
-        <ol class="presta-etapes">
-            <li><span><b>Le diagnostic.</b> projet, entreprise, besoin, apport, situation financière et calendrier.</span></li>
-            <li><span><b>La structuration.</b> définition du besoin et du montage à présenter.</span></li>
-            <li><span><b>Le dossier.</b> collecte et organisation des éléments nécessaires à l'analyse.</span></li>
-            <li><span><b>La consultation.</b> sollicitation des partenaires adaptés au projet.</span></li>
-            <li><span><b>La négociation.</b> comparaison des conditions proposées.</span></li>
-            <li><span><b>La mise en place.</b> accompagnement jusqu'à la finalisation du financement.</span></li>
+  <!-- ===== 4. LA MÉTHODE : six étapes =====
+       ⚠ LE CADRE NE PORTE PAS D'`overflow`. La page Assurance a appris la
+       leçon : `overflow-x: auto` fait calculer `overflow-y: auto` au
+       navigateur, et le halo du premier numéro au survol se faisait couper
+       sur les deux bords. Les six colonnes s'empilent au lieu de défiler. -->
+  <section class="slab">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="eyebrow">La méthode</span>
+        <h2>Comment nous procédons.</h2>
+      </header>
+      <div class="fp-frise-cadre">
+        <svg class="fp-chemin" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 20C58 2 108 2 166 20s110 18 168 0 110-18 168 0 110 18 168 0 110-18 168 0" />
+        </svg>
+        <ol class="fp-frise rise">
+          <li><span class="fp-num">01</span><b>Le diagnostic</b><p>Projet, entreprise, besoin, apport, situation financière et calendrier.</p></li>
+          <li><span class="fp-num">02</span><b>La structuration</b><p>Définition du besoin et du montage à présenter.</p></li>
+          <li><span class="fp-num">03</span><b>Le dossier</b><p>Collecte et organisation des éléments nécessaires à l’analyse.</p></li>
+          <li><span class="fp-num">04</span><b>La consultation</b><p>Sollicitation des partenaires adaptés au projet.</p></li>
+          <li><span class="fp-num">05</span><b>La négociation</b><p>Comparaison des conditions proposées.</p></li>
+          <li><span class="fp-num">06</span><b>La mise en place</b><p>Accompagnement jusqu’à la finalisation du financement.</p></li>
         </ol>
       </div>
     </div>
+  </section>
 
-    <aside class="presta-side">
-      <h3>Financement professionnel</h3>
-      <ul class="presta-points">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>Interlocuteurs des services professionnels, pas des agences</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>Montage adapté à la structure et à la fiscalité</span></li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> <span>Accompagnement jusqu'à la mise en place</span></li>
-      </ul>
-      <!-- Le simulateur pro, en ligne depuis le 30/11/2026 (Élodie : « fais
-           les trois points et mets en ligne »). Même disposition que la page
-           Regroupement : le simulateur en premier, le rendez-vous ensuite. -->
-      <a class="btn btn-primary" href="/simulateur-pro/">Simuler mon financement <span class="arrow">→</span></a>
-      <button class="btn btn-ghost" data-nav="rdv">Prendre rendez-vous</button>
-      <!-- ⚠ PAS DE LIEN VERS /simulateur/ ICI (retiré le 27/11/2026,
-           Mickael : « retire le bouton »). Il disait « Simuler mon projet
-           en détail » et menait au simulateur de faisabilité IMMOBILIÈRE :
-           résidence principale, apport personnel, prêt à taux zéro. Un
-           dirigeant venu financer un fonds de commerce y trouvait des
-           questions qui ne le concernent pas, et pouvait en conclure que
-           l'agence ne fait pas de professionnel. Le bouton reviendra vers
-           `/simulateur-pro/` quand ce simulateur sera en ligne : son moteur
-           est écrit et éprouvé, il attend le barème. -->
-    </aside>
+  <!-- ===== 5. L'ENCART SIMULATEUR =====
+       La place demandée par la session CRM Groupe et confirmée par Élodie :
+       « un bouton dans l'ouverture et un encart dédié plus bas ».
+       ⚠ LE LIEN RESTE `/simulateur-pro/` SANS PARAMÈTRE : c'est l'adresse du
+       sitemap et de la balise canonique.
+       ⚠ PAS DE LIEN VERS /simulateur/ SUR CETTE PAGE (retiré le 27/11/2026,
+       Mickael : « retire le bouton »). Il disait « Simuler mon projet en
+       détail » et menait au simulateur de faisabilité IMMOBILIÈRE :
+       résidence principale, apport personnel, prêt à taux zéro. Un dirigeant
+       venu financer un fonds de commerce y trouvait des questions qui ne le
+       concernent pas, et pouvait en conclure que l'agence ne fait pas de
+       professionnel. -->
+  <section class="slab fp-zone-outil">
+    <div class="wrap">
+      <div class="fp-outil rise">
+        <div class="fp-outil-texte">
+          <span class="eyebrow">Le simulateur</span>
+          <h2>Votre mensualité en 3 minutes.</h2>
+          <p>Vous saisissez votre projet chiffré et votre apport ; le simulateur compare
+            trois durées et vous rend, pour chacune, la mensualité, le coût total du
+            crédit et l’apport attendu sur l’opération.</p>
+          <p class="fp-outil-note">Taux indicatifs de marché, non contractuels. Le chiffre
+            d’un établissement dépend de votre dossier.</p>
+        </div>
+        <div class="fp-outil-actions">
+          <a class="btn btn-primary" href="/simulateur-pro/">Simuler mon financement <span class="arrow">→</span></a>
+          <button class="btn btn-ghost" data-nav="rdv">Prendre rendez-vous</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. LA SORTIE ===== -->
+  <section class="slab fp-zone zone-marine">
+    <div class="wrap">
+      <div class="fp-sortie rise">
+        <div>
+          <span class="eyebrow">Financement professionnel</span>
+          <h2>Parlons de votre projet.</h2>
+          <p>Un premier échange pour cadrer le besoin, l’apport et le calendrier — et
+            vous dire franchement si le dossier tient en l’état, ou ce qu’il faut
+            travailler avant de le présenter.</p>
+        </div>
+        <div class="fp-sortie-actions">
+          <button class="btn btn-primary" data-nav="rdv">Prendre rendez-vous <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
   </section>
 
 </article>
 
-<!-- ============ À PROPOS ============ -->
-<!-- ============ RENDEZ-VOUS ============ -->
 <article class="page" id="page-rdv">
 
   <div class="page-fond">

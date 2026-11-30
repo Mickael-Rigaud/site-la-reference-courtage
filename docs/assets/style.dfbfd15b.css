@@ -2366,6 +2366,316 @@
   @media (max-width: 860px) { .as-sortie { grid-template-columns: minmax(0, 1fr); } }
 
   /* =====================================================================
+     PAGE FINANCEMENT PROFESSIONNEL (30/11/2026)
+     Mickael : « dans le même style que les autres pages modifiées ». Le
+     rythme repris est celui des pages Regroupement et Assurance : ouverture
+     au ciel de l'accueil avec sa scène, bande teintée, bande `alt`, frise à
+     chemin dessiné, encart outil, sortie marine.
+
+     ⚠ AUCUN CHIFFRE DANS CETTE PAGE, ET C'EST VOULU. Les deux autres portent
+     un cas chiffré surveillé par `verifier_bareme.py`. Le barème du
+     simulateur professionnel a changé deux fois en trois jours et s'annonce
+     indicatif : un montant recopié ici serait un second endroit à tenir à
+     jour, qui divergerait au premier arbitrage.
+     ===================================================================== */
+
+  /* ---- 1. l'ouverture : le ciel de l'accueil, et son soleil ---- */
+  /* ⚠ `section.slab` EST PLUS SPÉCIFIQUE QUE `.fp-ouverture` SEULE : sans le
+     sélecteur `section.slab.fp-ouverture`, le `padding` de `.slab` gagne et
+     la scène se décolle du bas de la section. Troisième fois que ce piège
+     se présente — voir `section.slab.as-ouverture`. */
+  section.slab.fp-ouverture {
+    position: relative; overflow: hidden;
+    padding-block: clamp(34px, 5vw, 62px) 0;
+    background: linear-gradient(176deg,
+      var(--sky-1) 0%, var(--sky-2) 26%, var(--sky-3) 64%, var(--sky-4) 100%);
+  }
+  /* ⚠ `position: relative; z-index: 1` N'EST PAS DECORATIF. `.hero-sun` est
+     en `position: absolute` dans une section dont le contenu est statique :
+     sans contexte d'empilement ici, le halo se PEINT PAR-DESSUS la carte des
+     reperes, dont tout le haut vire au jaune. Mesure a 1 024 px : le soleil
+     occupe x 722-968, la carte x 636-968 — ils se recouvrent sur toute la
+     largeur de la carte. Les pages Regroupement et Assurance n'ont pas le
+     probleme : leur colonne de droite commence plus bas que le halo. */
+  .fp-tete {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.25fr .75fr;
+    gap: clamp(26px, 4vw, 54px); align-items: start;
+  }
+  .fp-tete-texte { min-width: 0; }
+  .fp-actions {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: clamp(20px, 2.6vw, 28px);
+  }
+
+  .fp-reperes {
+    min-width: 0; padding: clamp(20px, 2.4vw, 28px);
+    border-radius: var(--radius); border: 1px solid var(--line);
+    border-left: 4px solid var(--c);
+    background: linear-gradient(140deg, var(--ground-3) 0%, color-mix(in oklab, var(--c) 9%, var(--ground-3)) 180%);
+    box-shadow: 0 26px 48px -28px rgba(0, 0, 0, .35);
+  }
+  .fp-reperes ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+  .fp-reperes li {
+    display: grid; grid-template-columns: auto 1fr; gap: 11px; align-items: start;
+    font-size: 15px; line-height: 1.5; color: var(--ink);
+  }
+  .fp-reperes li i {
+    width: 18px; height: 18px; margin-top: 2px; border-radius: 50%;
+    background: color-mix(in oklab, var(--c) 16%, var(--ground-3));
+    position: relative;
+  }
+  .fp-reperes li i::after {
+    content: ""; position: absolute; left: 5px; top: 5px;
+    width: 7px; height: 4px; border-left: 2px solid var(--c);
+    border-bottom: 2px solid var(--c); transform: rotate(-45deg);
+  }
+  .fp-reperes-note {
+    margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 12px; line-height: 1.5; color: var(--muted);
+  }
+
+  /* la scène du cours Saleya. ⚠ `line-height: 0` et la marge basse négative :
+     sans elles, la ligne de base du SVG inline laisse un filet du fond de la
+     section sous la rue. */
+  .fp-scene { position: relative; line-height: 0; margin: clamp(26px, 3.4vw, 44px) 0 -1px; }
+  .fp-scene svg { display: block; width: 100%; height: auto; }
+
+  /* ---- 2. ce que nous finançons ---- */
+  section.slab.fp-zone-types {
+    background: linear-gradient(180deg,
+      color-mix(in oklab, var(--sea-soft) 70%, var(--ground)) 0%,
+      color-mix(in oklab, var(--sea-soft) 42%, var(--ground)) 100%);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .fp-tuiles {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 18px); list-style: none; margin: 0; padding: 0;
+  }
+  /* le septième financement occupe la rangée entière : sinon il reste seul
+     dans la colonne de gauche et la grille a l'air inachevée */
+  .fp-tuiles li:last-child { grid-column: 1 / -1; }
+  .fp-tuiles li {
+    display: grid; grid-template-columns: auto 1fr; gap: 13px; align-items: start;
+    min-width: 0; padding: 16px 18px;
+    border-radius: 14px; border: 1px solid var(--line);
+    background: linear-gradient(150deg, var(--ground-3) 55%, color-mix(in oklab, var(--c) 8%, var(--ground-3)) 100%);
+    box-shadow: 0 16px 30px -24px color-mix(in oklab, var(--ink) 60%, transparent);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .fp-ico {
+    display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 11px; color: var(--c);
+    background: color-mix(in oklab, var(--c) 13%, var(--ground-3));
+  }
+  .fp-ico svg { width: 21px; height: 21px; transition: transform .25s ease; }
+  .fp-tuile-texte { min-width: 0; display: block; }
+  .fp-tuiles b {
+    display: block; font-family: var(--display); font-weight: 600;
+    font-size: 15px; line-height: 1.3; color: var(--ink); margin-bottom: 4px;
+  }
+  .fp-tuiles .fp-tuile-texte span { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  @media (max-width: 860px) {
+    .fp-tuiles { grid-template-columns: minmax(0, 1fr); }
+    .fp-tuiles li:last-child { grid-column: auto; }
+  }
+
+  /* ---- 3. ce qu'une banque regarde ---- */
+  .fp-criteres {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.6vw, 34px);
+  }
+  .fp-critere { min-width: 0; }
+  .fp-vignette {
+    display: grid; place-items: center; width: 54px; height: 54px;
+    margin-bottom: 14px; border-radius: 16px;
+    background: color-mix(in oklab, var(--c) 14%, var(--ground-3));
+    color: var(--c);
+    box-shadow: 0 10px 22px -14px color-mix(in oklab, var(--c) 80%, transparent);
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .fp-vignette svg { width: 25px; height: 25px; }
+  .fp-critere b {
+    display: block; font-family: var(--display); font-weight: 600;
+    font-size: 17px; line-height: 1.25; color: var(--ink); margin-bottom: 8px;
+  }
+  .fp-critere p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+  @media (max-width: 900px) { .fp-criteres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .fp-criteres { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---- 4. la frise des six étapes ---- */
+  /* ⚠ PAS D'`overflow` SUR LE CADRE. Sur la page Assurance, `overflow-x: auto`
+     faisait calculer `overflow-y: auto` au navigateur : le halo du premier
+     numéro au survol se faisait couper sur les deux bords, le numéro étant à
+     `left: 0` `top: 0`. Les colonnes s'empilent au lieu de défiler. */
+  .fp-frise-cadre { position: relative; }
+  .fp-chemin {
+    position: absolute; left: 0; right: 0; top: 2px; height: 40px; width: 100%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+  .fp-chemin path {
+    fill: none; stroke: color-mix(in oklab, var(--c) 34%, transparent);
+    stroke-width: 2.5; stroke-linecap: round;
+  }
+  .fp-frise {
+    display: grid; grid-template-columns: repeat(6, minmax(126px, 1fr));
+    gap: clamp(12px, 1.4vw, 18px);
+    list-style: none; margin: 0; padding: 0; position: relative; min-width: 0;
+  }
+  .fp-frise li { min-width: 0; display: grid; gap: 10px; align-content: start; }
+  .fp-num {
+    position: relative; z-index: 1;
+    display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 50%; color: #FFFFFF;
+    background: linear-gradient(145deg, color-mix(in oklab, var(--c) 78%, #FFFFFF), var(--c));
+    box-shadow: 0 6px 14px -6px color-mix(in oklab, var(--c) 75%, transparent);
+    font-family: var(--display); font-weight: 700; font-size: 14px;
+    font-variant-numeric: lining-nums tabular-nums;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .fp-frise b {
+    font-family: var(--display); font-weight: 600; font-size: 15px;
+    line-height: 1.25; color: var(--ink);
+  }
+  .fp-frise p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+  /* ⚠ LE SEUIL DU CHEMIN SUIT CELUI DE LA GRILLE. Laissé plus bas, le tracé
+     resterait horizontal alors que les numéros seraient déjà sur deux
+     rangées — un trait qui traverse des colonnes empilées. Mesure : à
+     1 100 px de fenêtre la colonne de texte fait 1 012 px, les six colonnes
+     en demandent 6 x 126 + 5 x 14 = 826. Elles tiennent. */
+  @media (max-width: 1100px) {
+    .fp-chemin { display: none; }
+    .fp-frise { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+  @media (max-width: 760px) { .fp-frise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .fp-frise { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+  /* ---- 5. l'encart simulateur ---- */
+  section.slab.fp-zone-outil { background: var(--ground-2); }
+  .fp-outil {
+    display: grid; grid-template-columns: 1.4fr .6fr;
+    gap: clamp(24px, 3.4vw, 46px); align-items: center;
+    padding: clamp(22px, 3vw, 38px);
+    border-radius: var(--radius); background: var(--ground-3);
+    border: 1px solid var(--line); border-left: 4px solid var(--c);
+    box-shadow: 0 26px 48px -30px color-mix(in oklab, var(--ink) 70%, transparent);
+  }
+  .fp-outil-texte { min-width: 0; }
+  .fp-outil h2 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(22px, 2.6vw, 29px); line-height: 1.15;
+    color: var(--ink); margin: 12px 0 12px; text-wrap: balance;
+  }
+  .fp-outil p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .fp-outil .fp-outil-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .fp-outil-actions { display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 860px) { .fp-outil { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---- 6. la sortie ----
+     ⚠ LE FOND MARINE EXIGE LES DEUX CLASSES. `section.fp-zone.zone-marine` :
+     avec une seule des deux, le sélecteur ne mord pas et la section reste
+     crème, sans la moindre erreur. Le halo de soleil, lui, s'applique — il
+     est keyé sur `.zone-marine` seul, ce qui rend le défaut encore plus
+     discret. On reprend les valeurs ici plutôt que de toucher à la règle
+     partagée : y toucher ferait bouger Regroupement, Assurance et l'accueil. */
+  section.fp-zone { position: relative; overflow: hidden; }
+  section.fp-zone.zone-marine {
+    background: linear-gradient(170deg, #1B4460 0%, #15384E 60%, #112E41 100%);
+  }
+  .fp-sortie {
+    display: grid; grid-template-columns: 1.3fr .7fr;
+    gap: clamp(24px, 3.4vw, 46px); align-items: center;
+    padding: clamp(24px, 3.2vw, 40px);
+    border-radius: var(--radius); background: var(--ground-3);
+    border: 1px solid var(--line);
+    box-shadow: 0 34px 60px -30px rgba(0, 0, 0, .45);
+  }
+  .fp-sortie h2 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(22px, 2.6vw, 29px); line-height: 1.15;
+    color: var(--ink); margin: 12px 0 12px; text-wrap: balance;
+  }
+  .fp-sortie p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+  .fp-sortie-actions { display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 860px) { .fp-sortie { grid-template-columns: minmax(0, 1fr); } }
+
+  @media (max-width: 900px) { .fp-tete { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---- le survol ----
+     ⚠ TOUT EST SOUS `@media (hover: hover)`. Sur un écran tactile, un
+     `:hover` se déclenche au toucher ET Y RESTE jusqu'au prochain appui
+     ailleurs : la carte resterait soulevée et le visiteur croirait avoir
+     sélectionné quelque chose. */
+  @media (hover: hover) {
+    .fp-tuiles li:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in oklab, var(--c) 38%, var(--line));
+      box-shadow: 0 22px 38px -22px color-mix(in oklab, var(--ink) 55%, transparent);
+    }
+    .fp-tuiles li:hover .fp-ico svg { transform: rotate(-6deg) scale(1.08); }
+    .fp-critere:hover .fp-vignette {
+      transform: scale(1.06) translateY(-4px);
+      background: var(--c); color: #FFFFFF;
+    }
+    /* ⚠ LE SECOND SÉLECTEUR N'EST PAS UN DOUBLON. La cascade d'arrivée pose
+       `:root.reveal .fp-frise.is-in .fp-num { transform: none }`, plus
+       spécifique que `.fp-frise li:hover .fp-num` : sans lui, le halo
+       s'appliquerait et l'agrandissement non — un effet à moitié visible,
+       donc presque impossible à repérer à l'œil. */
+    .fp-frise li:hover .fp-num,
+    :root.reveal .fp-frise.is-in li:hover .fp-num {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 7px color-mix(in oklab, var(--c) 16%, transparent),
+                  0 10px 20px -8px color-mix(in oklab, var(--c) 75%, transparent);
+    }
+  }
+
+  /* ---- la scène qui respire ----
+     Trois mouvements seulement, et tous très lents : les stores qui se
+     gonflent, les parasols qui s'inclinent, l'enseigne qui balance. Au-delà,
+     une rue animée devient une vitrine clignotante.
+     ⚠ `transform-box: fill-box` SUR CHAQUE GROUPE ANIMÉ : sans lui, l'origine
+     d'un `transform` SVG se calcule sur le repère entier du dessin et le
+     store part à l'autre bout de la rue. */
+  .fp-store, .fp-parasol, .fp-enseigne-plaque {
+    transform-box: fill-box; will-change: transform;
+  }
+  .fp-store { transform-origin: 50% 0%; animation: fp-gonfle 7.4s ease-in-out infinite; }
+  .fp-store:nth-child(2) { animation-duration: 8.6s; animation-delay: -1.9s; }
+  .fp-store:nth-child(3) { animation-duration: 6.9s; animation-delay: -3.4s; }
+  .fp-store:nth-child(4) { animation-duration: 8.1s; animation-delay: -0.8s; }
+  .fp-store:nth-child(5) { animation-duration: 7.7s; animation-delay: -2.6s; }
+  @keyframes fp-gonfle {
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(1.035); }
+  }
+
+  .fp-parasol { transform-origin: 50% 100%; animation: fp-brise 9.2s ease-in-out infinite; }
+  .fp-parasol:nth-child(2) { animation-duration: 10.8s; animation-delay: -2.7s; }
+  .fp-parasol:nth-child(3) { animation-duration: 8.4s; animation-delay: -5.1s; }
+  @keyframes fp-brise {
+    0%, 100% { transform: rotate(-0.7deg); }
+    50%      { transform: rotate(0.7deg); }
+  }
+
+  .fp-enseigne-plaque { transform-origin: 50% 0%; animation: fp-balance 5.6s ease-in-out infinite; }
+  @keyframes fp-balance {
+    0%, 100% { transform: rotate(-2.2deg); }
+    50%      { transform: rotate(2.2deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fp-store, .fp-parasol, .fp-enseigne-plaque { animation: none; }
+    .fp-tuiles li, .fp-ico svg, .fp-vignette, .fp-num { transition: none; }
+    .fp-tuiles li:hover, .fp-critere:hover .fp-vignette,
+    .fp-tuiles li:hover .fp-ico svg, .fp-frise li:hover .fp-num { transform: none; }
+  }
+
+
+  /* =====================================================================
      LA PAGE REGROUPEMENT, RÉÉCRITE (26/11/2026)
      Mickael : « trop brouillon […] très mal organisée […] plus attractif,
      moderne et dynamique ».
