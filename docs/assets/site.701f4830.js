@@ -385,10 +385,12 @@
         if (entry.target.classList.contains('as-cas')) animerAssurance(entry.target);
         // les frises dessinent leur chemin en arrivant. On ne le trace pas
         // quand le chemin est masqué (colonne étroite) : il n'y a rien à voir.
-        // ⚠ DEUX PAGES ONT UNE FRISE, avec leur propre préfixe : regroupement
-        //   (.rgp-frise) et assurance (.as-frise). Le jour où une troisième
+        // ⚠ TROIS PAGES ONT UNE FRISE, avec leur propre préfixe : regroupement
+        //   (.rgp-frise), assurance (.as-frise) et financement professionnel
+        //   (.fp-frise, ajoutée le 30/11/2026). Le jour où une quatrième
         //   arrive, une ligne de plus dans ce tableau suffit.
-        for (const [cf, cc] of [['rgp-frise', '.rgp-chemin'], ['as-frise', '.as-chemin']]) {
+        for (const [cf, cc] of [['rgp-frise', '.rgp-chemin'], ['as-frise', '.as-chemin'],
+                                ['fp-frise', '.fp-chemin']]) {
           if (!entry.target.classList.contains(cf)) continue;
           const svg = entry.target.parentElement.querySelector(cc);
           if (svg && getComputedStyle(svg).display !== 'none') tracerChemin(svg);
