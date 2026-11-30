@@ -4984,6 +4984,11 @@
   .pt-bande p { margin: 0; flex: 1 1 320px; color: rgba(255,255,255,.8); }
   .pt-courtier { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 16px 22px; border-radius: 18px; background: #fff; border: 1px dashed var(--line-strong); font-size: 15px; color: var(--ink-2); }
   .pt-courtier b { color: var(--ink); }
+  .pt-form-s { padding-block: clamp(56px, 7vw, 96px); background: #fff; scroll-margin-top: 80px; }
+  .pt-form-g { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 36px; align-items: start; }
+  .pt-form-g .nr-titre { margin: 12px 0 0; }
+  .pt-form-t { margin: 14px 0 0; color: var(--ink-2); font-size: 17px; max-width: 46ch; }
+  @media (max-width: 900px) { .pt-form-g { grid-template-columns: 1fr; gap: 20px; } }
   @media (max-width: 900px) { .pt-grille, .pt-metiers-g { grid-template-columns: 1fr; } .pt-av-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-pont { max-width: 560px; margin: 0 auto; } }
   @media (max-width: 520px) { .pt-av-g { grid-template-columns: 1fr; } .pt-panneau { min-height: 0; } }
   @media (prefers-reduced-motion: reduce) { .pt-statut, .pt-halo, .pt-panneau.change > * { animation: none; } .pt-tourne { animation: none; opacity: 0; } .pt-tourne:first-of-type { opacity: 1; } }
@@ -8675,7 +8680,7 @@
         <span class="eyebrow">Partenariat · apporteurs d’affaires</span>
         <h1>Vos clients ont un projet. <em>Nous le finançons.</em></h1>
         <p class="pt-chapo">Crédit immobilier, assurance emprunteur ou financement professionnel&nbsp;: confiez-nous la mise en relation. L’étude, le montage et la négociation sont pour nous, et vous suivez l’avancement de chaque dossier.</p>
-        <div class="hero-actions"><button class="btn btn-primary" data-nav="rdv">Prendre rendez-vous avec Mickael <span class="arrow">→</span></button><a class="btn btn-ghost" href="#comment-ca-marche">Comment ça marche</a></div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#devenir-partenaire">Devenir partenaire <span class="arrow">→</span></a><a class="btn btn-ghost" href="#comment-ca-marche">Comment ça marche</a></div>
         <div class="pt-statuts" aria-label="Exemple de suivi de dossiers apportés">
           <span class="pt-ex">Exemple de suivi</span>
           <div class="pt-statut" style="--k:0"><i>✓</i>Dossier Martin · accord de principe<small>J+6</small></div>
@@ -8726,12 +8731,86 @@
       <li style="--i:3"><span class="nr-et-n">4</span><div class="nr-et-carte"><span class="nr-et-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="2.5"/><path d="M7 7V5h10v2"/></svg></span><h3>Le déblocage et votre rémunération</h3><p>Les honoraires d’apport sont réglés une fois les fonds débloqués, selon les modalités convenues au départ.</p></div></li>
       </ol>
       <div class="nr-cta rise">
-        <div><b>On en parle&nbsp;?</b><p>Trente minutes avec Mickael pour poser le cadre de votre partenariat.</p></div>
-        <button class="btn btn-primary" data-nav="rdv">Prendre rendez-vous avec Mickael <span class="arrow">→</span></button>
+        <div><b>On en parle&nbsp;?</b><p>Laissez-nous vos coordonnées&nbsp;: Mickael vous rappelle pour poser le cadre de votre partenariat.</p></div>
+        <a class="btn btn-primary" href="#devenir-partenaire">Devenir partenaire <span class="arrow">→</span></a>
       </div>
       <div class="pt-courtier rise"><span><b>Vous êtes courtier&nbsp;?</b> Pour développer votre activité en indépendant, c’est l’autre porte d’entrée.</span><a class="btn btn-ghost" href="#recrutement" data-nav="recrutement">Nous rejoindre <span class="arrow">→</span></a></div>
     </div>
   </section>
+
+  <!-- ⚠ FORMULAIRE REMIS EN ATTENDANT LA TUILE « PARTENARIAT » (30/11/2026,
+       Élodie). Le formulaire de rendez-vous n'a pas encore de projet pour un
+       apporteur, et le CRM pas encore de route pour l'y ranger : sans ce
+       formulaire, un partenaire y arriverait comme un emprunteur. Quand la
+       tuile ET la branche de rdv-courtage existeront, retirer cette section
+       et rendre aux deux boutons « Devenir partenaire » leur data-nav="rdv". -->
+  <section class="pt-form-s" id="devenir-partenaire">
+    <div class="wrap pt-form-g">
+      <div>
+        <span class="eyebrow">Devenir partenaire</span>
+        <h2 class="nr-titre">Parlons de <em>vos clients</em>.</h2>
+        <p class="pt-form-t">Quelques coordonnées et deux lignes sur votre activité&nbsp;: Mickael vous rappelle pour poser le cadre du partenariat, la rémunération de l’apport comprise.</p>
+      </div>
+      <form class="job-form" id="part-form" novalidate>
+        <h3 style="margin:0; font-family: var(--display); font-weight:600; font-size:18px; color: var(--ink)">Devenir partenaire</h3>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="p-prenom">Prénom</label>
+            <input type="text" id="p-prenom" autocomplete="given-name">
+          </div>
+          <div class="form-field">
+            <label for="p-nom">Nom</label>
+            <input type="text" id="p-nom" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="p-tel">Téléphone</label>
+          <input type="tel" id="p-tel" autocomplete="tel" placeholder="06 12 34 56 78">
+        </div>
+        <div class="form-field">
+          <label for="p-email">E-mail</label>
+          <input type="email" id="p-email" autocomplete="email" placeholder="vous@exemple.fr">
+        </div>
+        <div class="form-field">
+          <label for="p-profil">Votre activité</label>
+          <select id="p-profil">
+            <option>Agent immobilier</option>
+            <option>Professionnel du bâtiment</option>
+            <option>Conseil en gestion de patrimoine</option>
+            <option>Expert-comptable</option>
+            <option>Notaire</option>
+            <option>Autre activité</option>
+          </select>
+        </div>
+        <!-- 19/11/2026 — Le répertoire des apporteurs d'affaires du CRM liste
+             des ÉTUDES et des AGENCES, pas des personnes : sans ce champ, une
+             même étude notariale y figurerait autant de fois qu'elle envoie de
+             clients, sous trois prénoms différents. Il reste FACULTATIF — c'est
+             un formulaire de prise de contact, pas un dossier d'inscription :
+             sans réponse, la fiche prend le nom de la personne. -->
+        <div class="form-field">
+          <label for="p-cabinet">Cabinet / enseigne <span style="color:var(--muted);font-weight:500">(facultatif)</span></label>
+          <input type="text" id="p-cabinet" autocomplete="organization" placeholder="Étude Dupont, Century 21 Saint-Maximin…">
+        </div>
+        <div class="form-field">
+          <label for="p-mot">Votre besoin</label>
+          <textarea id="p-mot" placeholder="Votre activité, le volume de dossiers envisagé, vos attentes…"></textarea>
+        </div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label for="p-piege">Ne pas remplir</label>
+          <input type="text" id="p-piege" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-consent" id="p-consent">
+          <input type="checkbox" id="p-rgpd" required>
+          <label for="p-rgpd">J’accepte que mes données soient utilisées pour traiter ma demande et me recontacter. Elles ne sont ni vendues ni cédées. <a href="#mentions" data-nav="mentions">En savoir plus et exercer mes droits</a>.</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Prendre contact <span class="arrow">→</span></button>
+        <span class="job-status" id="part-status" role="status"></span>
+        <p class="job-note">Votre demande reste confidentielle. Nous revenons vers vous sous 48 h ouvrées.</p>
+      </form>
+    </div>
+  </section>
+
 </article>
 
 <!-- ============ CONSEILS ============ -->
