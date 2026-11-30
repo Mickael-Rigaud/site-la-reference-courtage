@@ -554,6 +554,55 @@
     setTimeout(() => { if (!repondu) { vus.forEach((el) => el.classList.add('vu')); tape.style.display = 'none'; } }, 3000);
   })();
 
+  // ---------- Page Partenariat, refaite le 30/11/2026 ----------
+  (() => {
+    const page = document.getElementById('page-partenariat');
+    const pan = document.getElementById('pt-panneau');
+    if (!page || !pan) return;
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduit) page.querySelectorAll('svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
+    // le sélecteur de métiers : le panneau du métier 1 est écrit dans la page,
+    // le script ne fait que le remplacer au clic (et défiler seul tant qu'on
+    // n'a rien touché, une fois la section à l'écran)
+    let M = [];
+    try { M = JSON.parse(pan.dataset.metiers || '[]'); } catch (e) { M = []; }
+    const bts = [...page.querySelectorAll('.pt-choix [data-m]')];
+    const montrer = (i) => {
+      const m = M[i]; if (!m) return;
+      pan.classList.remove('change'); void pan.offsetWidth; pan.classList.add('change');
+      pan.innerHTML = '<span class="pt-tag">' + m.t + '</span><h3>' + m.h + '</h3><p>' + m.p + '</p><ul>' + m.l.map((x) => '<li>' + x + '</li>').join('') + '</ul>';
+      pan.setAttribute('aria-labelledby', 'pt-o' + i);
+      bts.forEach((b) => b.setAttribute('aria-selected', +b.dataset.m === i ? 'true' : 'false'));
+    };
+    let auto = null, k = 0;
+    bts.forEach((b) => b.addEventListener('click', () => { clearInterval(auto); auto = null; montrer(+b.dataset.m); }));
+    // le compteur des banques : 100+ dans la page, compté une fois à l'arrivée
+    const cent = document.getElementById('pt-cent');
+    const compter = () => {
+      if (reduit) return;
+      const t0 = performance.now();
+      const pas = (t) => { const p = Math.min(1, (t - t0) / 1200); cent.textContent = Math.round(100 * (1 - Math.pow(1 - p, 3))) + '+'; if (p < 1) requestAnimationFrame(pas); };
+      requestAnimationFrame(pas);
+      setTimeout(() => { cent.textContent = '100+'; }, 1600);
+    };
+    const vus = page.querySelectorAll('.nr-vu');
+    if (reduit || !('IntersectionObserver' in window)) return;
+    let repondu = false;
+    const io = new IntersectionObserver((es, obs) => {
+      repondu = true;
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        obs.unobserve(e.target);
+        if (e.target === pan && !auto && bts.length) auto = setInterval(() => { k = (k + 1) % bts.length; montrer(k); }, 6000);
+        else if (e.target === cent) compter();
+        else e.target.classList.add('vu');
+      });
+    }, { threshold: 0.3 });
+    [...vus, pan, cent].forEach((el) => io.observe(el));
+    // filet : si l'observateur reste muet, la frise est montrée entière
+    setTimeout(() => { if (!repondu) vus.forEach((el) => el.classList.add('vu')); }, 3000);
+  })();
+
   // ---------- Arrivées au défilement ----------
   const risers = document.querySelectorAll('.rise');
   // ⚠ LE FILET DE RÉVÉLATION POSE AUSSI LES ÉTATS FINAUX. Sans cela, un
