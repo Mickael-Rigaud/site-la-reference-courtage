@@ -43,7 +43,7 @@ export const BAREME = {
      drapeau pour ces deux questions aurait obligé à mentir sur l'une ou à
      bloquer sur l'autre. */
   VALIDE: true,
-  DATE: '27/11/2026',
+  DATE: '30/11/2026',
 
   /* ⚠ CE NE SONT PAS LES TAUX DE L'AGENCE, ET L'ÉCRAN DOIT LE DIRE.
      Mickael, 27/11 : « je ne sais pas trop les critères ni le barème ». Les
@@ -55,10 +55,16 @@ export const BAREME = {
      C'est le chemin qu'a suivi le simulateur de regroupement : fourchettes de
      marché d'abord, taux de l'agence ensuite. */
   PROPRE_A_L_AGENCE: false,
-  SOURCE: 'Taux indicatifs de marché, non contractuels. Référence : Banque de '
-    + 'France, taux moyen des nouveaux crédits aux entreprises (juillet 2026) — '
-    + 'immobilier 3,60 %, équipement 3,79 %. Ces moyennes couvrent toutes les '
-    + 'entreprises ; une TPE paie généralement de 0,4 à 0,8 point de plus.',
+  /* ⚠ 30/11/2026 : LE MILIEU DES FOURCHETTES D'ÉLODIE. Elle a relevé un
+     tableau de taux indicatifs par type de financement (immobilier pro
+     3,2-4,2 %, développement 3,5-4,5 %, équipement 3,8-6,0 %, crédit-bail
+     4,0-6,5 %, trésorerie 4,5-10 %) et a choisi le MILIEU de chaque
+     fourchette. La reprise n'y figure pas : elle garde 5 %. Ce ne sont
+     toujours pas les taux des partenaires de Mickael. */
+  SOURCE: 'Taux indicatifs de marché, non contractuels : milieu des fourchettes '
+    + 'relevées le 30/11/2026 (immobilier professionnel 3,2-4,2 %, développement '
+    + '3,5-4,5 %, équipement 3,8-6,0 %, crédit-bail 4,0-6,5 %, trésorerie 4,5-10 %). '
+    + 'Reprise : 5 %, repère Banque de France majoré pour une TPE.',
 
   /* ------------------------------------------------------------------
      LES TROIS FINANCEMENTS DE LA PREMIÈRE VERSION
@@ -87,7 +93,7 @@ export const BAREME = {
        d'une TPE : 3,5 à 5 %. Retenu : 4,20 %. */
     murs: {
       intitule: 'Murs & immobilier professionnel',
-      taux: 0.0420,
+      taux: 0.0370,   // milieu de 3,2-4,2 % (30/11)
       durees: [10, 15, 20],
       apportMin: 0.20,
       fraisDossier: 0.01,
@@ -115,11 +121,52 @@ export const BAREME = {
        Relevés de marché : 2,8 à 6,5 %. Retenu : 4,50 %. */
     materiel: {
       intitule: 'Matériel & équipements',
-      taux: 0.0450,
+      taux: 0.0490,   // milieu de 3,8-6,0 % (30/11)
       durees: [3, 5, 7],
       apportMin: 0,
       fraisDossier: 0.01,
       garantie: 'gage sur le matériel financé, ou crédit-bail',
+    },
+    /* ------------------------------------------------------------------
+       LES TROIS TYPES AJOUTÉS LE 30/11/2026 (Élodie, d'après son tableau)
+       ------------------------------------------------------------------
+       ⚠ L'APPORT DU DÉVELOPPEMENT (20 %) N'EST PAS DANS SON TABLEAU : c'est
+       l'autofinancement que les banques demandent couramment sur un
+       investissement de croissance. À faire valider par Mickael.
+       Le crédit-bail et la trésorerie n'ont pas d'apport : l'écran ne pose
+       pas la question (voir parcours.js). */
+    developpement: {
+      intitule: 'Développement de l’entreprise',
+      taux: 0.0400,   // milieu de 3,5-4,5 %
+      durees: [5, 7, 10],
+      apportMin: 0.20,
+      fraisDossier: 0.01,
+      garantie: 'nantissement des actifs financés ou caution du dirigeant, '
+        + 'selon la solidité financière de l’entreprise',
+    },
+    /* ⚠ UN CRÉDIT-BAIL N'EST PAS UN PRÊT : on paie des loyers, et une option
+       d'achat en fin de contrat. Le calcul ci-dessous le traite comme un prêt
+       amortissable sans valeur résiduelle — un ordre de grandeur des loyers,
+       que l'écran présente comme tel. */
+    creditbail: {
+      intitule: 'Crédit-bail (leasing)',
+      taux: 0.0525,   // milieu de 4,0-6,5 %
+      durees: [3, 4, 5],
+      apportMin: 0,
+      fraisDossier: 0.01,
+      garantie: 'aucune garantie séparée en général : le bien reste la propriété '
+        + 'du bailleur jusqu’à la levée de l’option d’achat',
+    },
+    /* Trois mois à trois ans dans le tableau ; le moteur compte en années
+       entières, d'où 1, 2 et 3 ans. Le découvert et la ligne de crédit, qui
+       ne s'amortissent pas, ne se simulent pas ici. */
+    tresorerie: {
+      intitule: 'Trésorerie',
+      taux: 0.0725,   // milieu de 4,5-10 %
+      durees: [1, 2, 3],
+      apportMin: 0,
+      fraisDossier: 0.01,
+      garantie: 'caution du dirigeant, souvent complétée par une garantie Bpifrance',
     },
   },
 };

@@ -26,6 +26,9 @@ const ICONES = {
   engrenage: ic('<circle cx="12" cy="12" r="3"/><path d="M12 3.2v2.4M12 18.4v2.4M3.2 12h2.4M18.4 12h2.4M5.8 5.8l1.7 1.7M16.5 16.5l1.7 1.7M5.8 18.2l1.7-1.7M16.5 7.5l1.7-1.7"/>'),
   graine: ic('<path d="M12 20.6v-8"/><path d="M12 12.6c0-4 3-6.6 7-6.6 0 4-3 6.6-7 6.6Z"/><path d="M12 15c0-3-2.3-5-5.4-5 0 3 2.3 5 5.4 5Z"/>'),
   sablier: ic('<path d="M7 3.4h10M7 20.6h10"/><path d="M8 3.4c0 4.4 8 4.6 8 8.6s-8 4.2-8 8.6"/><path d="M16 3.4c0 4.4-8 4.6-8 8.6s8 4.2 8 8.6"/>'),
+  courbe: ic('<path d="M3.6 20.4h16.8"/><path d="m4.8 15.6 4.4-4.4 3.4 3 6.6-7"/><path d="M14.8 7.2h4.4v4.4"/>'),
+  contrat: ic('<path d="M6 3.4h8.4l3.6 3.6v13.6H6Z"/><path d="M14.4 3.4V7H18"/><path d="M9 11.4h6M9 14.6h6M9 17.8h3.6"/>'),
+  pieces: ic('<ellipse cx="9.6" cy="7.6" rx="5.4" ry="2.6"/><path d="M4.2 7.6v4c0 1.4 2.4 2.6 5.4 2.6s5.4-1.2 5.4-2.6v-4"/><path d="M9.6 14.2v2.2c0 1.4 2.4 2.6 5.4 2.6s5.4-1.2 5.4-2.6v-4c0-1.4-2.4-2.6-5.4-2.6"/>'),
   etoile: ic('<path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8Z"/>'),
 };
 
@@ -42,7 +45,15 @@ export const TYPES_PRO = [
   { v: 'murs', ic: ICONES.immeuble, label: 'Murs & immobilier professionnel' },
   { v: 'reprise', ic: ICONES.boutique, label: 'Reprise d’entreprise ou fonds de commerce' },
   { v: 'materiel', ic: ICONES.engrenage, label: 'Matériel & équipements' },
+  /* Ajoutés le 30/11/2026, d'après le tableau de taux d'Élodie. */
+  { v: 'developpement', ic: ICONES.courbe, label: 'Développement de l’entreprise' },
+  { v: 'creditbail', ic: ICONES.contrat, label: 'Crédit-bail (leasing)' },
+  { v: 'tresorerie', ic: ICONES.pieces, label: 'Trésorerie' },
 ];
+
+/* Ni le crédit-bail ni la trésorerie ne demandent d'apport : la question
+   de l'apport ne se pose pas pour eux. */
+export const SANS_APPORT = ['creditbail', 'tresorerie'];
 
 /* Les pastilles du montant, par type. Un local, un fonds et une machine
    ne se chiffrent pas dans la même échelle : une seule rangée pour les
@@ -51,6 +62,9 @@ export const SUGG_MONTANT = {
   murs: [100000, 150000, 200000, 250000, 300000, 400000, 500000, 750000],
   reprise: [50000, 80000, 100000, 150000, 200000, 300000, 400000, 500000],
   materiel: [10000, 20000, 30000, 50000, 75000, 100000, 150000, 200000],
+  developpement: [30000, 50000, 80000, 100000, 150000, 200000, 300000, 500000],
+  creditbail: [10000, 20000, 30000, 50000, 75000, 100000, 150000, 200000],
+  tresorerie: [10000, 20000, 30000, 50000, 75000, 100000, 150000],
 };
 
 /* L'apport en part du projet. Le zéro est là pour le matériel, qui se
@@ -82,10 +96,15 @@ export function questions() {
 
     { id: 'montant', sec: SEC.PROJET, type: 'montant', key: 'montant',
       q: (d) => ({ murs: 'Quel est le prix des murs ?', reprise: 'Quel est le prix de la reprise ?',
-        materiel: 'Quel est le prix du matériel ?' }[d.type] || 'Quel est le montant du projet ?'),
+        materiel: 'Quel est le prix du matériel ?', developpement: 'Quel est le montant de l’investissement ?',
+        creditbail: 'Quel est le prix du bien à financer ?', tresorerie: 'De quel montant avez-vous besoin ?' }[d.type]
+        || 'Quel est le montant du projet ?'),
       hint: (d) => ({ murs: 'Le prix net vendeur du local, hors frais de notaire.',
         reprise: 'Le prix de cession du fonds ou des parts, hors droits d’enregistrement.',
-        materiel: 'Le prix hors taxes du matériel.' }[d.type] || '')
+        materiel: 'Le prix hors taxes du matériel.',
+        developpement: 'Embauches, nouveau site, stock, agrandissement : le total du programme.',
+        creditbail: 'Le prix hors taxes du véhicule ou du matériel.',
+        tresorerie: 'Le besoin à couvrir : décalage de paiement, saisonnalité, commande à honorer.' }[d.type] || '')
         + ' Une pastille remplit la case, que vous pouvez corriger.',
       sugg: (d) => SUGG_MONTANT[d.type] || [] },
 
@@ -96,6 +115,7 @@ export function questions() {
       hint: 'Nous les avons estimés d’après le prix. Corrigez-les si vous avez un chiffre plus précis.' },
 
     { id: 'apport', sec: SEC.FIN, type: 'apport', key: 'apport',
+      when: (d) => !SANS_APPORT.includes(d.type),
       q: 'Combien apportez-vous ?',
       hint: 'Vos fonds propres : épargne de l’entreprise ou personnelle, apport des associés.' },
 

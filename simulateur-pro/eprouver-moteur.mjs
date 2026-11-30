@@ -42,7 +42,7 @@ verifie('le bareme est complet', baremeManquant(), []);
 verifie('et pret a calculer', baremePret(), true);
 verifie('mais PAS celui de l agence', BAREME.PROPRE_A_L_AGENCE, false);
 verifie('et il porte sa source', typeof BAREME.SOURCE === 'string' && BAREME.SOURCE.length > 80, true);
-verifie('et sa date', BAREME.DATE, '27/11/2026');
+verifie('et sa date', BAREME.DATE, '30/11/2026');
 
 /* -------------------------------- 2. le refus quand une valeur manque
    ⚠ ON EPROUVE LE REFUS EN RETIRANT UNE VALEUR, pas en partant d'un barème

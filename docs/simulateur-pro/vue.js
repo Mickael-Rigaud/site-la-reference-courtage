@@ -12,8 +12,8 @@
    quelques éléments propres au pro sont en `pro-*`, dans
    `habillage-pro.css`.
    ===================================================================== */
-import { questions, TYPES_PRO, STATUTS, SECTEURS, PARTS_APPORT } from './parcours.js?v=0a95db42';
-import { BAREME, scenarios, fraisAnnexesEstimes, feu as feuDe } from './moteur.js?v=0a95db42';
+import { questions, TYPES_PRO, STATUTS, SECTEURS, PARTS_APPORT, SANS_APPORT } from './parcours.js?v=2daa1fc9';
+import { BAREME, scenarios, fraisAnnexesEstimes, feu as feuDe } from './moteur.js?v=2daa1fc9';
 
 const $ = (s) => document.querySelector(s);
 const R = {};              // les réponses, au fil du parcours
@@ -63,6 +63,8 @@ function formaterMontant(el) {
   try { el.setSelectionRange(pos, pos); } catch (e) { /* champ non sélectionnable */ }
 }
 
+/* « 1 an », « 2 ans » : la trésorerie se simule sur un an. */
+const ans = (n) => n + (n > 1 ? ' ans' : ' an');
 const libelle = (liste, v) => (liste.find((x) => x.v === v) || {}).label || '';
 
 /* ------------------------------------------------------------------ */
@@ -87,7 +89,7 @@ function pourLeMoteur() {
   return {
     type: R.type,
     montant: Number(R.montant) || 0,
-    apport: Number(R.apport) || 0,
+    apport: SANS_APPORT.includes(R.type) ? 0 : (Number(R.apport) || 0),
     fraisAnnexes: (R.type === 'murs' || R.type === 'reprise') ? (Number(R.frais) || 0) : 0,
   };
 }
@@ -163,7 +165,7 @@ function ecranApport() {
   const attendu = Math.round((Number(R.montant) || 0) * (t.apportMin || 0));
   const sugg = PARTS_APPORT.map((p) => ({ v: (Number(R.montant) || 0) * p, p }));
   const repere = t.apportMin
-    ? `Les banques attendent généralement <b>${esc(pct(t.apportMin, 0))}</b> du prix sur ce type de projet, soit <b>${esc(eur(attendu))}</b>.`
+    ? `Les banques attendent généralement <b>${esc(pct(t.apportMin, 0))}</b> du ${R.type === 'developpement' ? 'programme' : 'prix'} sur ce type de projet, soit <b>${esc(eur(attendu))}</b>.`
     : 'Le matériel se finance couramment <b>sans apport</b> : le bien financé sert lui-même de garantie.';
   return `<div class="pro-repere">${repere}</div>`
     + champEuros({ cle: 'apport', lab: 'Votre apport', valeur: R.apport, sugg,
@@ -221,7 +223,7 @@ function dureesHtml(s, choisi) {
     <div class="rg-durees-grille">${s.scenarios.map((x) => {
       const on = x.annees === choisi.annees;
       return `<button type="button" class="rg-duree${on ? ' sel' : ''}" data-duree="${x.annees}" aria-pressed="${on}">
-        <span class="rg-duree-ans">${x.annees} ans</span>
+        <span class="rg-duree-ans">${ans(x.annees)}</span>
         <span class="rg-duree-mensu">${esc(eur(x.mensualite))}<small> / mois</small></span>
         <span class="rg-duree-ligne"><span>Intérêts</span><b>${esc(eur(x.coutCredit))}</b></span>
         <span class="rg-duree-ligne"><span>Total</span><b>${esc(eur(x.coutTotal))}</b></span>
@@ -238,7 +240,7 @@ function planHtml(p) {
     ${ligne('Prix du projet', eur(Number(R.montant) || 0))}
     ${p.besoin > (Number(R.montant) || 0) ? ligne('Frais annexes', eur(p.besoin - (Number(R.montant) || 0))) : ''}
     ${ligne('Besoin total', eur(p.besoin), true)}
-    ${ligne('Votre apport', '− ' + eur(p.fondsPropres))}
+    ${SANS_APPORT.includes(R.type) ? '' : ligne('Votre apport', '− ' + eur(p.fondsPropres))}
     ${ligne('Reste à emprunter', eur(p.aEmprunter), true)}
     ${p.fraisDossier ? ligne('Frais de dossier, financés avec le prêt', eur(p.fraisDossier)) : ''}
     ${ligne('Montant du prêt', eur(p.capital), true)}
@@ -278,28 +280,35 @@ function ecranResultat() {
   }
 
   const choisi = dureeRetenue(s);
-  const couleur = feuDe(s.plan);
+  /* Pas de question d'apport, pas de feu : un vert « votre apport atteint
+     ce qui est attendu » n'aurait aucun sens sur une trésorerie. */
+  const sansApport = SANS_APPORT.includes(d.type);
+  const couleur = sansApport ? null : feuDe(s.plan);
+  const bail = d.type === 'creditbail';
   envoyerAuCrm(s, choisi, couleur);
   const F = FEUX[couleur];
 
   const cartes = [
-    ['Mensualité', eur(choisi.mensualite), true],
-    ['Montant du prêt', eur(s.plan.capital), false],
+    [bail ? 'Loyer mensuel estimé' : 'Mensualité', eur(choisi.mensualite), true],
+    [bail ? 'Montant financé' : 'Montant du prêt', eur(s.plan.capital), false],
     ['Intérêts', eur(choisi.coutCredit), false],
   ].map(([l, n, pivot]) => `<div class="rg-chiffre${pivot ? ' rg-pivot' : ''}">
       <span class="rg-lab">${esc(l)}</span><span class="rg-val">${esc(n)}</span></div>`).join('');
 
   const apportMot = s.plan.apportAttendu
-    ? `Votre apport : <b>${esc(eur(s.plan.fondsPropres))}</b>, pour <b>${esc(eur(s.plan.apportAttendu))}</b> attendus (${esc(pct(BAREME.TYPES[d.type].apportMin, 0))} du prix).`
+    ? `Votre apport : <b>${esc(eur(s.plan.fondsPropres))}</b>, pour <b>${esc(eur(s.plan.apportAttendu))}</b> attendus (${esc(pct(BAREME.TYPES[d.type].apportMin, 0))} du ${d.type === 'developpement' ? 'programme' : 'prix'}).`
     : `Votre apport : <b>${esc(eur(s.plan.fondsPropres))}</b>. Aucun apport n’est exigé en général sur du matériel.`;
 
   return `<div class="rg-resultat rg-${couleur || 'neutre'}">
     <div class="rg-bandeau">${F ? feuHtml(couleur) : ''}
       <div class="rg-bandeau-txt"><h2>${esc(F ? F.titre : 'Voici ce que donnerait votre financement')}</h2>
-      <p>${esc(F ? F.mot : '')}</p><p class="rg-quotite">${apportMot}</p></div>
+      <p>${esc(F ? F.mot : (bail
+        ? 'Un ordre de grandeur de vos loyers : le contrat réel dépend aussi de l’option d’achat en fin de location.'
+        : 'Calculé au taux indicatif du marché. Mickael Rigaud affinera avec vous selon la banque retenue.'))}</p>
+      ${sansApport ? '' : `<p class="rg-quotite">${apportMot}</p>`}</div>
     </div>
     <div class="rg-chiffres">${cartes}</div>
-    <p class="rg-note pro-sur">${esc(libelle(TYPES_PRO, d.type))} · sur ${choisi.annees} ans · taux de ${esc(tauxFr(s.taux))} hors assurance.</p>
+    <p class="rg-note pro-sur">${esc(libelle(TYPES_PRO, d.type))} · sur ${ans(choisi.annees)} · taux de ${esc(tauxFr(s.taux))} hors assurance.</p>
     ${dureesHtml(s, choisi)}
     ${planHtml(s.plan)}
     <div class="pro-garantie"><b>Garantie habituellement demandée</b><span>${esc(s.garantie.charAt(0).toUpperCase() + s.garantie.slice(1))}.</span></div>
@@ -362,11 +371,11 @@ function recapHtml(s, choisi, couleur) {
         ligne('Montant du prêt', esc(eur(p.capital)) + ' <span style="color:#8CA2B3">(dont ' + esc(eur(p.fraisDossier)) + ' de frais de dossier)</span>', true),
       ].join('')) : ''}
       ${choisi ? bloc('Ce que donnerait le prêt', [
-        ligne('Durée retenue', choisi.annees + ' ans', true),
+        ligne('Durée retenue', ans(choisi.annees), true),
         ligne('Mensualité', esc(eur(choisi.mensualite)), true),
         ligne('Coût du crédit', esc(eur(choisi.coutCredit))),
         ligne('Autres durées', s.scenarios.filter((x) => x.annees !== choisi.annees)
-          .map((x) => x.annees + ' ans : ' + esc(eur(x.mensualite)) + '/mois').join(' &middot; ')),
+          .map((x) => ans(x.annees) + ' : ' + esc(eur(x.mensualite)) + '/mois').join(' &middot; ')),
       ].join('')) : `<div style="margin-top:16px;padding:12px 14px;border:1px solid #F3C3B5;background:#FDF1EE;border-radius:10px;font-size:13.5px;color:#C0472B"><b>Aucun montant calculé</b> &mdash; le barème n’est pas renseigné.</div>`}
       <div style="margin-top:16px;font-size:12px;color:#8CA2B3;line-height:1.5">${s ? 'Taux de ' + esc(tauxFr(s.taux)) + (BAREME.PROPRE_A_L_AGENCE ? '' : ' (indicatif de marché)') + ' au ' + esc(BAREME.DATE) + ', hors assurance.' : ''}</div>
     </td></tr>
@@ -397,7 +406,7 @@ function envoyerAuCrm(s, choisi, couleur) {
     projet: libelle(TYPES_PRO, R.type),
     budget: eur(Number(R.montant) || 0),
     apport: p ? eur(p.fondsPropres) : '',
-    duree_souhaitee: choisi ? choisi.annees + ' ans' : '',
+    duree_souhaitee: choisi ? ans(choisi.annees) : '',
   };
 
   fetch(CRM, {
