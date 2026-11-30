@@ -69,10 +69,10 @@ PAGES = [
      "immédiat, gratuit et sans engagement."),
 
     ('recrutement', 'nous-rejoindre', 'page',
-     "Nous rejoindre — courtiers indépendants | La Référence Courtage",
-     "L'agence, son fondateur et son réseau. Nous développons notre réseau de "
-     "courtiers indépendants à Nice : autonomie dans votre activité, force du "
-     "réseau Pretto Galaxie."),
+     "Devenir courtier Pretto Galaxie à Nice — mentoring | La Référence Courtage",
+     "Courtier confirmé ou en reconversion : rejoignez Pretto Galaxie à Nice avec "
+     "un mentor dès votre premier dossier, 100+ banques et une rémunération "
+     "collective sur 5 niveaux. Sans droit d'entrée ni engagement."),
 
     ('partenariat', 'partenariat', 'page',
      "Partenariat apporteur d'affaires — agents immobiliers, CGP",

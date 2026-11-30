@@ -4371,6 +4371,121 @@
   .pa-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; }
   .pa-photo figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .pc-vignette img { transition: none; } }
+  /* =====================================================================
+     PAGE NOUS REJOINDRE, REFAITE (30/11/2026) : mentoring et parrainage.
+     Styles préfixés .nr-* ; les apparitions simples passent par .rise,
+     les sections animées par `.nr-vu` + `.vu` sous `:root.reveal`.
+     ===================================================================== */
+  .nr-titre { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 10px 0 0; text-wrap: balance; }
+  .nr-titre em { font-style: italic; color: var(--accent); }
+  .nr-intro { color: var(--ink-2); max-width: 62ch; margin: 14px 0 0; font-size: 16.5px; line-height: 1.65; }
+
+  /* 1. ouverture : la galaxie */
+  .nr-hero { position: relative; overflow: hidden; color: #fff; padding-block: clamp(48px, 6vw, 90px); background: radial-gradient(ellipse at 75% 30%, #24597A 0%, #15384E 45%, #0B2333 100%); }
+  .nr-hero-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+  .nr-hero .eyebrow { background: rgba(255,255,255,.12); color: #fff; }
+  .nr-hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.03em; margin: 16px 0 16px; color: #fff; text-wrap: balance; }
+  .nr-hero h1 em { font-style: italic; color: var(--accent-2); }
+  .nr-hero p { color: rgba(255,255,255,.8); font-size: 17px; line-height: 1.6; max-width: 50ch; margin: 0; }
+  .nr-trois { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+  .nr-trois li { font-size: 14px; color: rgba(255,255,255,.72); }
+  .nr-trois b { display: block; font-family: var(--display); font-size: 28px; line-height: 1; color: #fff; margin-bottom: 4px; }
+  .nr-hero .hero-actions { margin-top: 28px; }
+  .nr-hero .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+  .nr-ciel { width: 100%; height: auto; overflow: visible; }
+  .nr-etoile { fill: #fff; opacity: .5; animation: nr-scint 4s ease-in-out var(--d) infinite; }
+  @keyframes nr-scint { 50% { opacity: .1; } }
+  .nr-lien { stroke: rgba(255,164,61,.75); stroke-width: 2; stroke-dasharray: 300; stroke-dashoffset: 0; animation: nr-trace .9s ease var(--d) both; }
+  .nr-lien2 { stroke: rgba(255,255,255,.35); stroke-width: 1.4; }
+  @keyframes nr-trace { from { stroke-dashoffset: 300; } }
+  .nr-noeud circle { fill: #fff; }
+  .nr-n2 circle { fill: #9FD9F0; }
+  .nr-noeud text { fill: rgba(255,255,255,.75); font: 600 12px var(--sans); text-anchor: middle; }
+  .nr-noeud { transform-box: fill-box; transform-origin: center; animation: nr-pop .5s cubic-bezier(.3,1.6,.5,1) var(--d) both; }
+  @keyframes nr-pop { from { transform: scale(0); opacity: 0; } }
+  .nr-vous circle { fill: var(--accent); filter: drop-shadow(0 0 18px rgba(255,164,61,.7)); }
+  .nr-vous text { fill: #fff; font: 700 17px var(--display); text-anchor: middle; }
+  @media (max-width: 900px) { .nr-hero-grille { grid-template-columns: 1fr; } .nr-ciel { max-width: 520px; margin: 0 auto; display: block; } }
+
+  /* 2. les trois piliers */
+  .nr-piliers { padding-block: clamp(56px, 7vw, 96px); }
+  .nr-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
+  .nr-carte { border-radius: 20px; padding: 26px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: transform .2s, box-shadow .2s; }
+  .nr-carte:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -26px rgba(var(--shade),.55); }
+  .nr-carte .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .nr-carte .ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .nr-carte h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 4px 0 0; }
+  .nr-carte p { margin: 0; color: var(--ink-2); line-height: 1.6; font-size: 15px; }
+  .nr-carte:nth-child(2) .ic { background: var(--sea-soft); color: var(--sea-ink); }
+  .nr-carte:nth-child(3) .ic { background: #DEF0E3; color: #3E7A4E; }
+  @media (max-width: 860px) { .nr-trio { grid-template-columns: 1fr; } }
+
+  /* 3. le mentoring */
+  .nr-mentor { padding-block: clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--ground-2), #FBE9D2); }
+  .nr-mentor-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 70px); align-items: start; }
+  .nr-mickael { display: flex; gap: 16px; align-items: center; margin-top: 26px; padding: 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+  .nr-mickael .img-mr { flex: none; width: 74px; height: 74px; border-radius: 50%; background-image: var(--photo-mr); background-size: cover; background-position: center; }
+  .nr-mickael b { display: block; font-family: var(--display); font-size: 19px; }
+  .nr-mickael span { font-size: 14px; color: var(--ink-2); }
+  .nr-chiffre-m { margin-top: 18px; font-size: 14.5px; color: var(--ink-2); }
+  .nr-chiffre-m b { font-family: var(--display); font-size: 30px; color: var(--accent); margin-right: 6px; }
+  .nr-etapes { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 14px; }
+  .nr-etapes::before { content: ""; position: absolute; left: 26px; top: 20px; bottom: 20px; width: 3px; border-radius: 2px; background: linear-gradient(var(--accent), var(--sea)); transform-origin: top; transition: transform 1.4s cubic-bezier(.6,0,.3,1); }
+  :root.reveal .nr-etapes:not(.vu)::before { transform: scaleY(0); }
+  .nr-etapes li { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; padding: 16px 18px 16px 0; border-radius: 18px; transition: opacity .5s calc(var(--i) * .25s + .3s), transform .5s calc(var(--i) * .25s + .3s); }
+  :root.reveal .nr-etapes:not(.vu) li { opacity: 0; transform: translateX(-14px); }
+  .nr-pas { position: relative; z-index: 1; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 3px solid var(--accent); font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--ink); }
+  .nr-etapes b { font-family: var(--display); font-size: 19px; }
+  .nr-etapes p { margin: 4px 0 0; color: var(--ink-2); line-height: 1.6; font-size: 15px; }
+  @media (max-width: 860px) { .nr-mentor-grille { grid-template-columns: 1fr; } }
+
+  /* 4. la remuneration collective */
+  .nr-remu { padding-block: clamp(56px, 7vw, 96px); background: var(--ground-3); }
+  .nr-remu-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 32px; }
+  .nr-bloc { border-radius: 22px; padding: 24px; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 48px -36px rgba(var(--shade),.5); min-width: 0; }
+  .nr-bloc h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0 14px; }
+  .nr-niveaux { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .nr-niveaux li { display: grid; grid-template-columns: 84px 1fr auto; gap: 4px 12px; align-items: center; }
+  .nr-niv { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .nr-qui { font-size: 14.5px; color: var(--ink-2); }
+  .nr-niveaux b { font-family: var(--display); font-size: 24px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .nr-niveaux i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: var(--w); transform-origin: left; transition: transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--l) * .12s); }
+  :root.reveal .nr-remu-grille:not(.vu) .nr-niveaux i { transform: scaleX(0); }
+  .nr-sponsor { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--sea-soft); color: var(--sea-ink); font-size: 14.5px; line-height: 1.5; }
+  .nr-sponsor b { font-family: var(--display); font-size: 20px; }
+  .nr-calc label { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; color: var(--ink-2); margin-top: 12px; }
+  .nr-calc output { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .nr-calc input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .nr-coche { display: flex; justify-content: flex-start !important; gap: 8px; align-items: center; margin-top: 12px; font-size: 14.5px; color: var(--ink-2); }
+  .nr-res { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .nr-res b { display: block; font-family: var(--display); font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
+  .nr-res span { font-size: 14px; color: var(--ink-2); }
+  .nr-scenario { margin-top: 18px; border-radius: 22px; padding: 24px; background: linear-gradient(160deg, #15384E, #0F2C3E); color: #fff; }
+  .nr-scenario h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0 4px; color: #fff; }
+  .nr-scenario > p { margin: 0; color: rgba(255,255,255,.7); font-size: 14px; }
+  .nr-barres { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; height: 230px; margin-top: 18px; }
+  .nr-an { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; min-width: 0; }
+  .nr-an i { width: 100%; max-width: 90px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); height: var(--h); transform-origin: bottom; transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+  :root.reveal .nr-scenario:not(.vu) .nr-an i { transform: scaleY(0); }
+  .nr-an:nth-child(2) i { transition-delay: .12s; } .nr-an:nth-child(3) i { transition-delay: .24s; } .nr-an:nth-child(4) i { transition-delay: .36s; } .nr-an:nth-child(5) i { transition-delay: .48s; }
+  .nr-an b { font-family: var(--display); font-size: 15px; white-space: nowrap; }
+  .nr-an span { font-size: 12.5px; font-weight: 700; }
+  .nr-an small { font-size: 11.5px; color: rgba(255,255,255,.6); text-align: center; }
+  .nr-avert { margin: 14px 0 0; font-size: 12.5px; color: rgba(255,255,255,.65); line-height: 1.5; }
+  @media (max-width: 860px) { .nr-remu-grille { grid-template-columns: 1fr; } .nr-an b { font-size: 12px; } }
+
+  /* 5. le cadre */
+  .nr-cadre { padding-block: clamp(56px, 7vw, 96px); }
+  .nr-faits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+  .nr-fait { border-radius: 18px; padding: 20px; background: #fff; border: 1px solid var(--line); }
+  .nr-fait b { display: block; font-family: var(--display); font-size: 30px; line-height: 1; color: var(--ink); }
+  .nr-fait span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+  @media (max-width: 900px) { .nr-faits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .nr-source { margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) { .nr-etoile, .nr-lien, .nr-noeud { animation: none; } }
+  .nr-candidater { padding-block: clamp(48px, 6vw, 80px) 0; scroll-margin-top: 90px; }
+  .nr-renvoi { padding-block: 24px clamp(56px, 7vw, 90px); }
 </style>
 
 <header class="nav">
@@ -7705,181 +7820,106 @@
 
 <!-- ============ NOUS REJOINDRE ============ -->
 <article class="page" id="page-recrutement">
-<div class="page-fond">
-      <svg viewBox="0 0 1600 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="d5-mer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#79DAEC"/><stop offset="55%" stop-color="#45BEDD"/><stop offset="100%" stop-color="#22A0C6"/></linearGradient><radialGradient id="d5-halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#FFD98A" stop-opacity="0.9"/><stop offset="55%" stop-color="#FFC98F" stop-opacity="0.4"/><stop offset="100%" stop-color="#FFC98F" stop-opacity="0"/></radialGradient></defs><circle cx="1180" cy="88" r="160" fill="url(#d5-halo)"/><circle cx="1180" cy="88" r="40" fill="#FFD055"/><circle cx="1180" cy="88" r="31" fill="#FFE9A8" opacity="0.7"/><g transform="translate(420,54) scale(1)" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"><path d="M 0,12 q 10,-9 20,0 q 10,-9 20,0"/><path d="M 52,0 q 8,-7 16,0 q 8,-7 16,0"/></g><path d="M 0,214 L 0,150 Q 120,156 210,180 Q 280,198 330,214 Z" fill="#4E7A54"/><g fill="#2F4F3A"><ellipse cx="120" cy="168" rx="34" ry="13"/><rect x="117" y="168" width="6" height="22"/><ellipse cx="212" cy="188" rx="26" ry="10"/><rect x="209" y="188" width="5" height="18"/></g><rect y="214" width="1600" height="72" fill="url(#d5-mer)"/><g fill="#FFE3A6"><ellipse cx="1180" cy="224" rx="92" ry="4.4" opacity="0.6"/><ellipse cx="1180" cy="242" rx="70" ry="3.4" opacity="0.42"/><ellipse cx="1180" cy="262" rx="50" ry="2.6" opacity="0.26"/></g><g stroke="#DFF6FD" stroke-width="2.4" stroke-linecap="round" opacity="0.4" fill="none"><path d="M 60,232 q 13,-6 26,0"/><path d="M 225,249 q 13,-6 26,0"/><path d="M 390,266 q 13,-6 26,0"/><path d="M 555,243 q 13,-6 26,0"/><path d="M 720,260 q 13,-6 26,0"/><path d="M 885,237 q 13,-6 26,0"/><path d="M 1050,254 q 13,-6 26,0"/><path d="M 1215,271 q 13,-6 26,0"/><path d="M 1380,248 q 13,-6 26,0"/></g><path d="M 0,286 Q 400,278 800,288 Q 1200,298 1600,290 L 1600,310 L 0,310 Z" fill="#F0E2C8"/><rect x="-30" y="324" width="186" height="96" fill="#F5C173"/><polygon points="-42,324 63,290 168,324" fill="#C4603C"/><rect x="-42" y="319" width="210" height="5" fill="#A44E30" opacity="0.6"/><rect x="14" y="266" width="15" height="26" fill="#C9A177"/><rect x="12" y="261" width="19" height="6" fill="#A98255"/><rect x="92" y="266" width="15" height="26" fill="#C9A177"/><rect x="90" y="261" width="19" height="6" fill="#A98255"/><rect x="2" y="350" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="-6" y="350" width="7" height="38" fill="#3E7A4E"/><rect x="32" y="350" width="7" height="38" fill="#3E7A4E"/><rect x="94" y="350" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="86" y="350" width="7" height="38" fill="#0FA3C4"/><rect x="126" y="350" width="7" height="38" fill="#0FA3C4"/><rect x="184" y="302" width="186" height="118" fill="#EE9C7C"/><polygon points="172,302 277,268 382,302" fill="#C4603C"/><rect x="172" y="297" width="210" height="5" fill="#A44E30" opacity="0.6"/><rect x="228" y="244" width="15" height="26" fill="#C9A177"/><rect x="226" y="239" width="19" height="6" fill="#A98255"/><rect x="306" y="244" width="15" height="26" fill="#C9A177"/><rect x="304" y="239" width="19" height="6" fill="#A98255"/><rect x="216" y="328" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="208" y="328" width="7" height="38" fill="#3E7A4E"/><rect x="246" y="328" width="7" height="38" fill="#3E7A4E"/><rect x="308" y="328" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="300" y="328" width="7" height="38" fill="#0FA3C4"/><rect x="340" y="328" width="7" height="38" fill="#0FA3C4"/><rect x="398" y="280" width="186" height="140" fill="#FFDE97"/><polygon points="386,280 491,246 596,280" fill="#C4603C"/><rect x="386" y="275" width="210" height="5" fill="#A44E30" opacity="0.6"/><rect x="442" y="222" width="15" height="26" fill="#C9A177"/><rect x="440" y="217" width="19" height="6" fill="#A98255"/><rect x="520" y="222" width="15" height="26" fill="#C9A177"/><rect x="518" y="217" width="19" height="6" fill="#A98255"/><rect x="430" y="306" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="422" y="306" width="7" height="38" fill="#3E7A4E"/><rect x="460" y="306" width="7" height="38" fill="#3E7A4E"/><rect x="522" y="306" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="514" y="306" width="7" height="38" fill="#0FA3C4"/><rect x="554" y="306" width="7" height="38" fill="#0FA3C4"/><rect x="612" y="324" width="186" height="96" fill="#E4785C"/><polygon points="600,324 705,290 810,324" fill="#C4603C"/><rect x="600" y="319" width="210" height="5" fill="#A44E30" opacity="0.6"/><rect x="656" y="266" width="15" height="26" fill="#C9A177"/><rect x="654" y="261" width="19" height="6" fill="#A98255"/><rect x="734" y="266" width="15" height="26" fill="#C9A177"/><rect x="732" y="261" width="19" height="6" fill="#A98255"/><rect x="644" y="350" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="636" y="350" width="7" height="38" fill="#3E7A4E"/><rect x="674" y="350" width="7" height="38" fill="#3E7A4E"/><rect x="736" y="350" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="728" y="350" width="7" height="38" fill="#0FA3C4"/><rect x="768" y="350" width="7" height="38" fill="#0FA3C4"/><rect x="826" y="302" width="186" height="118" fill="#F7BE86"/><polygon points="814,302 919,268 1024,302" fill="#C4603C"/><rect x="814" y="297" width="210" height="5" fill="#A44E30" opacity="0.6"/><rect x="870" y="244" width="15" height="26" fill="#C9A177"/><rect x="868" y="239" width="19" height="6" fill="#A98255"/><rect x="948" y="244" width="15" height="26" fill="#C9A177"/><rect x="946" y="239" width="19" height="6" fill="#A98255"/><rect x="858" y="328" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="850" y="328" width="7" height="38" fill="#3E7A4E"/><rect x="888" y="328" width="7" height="38" fill="#3E7A4E"/><rect x="950" y="328" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="942" y="328" width="7" height="38" fill="#0FA3C4"/><rect x="982" y="328" width="7" height="38" fill="#0FA3C4"/><rect x="1040" y="280" width="186" height="140" fill="#F2A5A0"/><polygon points="1028,280 1133,246 1238,280" fill="#C4603C"/><rect x="1028" y="275" width="210" height="5" fill="#A44E30" opacity="0.6"/><rect x="1084" y="222" width="15" height="26" fill="#C9A177"/><rect x="1082" y="217" width="19" height="6" fill="#A98255"/><rect x="1162" y="222" width="15" height="26" fill="#C9A177"/><rect x="1160" y="217" width="19" height="6" fill="#A98255"/><rect x="1072" y="306" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="1064" y="306" width="7" height="38" fill="#3E7A4E"/><rect x="1102" y="306" width="7" height="38" fill="#3E7A4E"/><rect x="1164" y="306" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="1156" y="306" width="7" height="38" fill="#0FA3C4"/><rect x="1196" y="306" width="7" height="38" fill="#0FA3C4"/><rect x="1254" y="324" width="186" height="96" fill="#FFD08A"/><polygon points="1242,324 1347,290 1452,324" fill="#C4603C"/><rect x="1242" y="319" width="210" height="5" fill="#A44E30" opacity="0.6"/><rect x="1298" y="266" width="15" height="26" fill="#C9A177"/><rect x="1296" y="261" width="19" height="6" fill="#A98255"/><rect x="1376" y="266" width="15" height="26" fill="#C9A177"/><rect x="1374" y="261" width="19" height="6" fill="#A98255"/><rect x="1286" y="350" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="1278" y="350" width="7" height="38" fill="#3E7A4E"/><rect x="1316" y="350" width="7" height="38" fill="#3E7A4E"/><rect x="1378" y="350" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="1370" y="350" width="7" height="38" fill="#0FA3C4"/><rect x="1410" y="350" width="7" height="38" fill="#0FA3C4"/><rect x="1468" y="302" width="186" height="118" fill="#F5C173"/><polygon points="1456,302 1561,268 1666,302" fill="#C4603C"/><rect x="1456" y="297" width="210" height="5" fill="#A44E30" opacity="0.6"/><rect x="1512" y="244" width="15" height="26" fill="#C9A177"/><rect x="1510" y="239" width="19" height="6" fill="#A98255"/><rect x="1590" y="244" width="15" height="26" fill="#C9A177"/><rect x="1588" y="239" width="19" height="6" fill="#A98255"/><rect x="1500" y="328" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="1492" y="328" width="7" height="38" fill="#3E7A4E"/><rect x="1530" y="328" width="7" height="38" fill="#3E7A4E"/><rect x="1592" y="328" width="30" height="38" fill="#FFF6E4" stroke="#15384E" stroke-width="1.6"/><rect x="1584" y="328" width="7" height="38" fill="#0FA3C4"/><rect x="1624" y="328" width="7" height="38" fill="#0FA3C4"/><g transform="translate(120,420) scale(0.6)"><path d="M -7,0 L -4,-206 L 4,-206 L 7,0 Z" fill="#8A6242"/><g fill="#3C6E52"><path d="M 0,-206 Q -40,-228 -72,-216 Q -36,-214 0,-200 Z"/><path d="M 0,-206 Q 40,-228 72,-216 Q 36,-214 0,-200 Z"/><path d="M 0,-208 Q -26,-248 -10,-266 Q 5,-232 3,-206 Z"/><path d="M 0,-208 Q 26,-248 10,-266 Q -5,-232 -3,-206 Z"/><path d="M 0,-206 Q -57,-212 -78,-190 Q -38,-199 0,-199 Z"/><path d="M 0,-206 Q 57,-212 78,-190 Q 38,-199 0,-199 Z"/></g></g><g transform="translate(1500,420) scale(0.52)"><path d="M -7,0 L -4,-206 L 4,-206 L 7,0 Z" fill="#8A6242"/><g fill="#356E46"><path d="M 0,-206 Q -40,-228 -72,-216 Q -36,-214 0,-200 Z"/><path d="M 0,-206 Q 40,-228 72,-216 Q 36,-214 0,-200 Z"/><path d="M 0,-208 Q -26,-248 -10,-266 Q 5,-232 3,-206 Z"/><path d="M 0,-208 Q 26,-248 10,-266 Q -5,-232 -3,-206 Z"/><path d="M 0,-206 Q -57,-212 -78,-190 Q -38,-199 0,-199 Z"/><path d="M 0,-206 Q 57,-212 78,-190 Q 38,-199 0,-199 Z"/></g></g></svg>
+  <!-- ⚠ PAGE REFAITE LE 30/11/2026 (Élodie : « fade, ne donne pas envie de
+       rejoindre l'équipe ; mettre en avant le parrainage et le mentoring »).
+       100 % recrutement : la présentation de l'agence aux clients (chiffres,
+       zone, engagements) a été retirée de cette page à sa demande. Elle vise
+       les courtiers confirmés ET les reconversions. Mickael y est le seul
+       mentor présenté : ni formation « 100K » ni autre mentor, à sa demande.
+       ⚠ LES CHIFFRES DU PARRAINAGE SONT CEUX PUBLIÉS PAR PRETTO GALAXIE
+       (5 / 4 / 2 / 1 / 0,5 %, 1 % de sponsoring à vie, 290 € HT ramenés à
+       190 € HT, 3 mois offerts, 8 à 12 filleuls par mentor, scénario sur
+       5 ans) : pretto.fr/galaxie/developpement-equipe et
+       pretto.fr/galaxie/blog/remuneration-collective-pretto-galaxie. S'ils
+       changent là-bas, les changer ici. -->
+
+<section class="nr-hero">
+  <div class="wrap nr-hero-grille">
+    <div>
+      <span class="eyebrow">Nous rejoindre · Pretto Galaxie</span>
+      <h1>Ne soyez plus courtier <em>tout seul</em>.</h1>
+      <p>Courtier confirmé ou en reconversion, rejoignez La Référence Courtage et le réseau Pretto Galaxie : un mentor à vos côtés dès votre premier dossier, plus de 100 banques, et une rémunération qui grandit avec les courtiers que vous faites venir.</p>
+      <ul class="nr-trois"><li><b>1 mentor</b>dès le 1er dossier</li><li><b>5 niveaux</b>de rémunération</li><li><b>0&nbsp;€</b>de droit d’entrée</li></ul>
+      <div class="hero-actions"><a class="btn btn-primary" href="#candidater">Candidater <span class="arrow">→</span></a><button class="btn btn-ghost" data-nav="rdv">Échanger 30 min avec Mickael</button></div>
+    </div>
+    <svg class="nr-ciel" viewBox="0 0 720 460" aria-hidden="true">
+  <circle cx="331" cy="77" r="1" class="nr-etoile" style="--d:2.60s"/><circle cx="74" cy="420" r="1.4" class="nr-etoile" style="--d:0.38s"/><circle cx="596" cy="29" r="1.4" class="nr-etoile" style="--d:0.86s"/><circle cx="88" cy="222" r="1" class="nr-etoile" style="--d:0.28s"/><circle cx="92" cy="282" r="1" class="nr-etoile" style="--d:0.24s"/><circle cx="579" cy="63" r="0.8" class="nr-etoile" style="--d:2.52s"/><circle cx="596" cy="31" r="1.4" class="nr-etoile" style="--d:2.34s"/><circle cx="50" cy="113" r="0.8" class="nr-etoile" style="--d:2.23s"/><circle cx="136" cy="148" r="1" class="nr-etoile" style="--d:0.58s"/><circle cx="120" cy="292" r="1" class="nr-etoile" style="--d:2.24s"/><circle cx="698" cy="92" r="0.8" class="nr-etoile" style="--d:2.33s"/><circle cx="654" cy="96" r="1" class="nr-etoile" style="--d:0.39s"/><circle cx="64" cy="288" r="0.8" class="nr-etoile" style="--d:2.48s"/><circle cx="508" cy="348" r="1.4" class="nr-etoile" style="--d:1.71s"/><circle cx="321" cy="238" r="1.4" class="nr-etoile" style="--d:3.69s"/><circle cx="370" cy="153" r="0.8" class="nr-etoile" style="--d:3.18s"/><circle cx="715" cy="399" r="0.8" class="nr-etoile" style="--d:0.33s"/><circle cx="307" cy="268" r="1" class="nr-etoile" style="--d:3.50s"/><circle cx="459" cy="147" r="1.4" class="nr-etoile" style="--d:3.92s"/><circle cx="120" cy="262" r="1" class="nr-etoile" style="--d:0.66s"/><circle cx="350" cy="77" r="1" class="nr-etoile" style="--d:1.69s"/><circle cx="684" cy="39" r="1.4" class="nr-etoile" style="--d:2.29s"/><circle cx="321" cy="174" r="1.4" class="nr-etoile" style="--d:1.40s"/><circle cx="508" cy="296" r="1" class="nr-etoile" style="--d:0.28s"/><circle cx="95" cy="138" r="1" class="nr-etoile" style="--d:2.79s"/><circle cx="66" cy="31" r="1.4" class="nr-etoile" style="--d:2.81s"/><circle cx="662" cy="295" r="1.4" class="nr-etoile" style="--d:3.29s"/><circle cx="291" cy="366" r="1" class="nr-etoile" style="--d:3.55s"/><circle cx="355" cy="11" r="1" class="nr-etoile" style="--d:1.42s"/><circle cx="625" cy="59" r="1" class="nr-etoile" style="--d:0.24s"/><circle cx="294" cy="66" r="1.4" class="nr-etoile" style="--d:0.99s"/><circle cx="400" cy="446" r="1" class="nr-etoile" style="--d:0.32s"/><circle cx="459" cy="205" r="1.4" class="nr-etoile" style="--d:1.11s"/><circle cx="140" cy="419" r="1" class="nr-etoile" style="--d:3.46s"/><circle cx="285" cy="361" r="1" class="nr-etoile" style="--d:3.95s"/><circle cx="699" cy="452" r="1" class="nr-etoile" style="--d:3.83s"/><circle cx="154" cy="42" r="0.8" class="nr-etoile" style="--d:0.61s"/><circle cx="674" cy="119" r="0.8" class="nr-etoile" style="--d:1.94s"/><circle cx="603" cy="93" r="1" class="nr-etoile" style="--d:1.13s"/><circle cx="149" cy="214" r="1.4" class="nr-etoile" style="--d:1.48s"/><circle cx="579" cy="163" r="0.8" class="nr-etoile" style="--d:2.76s"/><circle cx="527" cy="316" r="1.4" class="nr-etoile" style="--d:2.70s"/><circle cx="55" cy="233" r="1.4" class="nr-etoile" style="--d:3.19s"/><circle cx="401" cy="203" r="1" class="nr-etoile" style="--d:1.58s"/><circle cx="493" cy="324" r="1" class="nr-etoile" style="--d:0.25s"/><circle cx="68" cy="106" r="1" class="nr-etoile" style="--d:0.65s"/><circle cx="348" cy="307" r="0.8" class="nr-etoile" style="--d:0.41s"/><circle cx="580" cy="77" r="1.4" class="nr-etoile" style="--d:0.41s"/><circle cx="372" cy="314" r="0.8" class="nr-etoile" style="--d:0.28s"/><circle cx="212" cy="314" r="1" class="nr-etoile" style="--d:0.59s"/><circle cx="258" cy="177" r="1.4" class="nr-etoile" style="--d:1.46s"/><circle cx="125" cy="59" r="1" class="nr-etoile" style="--d:3.97s"/><circle cx="477" cy="245" r="1" class="nr-etoile" style="--d:1.25s"/><circle cx="147" cy="52" r="1.4" class="nr-etoile" style="--d:1.37s"/><circle cx="271" cy="245" r="1.4" class="nr-etoile" style="--d:0.65s"/><circle cx="23" cy="105" r="1.4" class="nr-etoile" style="--d:1.45s"/><circle cx="706" cy="278" r="0.8" class="nr-etoile" style="--d:3.03s"/><circle cx="305" cy="329" r="0.8" class="nr-etoile" style="--d:2.78s"/><circle cx="267" cy="265" r="1" class="nr-etoile" style="--d:3.63s"/><circle cx="364" cy="395" r="0.8" class="nr-etoile" style="--d:2.13s"/><circle cx="514" cy="168" r="1.4" class="nr-etoile" style="--d:0.89s"/><circle cx="199" cy="412" r="0.8" class="nr-etoile" style="--d:3.27s"/><circle cx="232" cy="102" r="1.4" class="nr-etoile" style="--d:1.97s"/><circle cx="29" cy="14" r="1" class="nr-etoile" style="--d:1.89s"/><circle cx="198" cy="354" r="1.4" class="nr-etoile" style="--d:3.83s"/><circle cx="457" cy="413" r="1.4" class="nr-etoile" style="--d:3.95s"/><circle cx="373" cy="41" r="0.8" class="nr-etoile" style="--d:0.41s"/><circle cx="481" cy="100" r="1" class="nr-etoile" style="--d:0.82s"/><circle cx="639" cy="460" r="1.4" class="nr-etoile" style="--d:3.36s"/><circle cx="490" cy="334" r="1" class="nr-etoile" style="--d:3.20s"/><line x1="360" y1="230" x2="230" y2="155" class="nr-lien" style="--d:0.30s"/><line x1="360" y1="230" x2="490" y2="155" class="nr-lien" style="--d:0.45s"/><line x1="360" y1="230" x2="360" y2="380" class="nr-lien" style="--d:0.60s"/><line x1="230" y1="155" x2="90" y2="221" class="nr-lien nr-lien2" style="--d:1.10s"/><line x1="230" y1="155" x2="217" y2="22" class="nr-lien nr-lien2" style="--d:1.20s"/><line x1="490" y1="155" x2="503" y2="22" class="nr-lien nr-lien2" style="--d:1.30s"/><line x1="490" y1="155" x2="630" y2="221" class="nr-lien nr-lien2" style="--d:1.40s"/><line x1="360" y1="380" x2="487" y2="446" class="nr-lien nr-lien2" style="--d:1.50s"/><line x1="360" y1="380" x2="233" y2="446" class="nr-lien nr-lien2" style="--d:1.60s"/><g class="nr-noeud" style="--d:0.60s"><circle cx="230" cy="155" r="20"/><text x="230" y="197">filleul</text></g><g class="nr-noeud" style="--d:0.75s"><circle cx="490" cy="155" r="20"/><text x="490" y="197">filleul</text></g><g class="nr-noeud" style="--d:0.90s"><circle cx="360" cy="380" r="20"/><text x="360" y="422">filleul</text></g><g class="nr-noeud nr-n2" style="--d:1.40s"><circle cx="90" cy="221" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.50s"><circle cx="217" cy="22" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.60s"><circle cx="503" cy="22" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.70s"><circle cx="630" cy="221" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.80s"><circle cx="487" cy="446" r="11"/></g><g class="nr-noeud nr-n2" style="--d:1.90s"><circle cx="233" cy="446" r="11"/></g>
+  <g class="nr-vous"><circle cx="360" cy="230" r="40"/><text x="360" y="236">Vous</text></g>
+</svg>
   </div>
-  <section class="wrap about-hero">
-    <span class="eyebrow">L'agence</span>
-    <h1 class="about-lede">La Référence Courtage, votre agence de courtage à Nice.</h1>
-    <p class="section-intro" style="margin-top:20px; max-width:66ch">Nous accompagnons les particuliers, les primo-accédants et les investisseurs de Nice et de la Côte d'Azur dans le financement de leurs projets immobiliers. La Référence Courtage est une agence de courtage indépendante, membre du réseau <strong>Pretto Galaxie</strong> : la proximité d'un courtier indépendant, la force d'un réseau national.</p>
-  </section>
+</section>
 
-  <section class="wrap">
-    <div class="agence-chiffres">
-      <div class="agence-chiffre rise">
-        <div class="n">10<span class="u">ans +</span></div>
-        <div class="lbl">D'expérience dans le financement</div>
+<section class="nr-piliers">
+  <div class="wrap">
+    <div class="rise"><span class="eyebrow">Pourquoi nous rejoindre</span>
+    <h2 class="nr-titre">Indépendant, <em>mais jamais isolé</em>.</h2></div>
+    <div class="nr-trio">
+      <div class="nr-carte rise"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 5.6M18 20a5 5 0 0 0-3-4.6"/></svg></span><h3>Le mentoring</h3><p>Un mentor qui a toujours une étape d’avance : vos premiers dossiers, vos premières banques, puis la montée en volume. Vous apprenez sur de vrais dossiers, pas dans un manuel.</p></div>
+      <div class="nr-carte rise"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16M12 11.5l5.5 4.5"/></svg></span><h3>Le parrainage</h3><p>Chaque courtier que vous faites entrer dans la Galaxie vous rapporte 1&nbsp;% de sa production, à vie, et 5&nbsp;% de plus si vous l’accompagnez : jusqu’à 6&nbsp;%. Sans rien retirer à sa commission.</p></div>
+      <div class="nr-carte rise"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5c0 4.6 3.3 8.4 8 9.5 4.7-1.1 8-4.9 8-9.5v-5L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></span><h3>La liberté</h3><p>Vous restez indépendant : votre organisation, vos clients, votre rythme. Abonnement sans droit d’entrée ni engagement, et pas de clause de non-concurrence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="nr-mentor">
+  <div class="wrap nr-mentor-grille">
+    <div class="rise">
+      <span class="eyebrow">Le mentoring</span>
+      <h2 class="nr-titre">Votre mentor a déjà répondu <em>à vos questions</em>.</h2>
+      <p class="nr-intro">Structurer son activité, trouver ses premiers apporteurs, défendre un dossier difficile : votre mentor est passé par là. Son intérêt est simple, il est rémunéré sur votre production. Plus vous grandissez, plus il y gagne.</p>
+      <div class="nr-mickael"><span class="img-mr" role="img" aria-label="Mickael Rigaud"></span><div><b>Mickael Rigaud</b><span>Fondateur de La Référence Courtage · dans le financement depuis 2014</span></div></div>
+      <p class="nr-chiffre-m"><b>8 à 12</b>filleuls au plus par mentor dans la Galaxie, pour rester disponible quand ça compte.</p>
+    </div>
+    <ol class="nr-etapes nr-vu"><li style="--i:0"><span class="nr-pas">01</span><div><b>L’intégration</b><p>Vos accès, les outils Pretto Galaxie, votre cadre de travail : vous démarrez accompagné, pas seul devant un logiciel.</p></div></li><li style="--i:1"><span class="nr-pas">02</span><div><b>Vos premiers dossiers</b><p>Nous montons ensemble vos premiers dossiers et vous présentons les premières banques. C’est là que tout se joue.</p></div></li><li style="--i:2"><span class="nr-pas">03</span><div><b>La montée en volume</b><p>Organisation, apporteurs d’affaires, pilotage de l’activité : votre mentor a déjà affronté les questions que vous vous posez.</p></div></li><li style="--i:3"><span class="nr-pas">04</span><div><b>Votre propre équipe</b><p>Quand vous le souhaitez, vous accompagnez à votre tour vos premiers filleuls. Rien d’obligatoire : beaucoup produisent seuls.</p></div></li></ol>
+  </div>
+</section>
+
+<section class="nr-remu">
+  <div class="wrap">
+    <div class="rise"><span class="eyebrow">Le parrainage</span>
+    <h2 class="nr-titre">Votre réussite, <em>et celle des courtiers que vous accompagnez</em>.</h2>
+    <p class="nr-intro">En plus de la commission sur vos propres dossiers, Pretto Galaxie verse une rémunération collective sur la production des courtiers que vous faites venir et accompagnez. Elle est prise sur la part de Pretto Galaxie : vos filleuls ne gagnent pas un euro de moins.</p></div>
+    <div class="nr-remu-grille nr-vu">
+      <div class="nr-bloc">
+        <h3>Cinq niveaux, calculés sur la production</h3>
+        <ul class="nr-niveaux"><li style="--l:0"><span class="nr-niv">Niveau 1</span><span class="nr-qui">Vos filleuls directs</span><b>5 %</b><i style="--w:100%"></i></li><li style="--l:1"><span class="nr-niv">Niveau 2</span><span class="nr-qui">Leurs filleuls</span><b>4 %</b><i style="--w:80%"></i></li><li style="--l:2"><span class="nr-niv">Niveau 3</span><span class="nr-qui">Le niveau suivant</span><b>2 %</b><i style="--w:40%"></i></li><li style="--l:3"><span class="nr-niv">Niveau 4</span><span class="nr-qui">Le niveau suivant</span><b>1 %</b><i style="--w:20%"></i></li><li style="--l:4"><span class="nr-niv">Niveau 5</span><span class="nr-qui">Le niveau suivant</span><b>0,5 %</b><i style="--w:10%"></i></li></ul>
+        <p class="nr-sponsor"><b>+ 1&nbsp;% à vie</b> pour le parrain, sur la production du courtier qu’il fait entrer. Parrain et mentor à la fois : jusqu’à 6&nbsp;%.</p>
       </div>
-      <div class="agence-chiffre rise">
-        <div class="n">100<span class="u">+</span></div>
-        <div class="lbl">Banques et organismes accessibles via le réseau Pretto Galaxie</div>
-      </div>
-      <div class="agence-chiffre rise">
-        <div class="n">1</div>
-        <div class="lbl">Interlocuteur dédié pour accompagner votre dossier</div>
-      </div>
-      <div class="agence-chiffre rise">
-        <div class="n">0<span class="u">€</span></div>
-        <div class="lbl">D'honoraires de courtage avant le déblocage des fonds</div>
+      <div class="nr-bloc nr-calc">
+        <h3>Calculez votre niveau 1</h3>
+        <label for="nr-n">Courtiers que vous parrainez et accompagnez <output id="nr-n-v">2</output></label>
+        <input type="range" id="nr-n" min="1" max="10" value="2">
+        <label for="nr-p">Production annuelle de chacun <output id="nr-p-v">60&nbsp;000&nbsp;€</output></label>
+        <input type="range" id="nr-p" min="20000" max="150000" step="5000" value="60000">
+        <label class="nr-coche"><input type="checkbox" id="nr-s" checked> Vous êtes aussi leur parrain (+ 1&nbsp;%)</label>
+        <div class="nr-res"><b id="nr-r">7&nbsp;200&nbsp;€</b><span>par an, au seul niveau 1, en plus de vos propres commissions</span></div>
       </div>
     </div>
-
-    <div class="fondateur">
-      <span class="img-mr" role="img" aria-label="Mickael Rigaud, fondateur de La Référence Courtage"></span>
-      <div>
-        <h2>Mickael Rigaud</h2>
-        <div class="role">Fondateur · Plus de 10 ans d'expérience dans le financement</div>
-        <p>J'évolue dans le financement et le courtage en crédit depuis 2014. Au fil de mon parcours, j'ai accompagné des profils et des projets très différents : résidence principale, investissement locatif, projets patrimoniaux ou professionnels.</p>
-        <p>Cette expérience m'a appris qu'un financement ne se résume pas à rechercher un taux. La qualité du montage, la présentation du dossier, le choix des établissements sollicités et l'anticipation des points sensibles peuvent faire toute la différence.</p>
-        <p>J'ai créé La Référence Courtage avec une conviction : proposer la proximité et l'implication d'un courtier indépendant, tout en bénéficiant des moyens et des partenaires d'un réseau national.</p>
-        <p>Notre objectif : comprendre votre projet, défendre votre dossier et vous accompagner jusqu'à sa concrétisation. Notre rémunération est communiquée avant tout mandat, et aucun honoraire n'est dû tant que le financement n'est pas débloqué.</p>
-      </div>
+    <div class="nr-scenario nr-vu">
+      <h3>Sur cinq ans, un scénario prudent</h3>
+      <p>Chaque courtier produit 60&nbsp;000&nbsp;€ par an ; trois filleuls parrainés, puis une organisation qui grandit sans recrutement massif.</p>
+      <div class="nr-barres"><div class="nr-an" style="--h:9%"><b>3 600 €</b><i></i><span>Année 1</span><small>1 courtier</small></div><div class="nr-an" style="--h:30%"><b>12 000 €</b><i></i><span>Année 2</span><small>4 courtiers</small></div><div class="nr-an" style="--h:59%"><b>24 000 €</b><i></i><span>Année 3</span><small>10 courtiers</small></div><div class="nr-an" style="--h:84%"><b>34 200 €</b><i></i><span>Année 4</span><small>18 courtiers</small></div><div class="nr-an" style="--h:100%"><b>40 500 €</b><i></i><span>Année 5</span><small>27 courtiers</small></div></div>
+      <p class="nr-avert">Scénario publié par Pretto Galaxie. Ce n’est pas une promesse : tout dépend de la production de chacun, du rythme de développement et de l’implication du mentor. La rémunération collective est assurée les 12 premiers mois, puis suppose une production personnelle d’au moins 20&nbsp;000&nbsp;€&nbsp;HT par an.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="wrap">
-    <header class="section-head">
-      <span class="eyebrow">Notre réseau</span>
-      <h2 class="section-title">Notre indépendance. La force d'un réseau national.</h2>
-    </header>
-    <div class="about-body" style="padding-top:0">
-      <div>
-        <span class="img-pg" role="img" aria-label="Pretto Galaxie" style="width:200px"></span>
-      </div>
-      <div>
-        <p>La Référence Courtage est une agence de courtage <strong>indépendante</strong>, membre du réseau <strong>Pretto Galaxie</strong>. Cette appartenance nous permet de bénéficier des outils, de l'accompagnement et des conventions bancaires du réseau, tout en conservant notre propre identité et une relation directe avec nos clients.</p>
-        <p>Concrètement, vous accédez aux conventions signées avec plus de cent banques et organismes, à des outils qui accélèrent chaque étape du dossier et à une veille permanente sur les barèmes — le tout porté par une agence à taille humaine, qui suit votre dossier de bout en bout.</p>
-        <p>Notre indépendance reste entière : nous ne sommes la filiale d'aucun établissement, et notre recommandation ne dépend d'aucun objectif commercial autre que le vôtre.</p>
-      </div>
+<section class="nr-cadre">
+  <div class="wrap">
+    <div class="rise"><span class="eyebrow">Le cadre</span>
+    <h2 class="nr-titre">Ce que coûte la liberté, <em>noir sur blanc</em>.</h2></div>
+    <div class="nr-faits">
+      <div class="nr-fait"><b>3 mois</b><span>d’abonnement offerts au démarrage</span></div>
+      <div class="nr-fait"><b>290&nbsp;€&nbsp;HT</b><span>par mois, ramenés à 190&nbsp;€&nbsp;HT dès 2&nbsp;000&nbsp;€&nbsp;HT de production dans le mois</span></div>
+      <div class="nr-fait"><b>0&nbsp;€</b><span>de droit d’entrée, sans engagement de durée</span></div>
+      <div class="nr-fait"><b>100+</b><span>banques et organismes conventionnés via Pretto Galaxie</span></div>
     </div>
-  </section>
+    <p class="nr-source">Conditions publiées par Pretto Galaxie (pretto.fr/galaxie), à jour au 30 novembre 2026.</p>
+  </div>
+</section>
 
-  <section class="wrap" style="padding-top: clamp(30px, 4vw, 50px)">
-    <header class="section-head">
-      <span class="eyebrow">Où nous intervenons</span>
-      <h2 class="section-title">Basés à Nice. À vos côtés, où que vous soyez.</h2>
-      <p class="section-intro">Nos rendez-vous peuvent se tenir en visioconférence ou par téléphone. Nous accompagnons ainsi nos clients de Nice et de la Côte d'Azur, mais également leurs projets à distance partout en France.</p>
-    </header>
-    <div class="zone">
-      <span>Nice</span><span>Villefranche-sur-Mer</span><span>Beaulieu</span><span>Saint-Jean-Cap-Ferrat</span>
-      <span>Monaco</span><span>Menton</span><span>Antibes</span><span>Juan-les-Pins</span>
-      <span>Cannes</span><span>Cagnes-sur-Mer</span><span>Saint-Laurent-du-Var</span><span>Vence</span>
-      <span>Grasse</span><span>L'arrière-pays niçois</span><span>Partout en France, à distance</span><span>Non-résidents et expatriés</span>
-    </div>
-  </section>
 
-  <section class="wrap" style="padding: clamp(40px, 5vw, 64px) var(--pad) clamp(60px, 8vw, 100px)">
-    <header class="section-head">
-      <span class="eyebrow">Nos engagements</span>
-      <h2 class="section-title">Trois principes, tenus sur chaque dossier.</h2>
-    </header>
-    <div class="values">
-      <div class="value rise">
-        <div class="n">01</div>
-        <h4>Transparence</h4>
-        <p>Vous voyez les propositions reçues, banque par banque, avec les conditions exactes et le coût total. Vous décidez avec toutes les cartes en main.</p>
-      </div>
-      <div class="value rise">
-        <div class="n">02</div>
-        <h4>Disponibilité</h4>
-        <p>Un interlocuteur unique du diagnostic à la signature, qui répond dans la journée — même sur les questions qui semblent secondaires.</p>
-      </div>
-      <div class="value rise">
-        <div class="n">03</div>
-        <h4>Exigence</h4>
-        <p>Un dossier n'est présenté à une banque que lorsqu'il est prêt à être défendu. Pas de tir à l'aveugle qui abîmerait votre profil.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding-top: clamp(20px, 3vw, 34px)">
-    <header class="section-head">
-      <span class="eyebrow">Nous rejoindre</span>
-      <h2 class="section-title">Indépendant dans votre activité. Adossé au réseau Pretto Galaxie.</h2>
-      <p class="section-intro">La Référence Courtage développe son réseau de courtiers indépendants à Nice et sur la Côte d'Azur. Vous gardez la main sur votre activité et sur votre organisation, et vous vous appuyez sur l'environnement de Pretto Galaxie : ses conventions bancaires, ses outils et son accompagnement.</p>
-    </header>
-
-    <div class="pg-bloc rise">
-      <div class="pg-marque">
-        <span class="img-pg" role="img" aria-label="Pretto Galaxie"></span>
-        <span class="pg-tag">Notre réseau</span>
-      </div>
-      <div>
-        <h3>En nous rejoignant, vous entrez aussi chez Pretto Galaxie.</h3>
-        <p>Pretto Galaxie est le réseau de courtiers indépendants de Pretto, spécialiste français du crédit immobilier. Vous exercez sous une marque de proximité, à Nice, avec derrière vous les moyens d'une structure nationale. C'est ce qui permet à un courtier seul de défendre ses dossiers avec les mêmes armes qu'un grand réseau.</p>
-        <ul class="pg-points">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Plus de 100 banques et organismes</b>Les conventions signées par le réseau, ouvertes dès votre premier dossier.</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Les outils d'une fintech</b>Simulation, montage et suivi des dossiers dans un même environnement.</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Formation et accompagnement</b>Prise en main au démarrage, puis montée en compétence sur les produits et la réglementation.</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Une marque nationale</b>La notoriété du réseau, portée par une agence à taille humaine.</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="job-solo rise">
-      <span class="j-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-      <div>
-        <span class="j-tag">Statut indépendant</span>
-        <h3>Courtier confirmé</h3>
-        <p>Vous exercez déjà dans le courtage et souhaitez développer votre activité en conservant votre indépendance, tout en bénéficiant d'une marque, d'un accompagnement et de l'environnement du réseau Pretto Galaxie.</p>
-      </div>
-    </div>
-
-    <div class="renvoi rise">
-      <div>
-        <h4>Vous n'êtes pas courtier ?</h4>
-        <p>Agent immobilier, professionnel du bâtiment, gestionnaire de patrimoine, expert-comptable ou notaire : le partenariat par apport d'affaires est fait pour vous.</p>
-      </div>
-      <a class="btn btn-ghost" href="#partenariat" data-nav="partenariat">Voir le partenariat <span class="arrow">→</span></a>
-    </div>
-
-    <header class="section-head">
-      <span class="eyebrow">Ce que vous trouvez chez nous</span>
-      <h2 class="section-title">Un cadre qui vous laisse travailler.</h2>
-    </header>
-    <div class="job-atouts">
-        <div class="job-atout rise">
-          <span class="a-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg></span>
-          <div>
-            <h4>Une rémunération claire</h4>
-            <p>Les conditions de collaboration sont définies dès le départ avec un cadre transparent.</p>
-          </div>
-        </div>
-        <div class="job-atout rise">
-          <span class="a-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
-          <div>
-            <h4>Une offre complète</h4>
-            <p>Crédit immobilier, assurance emprunteur, regroupement de crédits, financement professionnel : vous répondez à tous les projets de vos clients.</p>
-          </div>
-        </div>
-        <div class="job-atout rise">
-          <span class="a-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-          <div>
-            <h4>Un accompagnement de proximité</h4>
-            <p>Vous restez autonome dans votre activité tout en disposant d'un interlocuteur pour échanger sur vos dossiers.</p>
-          </div>
-        </div>
-        <div class="job-atout rise">
-          <span class="a-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-          <div>
-            <h4>Un cadre professionnel</h4>
-            <p>Des méthodes et des outils communs pour faciliter le développement de votre activité.</p>
-          </div>
-        </div>
-    </div>
-  </section>
-
-  <section class="wrap">
+  <section class="wrap nr-candidater" id="candidater">
     <header class="section-head">
       <span class="eyebrow">Comment ça se passe</span>
       <h2 class="section-title">Quatre étapes, sans engagement de votre part.</h2>
@@ -7917,6 +7957,7 @@
           <select id="j-profil">
             <option>Courtier confirmé</option>
             <option>Courtier en cours d'installation</option>
+            <option>En reconversion (banque, conseil…)</option>
             <option>Autre</option>
           </select>
         </div>
@@ -7936,6 +7977,16 @@
         <span class="job-status" id="job-status" role="status"></span>
         <p class="job-note">Votre candidature reste confidentielle. Nous revenons vers vous sous 48 h ouvrées.</p>
       </form>
+    </div>
+  </section>
+
+  <section class="wrap nr-renvoi">
+    <div class="renvoi rise">
+      <div>
+        <h4>Vous n'êtes pas courtier ?</h4>
+        <p>Agent immobilier, professionnel du bâtiment, gestionnaire de patrimoine, expert-comptable ou notaire : le partenariat par apport d'affaires est fait pour vous.</p>
+      </div>
+      <a class="btn btn-ghost" href="#partenariat" data-nav="partenariat">Voir le partenariat <span class="arrow">→</span></a>
     </div>
   </section>
 
@@ -9157,6 +9208,35 @@
         c.hidden = !(f === 'Tous' || c.dataset.cat === f);
       });
     }));
+  })();
+
+  // ---------- Page Nous rejoindre (30/11/2026) : calculateur et apparitions ----------
+  (() => {
+    const n = document.getElementById('nr-n');
+    if (!n) return;
+    const fmt = new Intl.NumberFormat('fr-FR');
+    const $ = (id) => document.getElementById(id);
+    // ⚠ NIVEAU 1 SEULEMENT, ET C'EST VOULU : 5 % de la production des filleuls
+    // directs, + 1 % de sponsoring si l'on est aussi leur parrain (barème
+    // Pretto Galaxie). Les niveaux 2 à 5 dépendent de ce que font les filleuls
+    // eux-mêmes ; les projeter ici reviendrait à promettre.
+    const calc = () => {
+      const k = +n.value, p = +$('nr-p').value, s = $('nr-s').checked;
+      $('nr-n-v').textContent = k;
+      $('nr-p-v').textContent = fmt.format(p) + '\u00A0€';
+      $('nr-r').textContent = fmt.format(Math.round(k * p * (0.05 + (s ? 0.01 : 0)))) + '\u00A0€';
+    };
+    ['nr-n', 'nr-p', 'nr-s'].forEach((k) => $(k).addEventListener('input', calc));
+    calc();
+    const vus = document.querySelectorAll('.nr-vu');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    let repondu = false;
+    const io = new IntersectionObserver((es, obs) => {
+      repondu = true;
+      es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    vus.forEach((el) => io.observe(el));
+    setTimeout(() => { if (!repondu) vus.forEach((el) => el.classList.add('vu')); }, 3000);
   })();
 
   // ---------- Arrivées au défilement ----------

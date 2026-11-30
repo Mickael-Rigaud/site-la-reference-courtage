@@ -364,6 +364,35 @@
     }));
   })();
 
+  // ---------- Page Nous rejoindre (30/11/2026) : calculateur et apparitions ----------
+  (() => {
+    const n = document.getElementById('nr-n');
+    if (!n) return;
+    const fmt = new Intl.NumberFormat('fr-FR');
+    const $ = (id) => document.getElementById(id);
+    // ⚠ NIVEAU 1 SEULEMENT, ET C'EST VOULU : 5 % de la production des filleuls
+    // directs, + 1 % de sponsoring si l'on est aussi leur parrain (barème
+    // Pretto Galaxie). Les niveaux 2 à 5 dépendent de ce que font les filleuls
+    // eux-mêmes ; les projeter ici reviendrait à promettre.
+    const calc = () => {
+      const k = +n.value, p = +$('nr-p').value, s = $('nr-s').checked;
+      $('nr-n-v').textContent = k;
+      $('nr-p-v').textContent = fmt.format(p) + '\u00A0€';
+      $('nr-r').textContent = fmt.format(Math.round(k * p * (0.05 + (s ? 0.01 : 0)))) + '\u00A0€';
+    };
+    ['nr-n', 'nr-p', 'nr-s'].forEach((k) => $(k).addEventListener('input', calc));
+    calc();
+    const vus = document.querySelectorAll('.nr-vu');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    let repondu = false;
+    const io = new IntersectionObserver((es, obs) => {
+      repondu = true;
+      es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    vus.forEach((el) => io.observe(el));
+    setTimeout(() => { if (!repondu) vus.forEach((el) => el.classList.add('vu')); }, 3000);
+  })();
+
   // ---------- Arrivées au défilement ----------
   const risers = document.querySelectorAll('.rise');
   // ⚠ LE FILET DE RÉVÉLATION POSE AUSSI LES ÉTATS FINAUX. Sans cela, un
