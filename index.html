@@ -2146,7 +2146,18 @@
   .as-situation p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 
   /* ---- 3. la frise des cinq étapes, et son chemin ---- */
-  .as-frise-cadre { overflow-x: auto; position: relative; }
+  /* ⚠ PAS D'`overflow` ICI, ET C'EST DELIBERE. Le cadre portait
+     `overflow-x: auto`, repris du gabarit de la page Regroupement sans
+     verifier qu'il servait. Deux consequences, toutes deux mauvaises :
+     `overflow-x: auto` fait calculer `overflow-y: auto` au navigateur, donc le
+     cadre DECOUPAIT sur les deux axes ; et le premier numero etant a `left: 0`
+     `top: 0`, son agrandissement au survol et son halo de 7 px tombaient
+     exactement sur les bords qui coupent.
+     Mesure a 1 024 px de fenetre : `scrollWidth` = `clientWidth` = 927. La
+     frise tient, le defilement ne servait a rien. Au-dessus de 960 px les cinq
+     colonnes tiennent toujours (5 x 150 px + 4 ecarts de 24 px = 846 px), en
+     dessous elles s'empilent : aucun cas ne reclame un defilement. */
+  .as-frise-cadre { position: relative; }
   .as-frise {
     display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr));
     gap: clamp(14px, 2vw, 24px);
@@ -2193,7 +2204,13 @@
   :root.reveal .as-frise.is-in li:nth-child(3) .as-num { transition-delay: .38s; }
   :root.reveal .as-frise.is-in li:nth-child(4) .as-num { transition-delay: .52s; }
   :root.reveal .as-frise.is-in li:nth-child(5) .as-num { transition-delay: .66s; }
-  @media (max-width: 900px) {
+  /* ⚠ 960 px ET NON 900 : en dessous de 960, les cinq colonnes ne tiennent
+     plus dans la largeur du texte. A 900 px elles depassaient, ce que l'ancien
+     `overflow-x: auto` masquait en ajoutant une barre de defilement — et c'est
+     ce meme `overflow` qui coupait le halo. Le seuil du chemin dessine suit le
+     meme nombre : laisse a 900, le trace resterait horizontal entre 900 et
+     960 px alors que les numeros seraient deja empiles. */
+  @media (max-width: 960px) {
     .as-chemin { display: none; }
     .as-frise { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   }
