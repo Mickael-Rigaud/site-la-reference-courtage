@@ -4919,7 +4919,7 @@
   #page-partenariat > section.pt-hero { position: relative; z-index: 1; }
   /* fond bleu ciel vers crème (30/11/2026, Élodie, piste 1 parmi trois) */
   .pt-hero { color: var(--ink); overflow: hidden; padding-block: clamp(44px, 5.5vw, 84px); background: linear-gradient(180deg, #C2E6F7 0%, #DEF1FA 45%, #FBF7EF 100%); }
-  .pt-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; }
+  .pt-grille { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.35fr); gap: 28px; align-items: center; }
   .pt-hero .eyebrow { background: rgba(255,255,255,.7); color: var(--sea-ink); }
   .pt-hero h1 { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 5vw, 58px); line-height: 1.05; letter-spacing: -.02em; margin: 16px 0 0; color: var(--ink); text-wrap: balance; }
   .pt-hero h1 em { color: var(--accent); }
@@ -4935,11 +4935,14 @@
   .pt-pont { width: 100%; height: auto; display: block; }
   .pt-fil { fill: none; stroke: rgba(21,56,78,.25); stroke-width: 2; stroke-dasharray: 5 7; }
   .pt-noeud { fill: #fff; stroke: var(--line-strong); }
-  .pt-centre { fill: #fff; stroke: var(--accent); stroke-width: 4; }
-  .pt-halo { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: pt-halo 2.6s ease-out infinite; }
+  .pt-centre { fill: #fff; stroke: #2A93B8; stroke-width: 4; }
+  .pt-halo { fill: #2A93B8; transform-box: fill-box; transform-origin: center; animation: pt-halo 2.6s ease-out infinite; }
   @keyframes pt-halo { from { transform: scale(1); opacity: .45; } to { transform: scale(1.9); opacity: 0; } }
-  .pt-pont text { font-family: var(--sans); fill: var(--ink); font-size: 12.5px; font-weight: 600; text-anchor: middle; }
-  .pt-pont .pt-petit { font-size: 11px; fill: var(--ink-2); font-weight: 500; }
+  .pt-pont text { font-family: var(--sans); fill: var(--ink); font-size: 14px; font-weight: 600; text-anchor: middle; }
+  .pt-pont .pt-g { text-anchor: start; font-size: 14px; }
+  .pt-pont .pt-metier { stroke: var(--line-strong); }
+  .pt-pont .pt-ic-s path { fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .pt-pont .pt-petit { font-size: 12.5px; fill: var(--ink-2); font-weight: 500; }
   .pt-pont .pt-grand { font-family: var(--display); font-size: 17px; font-weight: 700; fill: #fff; } /* rond de 74 : le titre y tient avec de la marge */
   .pt-pont .pt-sous { font-size: 11.5px; letter-spacing: .14em; fill: #fff; }
   .pt-ic-s { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -4983,7 +4986,7 @@
   .pt-bande p { margin: 0; flex: 1 1 320px; color: rgba(255,255,255,.8); }
   .pt-courtier { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 16px 22px; border-radius: 18px; background: #fff; border: 1px dashed var(--line-strong); font-size: 15px; color: var(--ink-2); }
   .pt-courtier b { color: var(--ink); }
-  @media (max-width: 900px) { .pt-grille, .pt-metiers-g { grid-template-columns: 1fr; } .pt-av-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-pont { max-width: 560px; margin: 0 auto; } }
+  @media (max-width: 900px) { .pt-grille, .pt-metiers-g { grid-template-columns: 1fr; } .pt-av-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-pont { max-width: 640px; margin: 0 auto; } }
   @media (max-width: 520px) { .pt-av-g { grid-template-columns: 1fr; } .pt-panneau { min-height: 0; } }
   @media (prefers-reduced-motion: reduce) { .pt-statut, .pt-halo, .pt-panneau.change > * { animation: none; } .pt-tourne { animation: none; opacity: 0; } .pt-tourne:first-of-type { opacity: 1; } }
   /* --- comment ça se passe : la frise --- */
