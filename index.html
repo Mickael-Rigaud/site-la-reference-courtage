@@ -10149,7 +10149,9 @@
 
       /* ⚠ LE SIMULATEUR SUIT LE PROJET DÉCLARÉ (25/11/2026, Mickael :
          « quand on prend rendez-vous pour le projet regroupement de
-         crédits […] je veux le bon simulateur »).
+         crédits […] je veux le bon simulateur » ; puis le 30/11, pour le
+         financement professionnel : « le simulateur professionnel pour
+         compléter les informations sur le dossier »).
          Jusqu'ici tout le monde partait sur `/simulateur/`, qui calcule
          une faisabilité d'ACHAT immobilier : à quelqu'un venu alléger
          ses mensualités, il demandait le prix du bien et la ville du
@@ -10159,22 +10161,43 @@
          peut être reformulée un jour, et un test d'égalité stricte
          renverrait alors tout le monde sur le simulateur d'achat sans
          qu'aucune erreur ne le signale.
-         ⚠ LA MÊME RÈGLE EST ÉCRITE DANS `extras/preparer/index.html`,
+         ⚠ LA MÊME TABLE EST ÉCRITE DANS `extras/preparer/index.html`,
          qui fait ce travail pour qui revient par le lien du mail. Les
-         deux doivent changer ensemble. */
-      const versRegroupement = /regroupement/i.test(projet || '');
-      const cibleSimulateur = versRegroupement
-        ? '/simulateur-regroupement/?prepa=1'
-        : '/simulateur/?prepa=1';
+         deux doivent changer ensemble — et `verifier_bareme.py` refuse
+         de générer le site si elles divergent, parce qu'un commentaire
+         comme celui-ci n'a jamais empêché personne. */
+      const AIGUILLAGE = [
+        ['professionnel', '/simulateur-pro/?prepa=1'],
+        ['regroupement', '/simulateur-regroupement/?prepa=1'],
+      ];
+      const AIGUILLAGE_DEFAUT = '/simulateur/?prepa=1';
+      const projetBas = String(projet || '').toLowerCase();
+      const voie = AIGUILLAGE.find((v) => projetBas.indexOf(v[0]) >= 0);
+      const cibleSimulateur = voie ? voie[1] : AIGUILLAGE_DEFAUT;
 
       if (prepa) {
         prepa.href = cibleSimulateur;
-        if (versRegroupement) {
-          /* « Avis de faisabilité » est le mot de l'autre simulateur.
-             Celui-ci rend un comparatif : promettre l'un et livrer
-             l'autre se remarque au premier écran. */
+        /* ⚠ L'ENCADRÉ ANNONCE CE QUI VA S'OUVRIR. « Avis de faisabilité »
+           est le mot du simulateur d'achat ; les deux autres rendent
+           autre chose, et promettre l'un pour livrer l'autre se remarque
+           au premier écran. Les mots sont ceux du mail de confirmation :
+           le visiteur peut arriver par l'un ou par l'autre. */
+        const PROMESSES = {
+          '/simulateur-pro/?prepa=1': [
+            'Chiffrez votre financement <b>en 3 minutes</b>',
+            'Trois durées comparées, votre mensualité et l’apport attendu — Mickael arrive avec vos chiffres plutôt qu’avec des questions.',
+          ],
+          '/simulateur-regroupement/?prepa=1': [
+            null,
+            'Vos réponses permettent à Mickael d’arriver avec des chiffres plutôt qu’avec des questions — et vous voyez tout de suite ce que donnerait le regroupement.',
+          ],
+        };
+        const promesse = PROMESSES[cibleSimulateur];
+        if (promesse) {
+          const tete = prepa.querySelector('.rdv-prepa-tete');
           const dit = prepa.querySelector('.rdv-prepa-dit');
-          if (dit) dit.textContent = 'Vos réponses permettent à Mickael d’arriver avec des chiffres plutôt qu’avec des questions — et vous voyez tout de suite ce que donnerait le regroupement.';
+          if (tete && promesse[0]) tete.innerHTML = promesse[0];
+          if (dit) dit.textContent = promesse[1];
         }
       }
 

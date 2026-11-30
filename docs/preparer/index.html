@@ -105,12 +105,22 @@
        lien du mail, parfois des jours plus tard : l'envoyer sur le
        simulateur d'achat alors que son dossier est un regroupement lui
        ferait croire qu'on a oublié de quoi il s'agissait.
-       ⚠ LA MÊME RÈGLE EST ÉCRITE DANS `index.html` (gestionnaire du
-       formulaire de rendez-vous). Les deux doivent changer ensemble. */
-    var projetRepris = (data.donnees && data.donnees.projet) || '';
-    var cible = /regroupement/i.test(projetRepris)
-      ? '/simulateur-regroupement/?prepa=1'
-      : '/simulateur/?prepa=1';
+       ⚠ LA MÊME TABLE EST ÉCRITE DANS `index.html` (gestionnaire du
+       formulaire de rendez-vous). Les deux doivent changer ensemble, et
+       `verifier_bareme.py` refuse de générer le site si elles divergent.
+       Les lignes ci-dessous sont écrites au caractère près comme là-bas :
+       c'est ce qui rend la comparaison possible. */
+    var AIGUILLAGE = [
+      ['professionnel', '/simulateur-pro/?prepa=1'],
+      ['regroupement', '/simulateur-regroupement/?prepa=1'],
+    ];
+    var AIGUILLAGE_DEFAUT = '/simulateur/?prepa=1';
+    var projetBas = String((data.donnees && data.donnees.projet) || '').toLowerCase();
+    var voie = null;
+    for (var i = 0; i < AIGUILLAGE.length; i++) {
+      if (projetBas.indexOf(AIGUILLAGE[i][0]) >= 0) { voie = AIGUILLAGE[i]; break; }
+    }
+    var cible = voie ? voie[1] : AIGUILLAGE_DEFAUT;
 
     /* `replace` et non `href` : le jeton ne reste pas dans l'historique, et le
        bouton « retour » ne ramène pas sur cette page de passage. */

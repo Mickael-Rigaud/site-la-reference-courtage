@@ -270,6 +270,96 @@ def _controler_garanties_pro(racine, source, ecarts):
                 'deux exemplaires finiront par differer' % (type_, n))
 
 
+def _controler_aiguillage_simulateurs(racine, source, ecarts):
+    """La table qui envoie un rendez-vous vers le bon simulateur.
+
+    Elle est écrite DEUX FOIS : dans `index.html` (on vient de prendre le
+    créneau) et dans `extras/preparer/index.html` (on revient par le lien du
+    mail, parfois des jours plus tard). Les deux fichiers portent un
+    commentaire qui dit « les deux doivent changer ensemble » — et un
+    commentaire n'a jamais empêché une divergence.
+
+    ⚠ CE QUE COÛTE LA DIVERGENCE : rien ne casse. Le visiteur arrive sur un
+    simulateur qui lui pose les questions d'un autre métier, juste après avoir
+    obtenu son créneau. Aucune erreur, aucune trace — c'est exactement la
+    faute corrigée le 27/11, et c'est pour ça qu'elle est contrôlée ici.
+
+    On exige la même suite ordonnée de couples (mot, adresse) et le même
+    défaut. L'ordre compte : le premier mot trouvé gagne.
+    """
+    chemin = os.path.join(racine, 'extras', 'preparer', 'index.html')
+    if not os.path.exists(chemin):
+        ecarts.append("`extras/preparer/index.html` est introuvable : "
+                      "l'aiguillage du lien des mails ne peut pas etre verifie")
+        return
+    reprise = io.open(chemin, encoding='utf-8').read()
+
+    def table(texte, quoi):
+        # ⚠ LA BORNE EST `];`, PAS `]`. Un `.*?` arrete au premier crochet
+        #   fermant ne rend que le premier couple — sans son crochet, donc la
+        #   lecture des couples ne trouvait rien du tout, et le controle
+        #   accusait les deux fichiers au lieu de les comparer.
+        bloc = re.search(r'AIGUILLAGE = \[(.*?)\];', texte, re.S)
+        if not bloc:
+            ecarts.append('la table `AIGUILLAGE` est introuvable dans %s' % quoi)
+            return None
+        couples = re.findall(r"\[\s*'([^']+)'\s*,\s*'([^']+)'\s*\]", bloc.group(1))
+        if not couples:
+            ecarts.append('la table `AIGUILLAGE` de %s ne porte aucun couple '
+                          '(mot, adresse)' % quoi)
+            return None
+        defaut = re.search(r"AIGUILLAGE_DEFAUT = '([^']+)'", texte)
+        if not defaut:
+            ecarts.append('`AIGUILLAGE_DEFAUT` est introuvable dans %s' % quoi)
+            return None
+        return couples, defaut.group(1)
+
+    a = table(source, 'index.html')
+    b = table(reprise, '`extras/preparer/index.html`')
+    if a is None or b is None:
+        return
+
+    if a[0] != b[0]:
+        ecarts.append(
+            "les deux aiguillages ne mènent pas au même endroit : index.html "
+            "dit %s, la page de reprise dit %s. Un visiteur arriverait sur un "
+            "simulateur différent selon qu'il enchaîne ou qu'il revienne par "
+            "le lien du mail." % (a[0], b[0]))
+    if a[1] != b[1]:
+        ecarts.append("le simulateur par défaut diffère : index.html dit « %s », "
+                      "la page de reprise dit « %s »" % (a[1], b[1]))
+
+    # ⚠ UNE ADRESSE SANS `?prepa=1` NE RATTACHE RIEN. C'est ce paramètre qui
+    #   fait retrouver le dossier du rendez-vous côté CRM ; sans lui, un
+    #   second dossier s'ouvre à côté, en silence.
+    for mot, url in a[0] + [('(défaut)', a[1])]:
+        if '?prepa=1' not in url:
+            ecarts.append("l'aiguillage « %s » mène à %s, sans `?prepa=1` : "
+                          "l'étude ouvrirait un second dossier au lieu de "
+                          "compléter celui du rendez-vous" % (mot, url))
+
+    # ⚠ UN SIMULATEUR INJOIGNABLE NE DIT RIEN. La table teste un mot ; si la
+    #   liste des projets du formulaire était reformulée (« Rachat de crédits »
+    #   au lieu de « Regroupement de crédits »), l'aiguillage correspondant ne
+    #   se déclencherait plus jamais — sans erreur, sans trace, et tout le monde
+    #   repartirait sur le simulateur d'achat. On exige donc qu'au moins un choix
+    #   de la liste mène à chaque destination.
+    liste = re.search(r'<select id="r-projet">(.*?)</select>', source, re.S)
+    if not liste:
+        ecarts.append("la liste des projets (`#r-projet`) est introuvable dans "
+                      "index.html : impossible de vérifier que chaque simulateur "
+                      "reste joignable")
+    else:
+        choix = [re.sub(r'<[^>]+>', '', c).strip().lower()
+                 for c in re.findall(r'<option[^>]*>(.*?)</option>', liste.group(1))]
+        for mot, url in a[0]:
+            if not any(mot in c for c in choix):
+                ecarts.append(
+                    "aucun choix de la liste des projets ne contient « %s » : "
+                    "l'aiguillage vers %s ne se déclencherait jamais, et ces "
+                    "visiteurs repartiraient sur le simulateur par défaut" % (mot, url))
+
+
 def controler(racine, source):
     """`racine` : le dossier du dépôt. `source` : le contenu d'index.html."""
     chemin = os.path.join(racine, 'simulateur-regroupement', 'moteur.js')
@@ -728,6 +818,7 @@ def controler(racine, source):
     # professionnel. Meme phrase a deux endroits = divergence a terme.
     # =================================================================
     _controler_garanties_pro(racine, source, ecarts)
+    _controler_aiguillage_simulateurs(racine, source, ecarts)
 
     if ecarts:
         raise BaremeDivergent(
