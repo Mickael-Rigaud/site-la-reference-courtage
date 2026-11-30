@@ -52,68 +52,6 @@
   forceLight();
   new MutationObserver(forceLight).observe(root, { attributes: true, attributeFilter: ['style', 'data-theme'] });
 
-  // ---------- Candidature ----------
-  (() => {
-    // deux formulaires, le même traitement : celui des courtiers et celui
-    // des apporteurs d'affaires. Les champs se repèrent par leur suffixe.
-    document.querySelectorAll('form.job-form').forEach(form => {
-      const champ = (nom) => form.querySelector('[id$="-' + nom + '"]');
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const statut = form.querySelector('.job-status');
-        const piege = champ('piege').value;
-        if (piege) return;
-        const prenom = champ('prenom').value.trim();
-        const nom = champ('nom').value.trim();
-        const tel = champ('tel').value.trim();
-        const email = champ('email').value.trim();
-        const profil = champ('profil').value;
-        const mot = champ('mot').value.trim();
-        /* ⚠ CE CHAMP N'EXISTE QUE SUR UN DES DEUX FORMULAIRES. Le traitement
-           est partagé ; celui des courtiers n'a pas d'enseigne à donner. */
-        const cabinet = (champ('cabinet')?.value || '').trim();
-
-        if (!prenom || !tel) {
-          statut.textContent = MSG_TEL_CANDIDAT;
-          return;
-        }
-        if (!estEmail(email)) {
-          statut.textContent = MSG_EMAIL_CANDIDAT;
-          return;
-        }
-        if (!consentementDonne(form)) { statut.textContent = MSG_RGPD; return; }
-
-        const bouton = form.querySelector('button[type="submit"]');
-        if (RDV_API) {
-          statut.textContent = 'Envoi…';
-          bouton.disabled = true;
-          try {
-            await fetch(RDV_API + '/candidature', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              /* ⚠ `origine` DIT LEQUEL DES DEUX FORMULAIRES PARLE, et ce n'est
-                 pas un détail : le serveur en déduit le mail envoyé ET s'il
-                 faut créer une fiche dans le répertoire des apporteurs. Avant
-                 le 19/11/2026 il le devinait en cherchant « apporteur » dans
-                 l'activité choisie — aucune des six n'y correspondait, et tous
-                 les apporteurs recevaient le mail des courtiers. */
-              body: JSON.stringify({ prenom, nom, cabinet, telephone: tel, email, profil, message: mot, piege,
-                origine: form.id === 'part-form' ? 'partenaire' : 'recrutement',
-                consentement: traceConsentement(form) }),
-            });
-          } catch (err) {
-            // le formulaire reste utile même si le service ne répond pas
-          }
-          bouton.disabled = false;
-        }
-
-        statut.textContent = 'Merci ' + prenom + ', votre demande est enregistrée. '
-          + 'Un accusé de réception part vers ' + email + ', et nous vous rappelons sous 48 h ouvrées.';
-        form.reset();
-      });
-    });
-  })();
-
   // ---------- Le menu s'efface au-dessus du hero ----------
   const navEl = document.querySelector('.nav');
   const setNavHeight = () => {
@@ -652,8 +590,6 @@
   // partent la confirmation du rendez-vous et l’accusé de candidature
   const estEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
   const MSG_EMAIL_RDV = 'Merci d’indiquer une adresse e-mail valide : c’est là que part votre confirmation.';
-  const MSG_EMAIL_CANDIDAT = 'Merci d’indiquer une adresse e-mail valide : c’est là que part notre réponse.';
-  const MSG_TEL_CANDIDAT = 'Merci d’indiquer votre prénom et votre téléphone.';
   const MSG_RGPD = 'Merci de cocher la case : sans votre accord, '
     + 'nous ne pouvons pas traiter votre demande.';
 

@@ -1382,142 +1382,16 @@
     -webkit-backdrop-filter: blur(4px);
   }
 
-  /* ---------- NOUS REJOINDRE ---------- */
-  .job-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-bottom: clamp(40px, 5vw, 62px);
-  }
-  .job-carte {
-    --c: var(--accent);
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    padding: 26px 24px 24px;
-    background: var(--ground-3);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s;
-  }
-  .job-carte:hover {
-    transform: translateY(-5px);
-    border-color: color-mix(in oklab, var(--c) 50%, transparent);
-    box-shadow: 0 26px 46px -26px color-mix(in oklab, var(--c) 55%, transparent);
-  }
-  .job-carte .j-ico {
-    width: 44px; height: 44px;
-    border-radius: 13px;
-    background: color-mix(in oklab, var(--c) 15%, transparent);
-    color: var(--c);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .job-carte h3 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 19px;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-  .job-carte p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
-  .job-carte .j-tag,
-  .job-solo .j-tag {
-    display: inline-block;
-    align-self: flex-start;
-    margin-top: 2px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--c) 13%, transparent);
-    color: var(--c);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
+  /* ⚠ CE QUI RESTE DE « NOUS REJOINDRE » : `.renvoi`, et elle seule.
+     Les onze classes `.job-*` ont été retirées le 30/11/2026 avec les deux
+     formulaires de candidature — celui des courtiers, remplacé par un bouton
+     de rendez-vous lors de la refonte de la page, et celui des apporteurs le
+     même soir. Plus un seul élément ne les portait.
+     `.renvoi` reste : deux éléments s'en servent encore. C'est pour elle que
+     la coupe s'est faite règle par règle et non d'un bloc. */
 
-  .job-atouts {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: clamp(40px, 5vw, 62px);
-  }
-  .job-atout {
-    display: flex;
-    gap: 15px;
-    align-items: flex-start;
-    padding: 20px 22px;
-    background: var(--ground-3);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-  .job-atout .a-ico {
-    flex-shrink: 0;
-    width: 40px; height: 40px;
-    border-radius: 12px;
-    background: var(--sea-soft);
-    color: var(--sea-ink);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .job-atout h4 {
-    margin: 0 0 5px;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 16.5px;
-    color: var(--ink);
-  }
-  .job-atout p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 
-  .job-form-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: clamp(26px, 4vw, 56px);
-    align-items: start;
-    padding-bottom: clamp(60px, 8vw, 100px);
-  }
-  .job-form {
-    display: grid;
-    gap: 16px;
-    padding: 26px;
-    background: var(--ground-3);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-  }
-  .job-form .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  .job-form .btn { justify-content: center; }
-  .job-status { font-size: 13.5px; font-weight: 600; color: var(--sea-ink); min-height: 18px; }
-  .job-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin: 0; }
 
-  /* une seule offre : la carte s'étale et met l'icône à gauche */
-  .job-solo {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 20px;
-    align-items: start;
-    padding: 26px 28px;
-    margin-bottom: 18px;
-    background: var(--ground-3);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    --c: var(--accent);
-  }
-  .job-solo .j-ico {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px; height: 46px;
-    border-radius: 13px;
-    color: var(--c);
-    background: color-mix(in oklab, var(--c) 13%, transparent);
-  }
-  .job-solo h3 {
-    margin: 6px 0 8px;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 20px;
-    color: var(--ink);
-  }
-  .job-solo p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 68ch; }
 
   /* l'aiguillage vers l'autre porte d'entrée */
   .renvoi {
@@ -1542,38 +1416,10 @@
   .renvoi p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
   .renvoi .btn { flex: 0 0 auto; background: var(--ground-3); }
 
-  .job-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  @media (max-width: 1080px) { .job-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  .job-etapes { counter-reset: je; display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-  .job-etapes li {
-    counter-increment: je;
-    display: flex;
-    gap: 15px;
-    align-items: flex-start;
-  }
-  .job-etapes li::before {
-    content: counter(je);
-    flex-shrink: 0;
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .job-etapes b { display: block; color: var(--ink); font-size: 15.5px; margin-bottom: 3px; }
-  .job-etapes span { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
 
   @media (max-width: 900px) {
-    .job-grid, .job-grid-4 { grid-template-columns: 1fr; }
-    .job-solo { grid-template-columns: 1fr; }
     .renvoi { flex-direction: column; align-items: flex-start; }
-    .job-atouts { grid-template-columns: 1fr; }
-    .job-form-grid { grid-template-columns: 1fr; }
-    .job-form .form-row { grid-template-columns: 1fr; }
   }
 
   /* ---------- PAGES PRESTATIONS ---------- */
