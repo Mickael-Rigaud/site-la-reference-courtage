@@ -330,10 +330,14 @@
         const siblings = [...entry.target.parentElement.children].filter(el => el.classList.contains('rise'));
         entry.target.style.transitionDelay = Math.min(siblings.indexOf(entry.target), 6) * 70 + 'ms';
         entry.target.classList.add('is-in');
-        // la frise dessine son chemin en arrivant. On ne le trace pas quand le
-        // chemin est masqué (colonne étroite) : il n'y a rien à voir.
-        if (entry.target.classList.contains('rgp-frise')) {
-          const svg = entry.target.parentElement.querySelector('.rgp-chemin');
+        // les frises dessinent leur chemin en arrivant. On ne le trace pas
+        // quand le chemin est masqué (colonne étroite) : il n'y a rien à voir.
+        // ⚠ DEUX PAGES ONT UNE FRISE, avec leur propre préfixe : regroupement
+        //   (.rgp-frise) et assurance (.as-frise). Le jour où une troisième
+        //   arrive, une ligne de plus dans ce tableau suffit.
+        for (const [cf, cc] of [['rgp-frise', '.rgp-chemin'], ['as-frise', '.as-chemin']]) {
+          if (!entry.target.classList.contains(cf)) continue;
+          const svg = entry.target.parentElement.querySelector(cc);
           if (svg && getComputedStyle(svg).display !== 'none') tracerChemin(svg);
         }
         obs.unobserve(entry.target);
