@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.afadb4c3.css">
+<link rel="stylesheet" href="/assets/style.7fa26972.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,26 +140,24 @@
         </div>
         <div class="nr-bloc nr-calc">
           <h3>Calculez votre rémunération</h3>
-          <p class="nr-calc-aide">Combien de courtiers accompagnez-vous à chaque niveau&nbsp;?</p>
+          <p class="nr-calc-aide">À chaque niveau&nbsp;: combien de filleuls, et combien de dossiers chacun finance par an, en moyenne.</p>
           <div class="nr-pas-l">
-            <div class="nr-pas"><span class="nr-pas-n">Niveau 1<small>5 %</small></span><div class="nr-pas-c"><button type="button" data-niv="0" data-d="-1" aria-label="Un de moins : Niveau 1">−</button><output id="nr-c0">2</output><button type="button" data-niv="0" data-d="1" aria-label="Un de plus : Niveau 1">+</button></div><b id="nr-m0">6&nbsp;000&nbsp;€</b></div>
-            <div class="nr-pas"><span class="nr-pas-n">Niveau 2<small>4 %</small></span><div class="nr-pas-c"><button type="button" data-niv="1" data-d="-1" aria-label="Un de moins : Niveau 2">−</button><output id="nr-c1">2</output><button type="button" data-niv="1" data-d="1" aria-label="Un de plus : Niveau 2">+</button></div><b id="nr-m1">4&nbsp;800&nbsp;€</b></div>
-            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 3<small>2 %</small></span><div class="nr-pas-c"><button type="button" data-niv="2" data-d="-1" aria-label="Un de moins : Niveau 3">−</button><output id="nr-c2">0</output><button type="button" data-niv="2" data-d="1" aria-label="Un de plus : Niveau 3">+</button></div><b id="nr-m2">0&nbsp;€</b></div>
-            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 4<small>1 %</small></span><div class="nr-pas-c"><button type="button" data-niv="3" data-d="-1" aria-label="Un de moins : Niveau 4">−</button><output id="nr-c3">0</output><button type="button" data-niv="3" data-d="1" aria-label="Un de plus : Niveau 4">+</button></div><b id="nr-m3">0&nbsp;€</b></div>
-            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 5<small>0,5 %</small></span><div class="nr-pas-c"><button type="button" data-niv="4" data-d="-1" aria-label="Un de moins : Niveau 5">−</button><output id="nr-c4">0</output><button type="button" data-niv="4" data-d="1" aria-label="Un de plus : Niveau 5">+</button></div><b id="nr-m4">0&nbsp;€</b></div>
-            <div class="nr-pas parrain"><span class="nr-pas-n">Dont venus par vous<small>+ 1&nbsp;% de parrainage</small></span><div class="nr-pas-c"><button type="button" data-niv="p" data-d="-1" aria-label="Un de moins : Dont venus par vous">−</button><output id="nr-cp">2</output><button type="button" data-niv="p" data-d="1" aria-label="Un de plus : Dont venus par vous">+</button></div><b id="nr-mp">1&nbsp;200&nbsp;€</b></div>
+            <div class="nr-pas"><span class="nr-pas-n">Niveau 1<small>5 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="0" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 1">−</button><output id="nr-c0">2</output><button type="button" data-niv="0" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 1">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="0" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 1">−</button><output id="nr-d0">24</output><button type="button" data-niv="0" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 1">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m0">6&nbsp;000&nbsp;€</b></div>
+            <div class="nr-pas"><span class="nr-pas-n">Niveau 2<small>4 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="1" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 2">−</button><output id="nr-c1">2</output><button type="button" data-niv="1" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 2">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="1" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 2">−</button><output id="nr-d1">24</output><button type="button" data-niv="1" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 2">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m1">4&nbsp;800&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 3<small>2 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="2" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 3">−</button><output id="nr-c2">0</output><button type="button" data-niv="2" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 3">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="2" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 3">−</button><output id="nr-d2">24</output><button type="button" data-niv="2" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 3">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m2">0&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 4<small>1 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="3" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 4">−</button><output id="nr-c3">0</output><button type="button" data-niv="3" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 4">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="3" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 4">−</button><output id="nr-d3">24</output><button type="button" data-niv="3" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 4">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m3">0&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 5<small>0,5 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="4" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 5">−</button><output id="nr-c4">0</output><button type="button" data-niv="4" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 5">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="4" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 5">−</button><output id="nr-d4">24</output><button type="button" data-niv="4" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 5">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m4">0&nbsp;€</b></div>
+            <div class="nr-pas parrain"><span class="nr-pas-n">Dont venus par vous<small>+ 1&nbsp;% de parrainage, sur leurs dossiers</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="p" data-quoi="c" data-d="-1" aria-label="Moins : filleuls venus par vous">−</button><output id="nr-cp">2</output><button type="button" data-niv="p" data-quoi="c" data-d="1" aria-label="Plus : filleuls venus par vous">+</button></div><span>filleuls</span></div><b id="nr-mp">1&nbsp;200&nbsp;€</b></div>
           </div>
-          <!-- ⚠ LA PRODUCTION SE DÉDUIT DES DOSSIERS (30/11/2026, Élodie) :
-               dossiers financés par an × rémunération moyenne par dossier.
-               2 500 € HT par dossier est une valeur de départ choisie par
-               Élodie, Pretto Galaxie n'en publie pas ; 24 × 2 500 € retombe
-               sur les 60 000 € du scénario publié. -->
+          <!-- ⚠ PISTE A DU 30/11/2026 (Élodie) : un nombre MOYEN de dossiers par
+               filleul, niveau par niveau (24 au départ), multiplié par une
+               rémunération moyenne par dossier commune (2 500 € HT, valeur de
+               départ choisie par Élodie, Pretto Galaxie n'en publie pas).
+               24 × 2 500 € retombe sur les 60 000 € du scénario publié. Les
+               filleuls venus par vous reprennent la moyenne du niveau 1. -->
           <div class="nr-prod">
-            <label for="nr-d">Dossiers financés par filleul et par an <output id="nr-d-v">24</output></label>
-            <input type="range" id="nr-d" min="4" max="60" step="1" value="24">
             <label for="nr-e">Rémunération moyenne par dossier <output id="nr-e-v">2&nbsp;500&nbsp;€&nbsp;HT</output></label>
             <input type="range" id="nr-e" min="1000" max="5000" step="100" value="2500">
-            <p class="nr-prod-r">Soit <b id="nr-p-v">60&nbsp;000&nbsp;€&nbsp;HT</b> de production par filleul et par an</p>
           </div>
           <div class="nr-res"><b id="nr-r">12&nbsp;000&nbsp;€</b><span>par an, en plus de vos propres dossiers</span></div>
         </div>
@@ -314,6 +312,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.6bd2e13e.js" defer></script>
+<script src="/assets/site.10682b04.js" defer></script>
 </body>
 </html>

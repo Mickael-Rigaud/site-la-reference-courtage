@@ -4731,10 +4731,8 @@
   .nr-calc-aide { margin: -6px 0 12px; font-size: 14px; color: var(--ink-2); }
   .nr-prod { margin-top: 14px; padding: 4px 14px 12px; border-radius: 14px; border: 1px dashed var(--line-strong); }
   .nr-prod label { margin-top: 10px; }
-  .nr-prod-r { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
-  .nr-prod-r b { color: var(--ink); font-variant-numeric: tabular-nums; }
   .nr-pas-l { display: grid; gap: 6px; }
-  .nr-pas { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; align-items: center; gap: 12px; padding: 7px 10px 7px 14px; border-radius: 14px; background: var(--ground-3); transition: background .25s, opacity .25s; }
+  .nr-pas { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 84px; align-items: center; gap: 10px; padding: 7px 10px 7px 14px; border-radius: 14px; background: var(--ground-3); transition: background .25s, opacity .25s; }
   .nr-pas.zero { opacity: .55; }
   .nr-pas.parrain { background: var(--sea-soft); }
   .nr-pas-n { font-size: 14px; font-weight: 700; color: var(--ink); }
@@ -4749,7 +4747,18 @@
   .nr-pas.parrain > b { color: var(--sea-ink); }
   .nr-pas.bump > b { animation: nr-bump .35s ease; }
   @keyframes nr-bump { 50% { transform: scale(1.18); } }
-  @media (max-width: 420px) { .nr-pas { grid-template-columns: minmax(0, 1fr) auto; } .nr-pas > b { grid-column: 1 / -1; text-align: left; margin-top: -4px; } }
+  .nr-pas.parrain { grid-template-columns: minmax(0, 1fr) auto 84px; }
+  .nr-cpt { display: grid; justify-items: center; gap: 1px; }
+  .nr-cpt > span { font-size: 11px; line-height: 1.2; color: var(--ink-2); text-align: center; }
+  /* colonne étroite : le nom et le montant sur une ligne, les deux compteurs dessous */
+  @media (max-width: 1080px) and (min-width: 901px), (max-width: 520px) {
+    .nr-pas, .nr-pas.parrain { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "n m" "c d"; row-gap: 6px; }
+    .nr-pas.parrain { grid-template-areas: "n m" "c c"; }
+    .nr-pas-n { grid-area: n; }
+    .nr-pas > b { grid-area: m; }
+    .nr-pas > .nr-cpt:nth-of-type(1) { grid-area: c; }
+    .nr-pas > .nr-cpt:nth-of-type(2) { grid-area: d; }
+  }
   @media (prefers-reduced-motion: reduce) { .nr-pas.bump > b { animation: none; } }
 
   /* ===== 3. mentoring A : la conversation ===== */
@@ -8309,26 +8318,24 @@
         </div>
         <div class="nr-bloc nr-calc">
           <h3>Calculez votre rémunération</h3>
-          <p class="nr-calc-aide">Combien de courtiers accompagnez-vous à chaque niveau&nbsp;?</p>
+          <p class="nr-calc-aide">À chaque niveau&nbsp;: combien de filleuls, et combien de dossiers chacun finance par an, en moyenne.</p>
           <div class="nr-pas-l">
-            <div class="nr-pas"><span class="nr-pas-n">Niveau 1<small>5 %</small></span><div class="nr-pas-c"><button type="button" data-niv="0" data-d="-1" aria-label="Un de moins : Niveau 1">−</button><output id="nr-c0">2</output><button type="button" data-niv="0" data-d="1" aria-label="Un de plus : Niveau 1">+</button></div><b id="nr-m0">6&nbsp;000&nbsp;€</b></div>
-            <div class="nr-pas"><span class="nr-pas-n">Niveau 2<small>4 %</small></span><div class="nr-pas-c"><button type="button" data-niv="1" data-d="-1" aria-label="Un de moins : Niveau 2">−</button><output id="nr-c1">2</output><button type="button" data-niv="1" data-d="1" aria-label="Un de plus : Niveau 2">+</button></div><b id="nr-m1">4&nbsp;800&nbsp;€</b></div>
-            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 3<small>2 %</small></span><div class="nr-pas-c"><button type="button" data-niv="2" data-d="-1" aria-label="Un de moins : Niveau 3">−</button><output id="nr-c2">0</output><button type="button" data-niv="2" data-d="1" aria-label="Un de plus : Niveau 3">+</button></div><b id="nr-m2">0&nbsp;€</b></div>
-            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 4<small>1 %</small></span><div class="nr-pas-c"><button type="button" data-niv="3" data-d="-1" aria-label="Un de moins : Niveau 4">−</button><output id="nr-c3">0</output><button type="button" data-niv="3" data-d="1" aria-label="Un de plus : Niveau 4">+</button></div><b id="nr-m3">0&nbsp;€</b></div>
-            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 5<small>0,5 %</small></span><div class="nr-pas-c"><button type="button" data-niv="4" data-d="-1" aria-label="Un de moins : Niveau 5">−</button><output id="nr-c4">0</output><button type="button" data-niv="4" data-d="1" aria-label="Un de plus : Niveau 5">+</button></div><b id="nr-m4">0&nbsp;€</b></div>
-            <div class="nr-pas parrain"><span class="nr-pas-n">Dont venus par vous<small>+ 1&nbsp;% de parrainage</small></span><div class="nr-pas-c"><button type="button" data-niv="p" data-d="-1" aria-label="Un de moins : Dont venus par vous">−</button><output id="nr-cp">2</output><button type="button" data-niv="p" data-d="1" aria-label="Un de plus : Dont venus par vous">+</button></div><b id="nr-mp">1&nbsp;200&nbsp;€</b></div>
+            <div class="nr-pas"><span class="nr-pas-n">Niveau 1<small>5 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="0" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 1">−</button><output id="nr-c0">2</output><button type="button" data-niv="0" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 1">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="0" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 1">−</button><output id="nr-d0">24</output><button type="button" data-niv="0" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 1">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m0">6&nbsp;000&nbsp;€</b></div>
+            <div class="nr-pas"><span class="nr-pas-n">Niveau 2<small>4 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="1" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 2">−</button><output id="nr-c1">2</output><button type="button" data-niv="1" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 2">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="1" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 2">−</button><output id="nr-d1">24</output><button type="button" data-niv="1" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 2">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m1">4&nbsp;800&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 3<small>2 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="2" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 3">−</button><output id="nr-c2">0</output><button type="button" data-niv="2" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 3">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="2" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 3">−</button><output id="nr-d2">24</output><button type="button" data-niv="2" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 3">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m2">0&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 4<small>1 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="3" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 4">−</button><output id="nr-c3">0</output><button type="button" data-niv="3" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 4">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="3" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 4">−</button><output id="nr-d3">24</output><button type="button" data-niv="3" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 4">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m3">0&nbsp;€</b></div>
+            <div class="nr-pas zero"><span class="nr-pas-n">Niveau 5<small>0,5 %</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="4" data-quoi="c" data-d="-1" aria-label="Moins : filleuls au niveau 5">−</button><output id="nr-c4">0</output><button type="button" data-niv="4" data-quoi="c" data-d="1" aria-label="Plus : filleuls au niveau 5">+</button></div><span>filleuls</span></div><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="4" data-quoi="d" data-d="-1" aria-label="Moins : dossiers par filleul au niveau 5">−</button><output id="nr-d4">24</output><button type="button" data-niv="4" data-quoi="d" data-d="1" aria-label="Plus : dossiers par filleul au niveau 5">+</button></div><span>dossiers / an chacun</span></div><b id="nr-m4">0&nbsp;€</b></div>
+            <div class="nr-pas parrain"><span class="nr-pas-n">Dont venus par vous<small>+ 1&nbsp;% de parrainage, sur leurs dossiers</small></span><div class="nr-cpt"><div class="nr-pas-c"><button type="button" data-niv="p" data-quoi="c" data-d="-1" aria-label="Moins : filleuls venus par vous">−</button><output id="nr-cp">2</output><button type="button" data-niv="p" data-quoi="c" data-d="1" aria-label="Plus : filleuls venus par vous">+</button></div><span>filleuls</span></div><b id="nr-mp">1&nbsp;200&nbsp;€</b></div>
           </div>
-          <!-- ⚠ LA PRODUCTION SE DÉDUIT DES DOSSIERS (30/11/2026, Élodie) :
-               dossiers financés par an × rémunération moyenne par dossier.
-               2 500 € HT par dossier est une valeur de départ choisie par
-               Élodie, Pretto Galaxie n'en publie pas ; 24 × 2 500 € retombe
-               sur les 60 000 € du scénario publié. -->
+          <!-- ⚠ PISTE A DU 30/11/2026 (Élodie) : un nombre MOYEN de dossiers par
+               filleul, niveau par niveau (24 au départ), multiplié par une
+               rémunération moyenne par dossier commune (2 500 € HT, valeur de
+               départ choisie par Élodie, Pretto Galaxie n'en publie pas).
+               24 × 2 500 € retombe sur les 60 000 € du scénario publié. Les
+               filleuls venus par vous reprennent la moyenne du niveau 1. -->
           <div class="nr-prod">
-            <label for="nr-d">Dossiers financés par filleul et par an <output id="nr-d-v">24</output></label>
-            <input type="range" id="nr-d" min="4" max="60" step="1" value="24">
             <label for="nr-e">Rémunération moyenne par dossier <output id="nr-e-v">2&nbsp;500&nbsp;€&nbsp;HT</output></label>
             <input type="range" id="nr-e" min="1000" max="5000" step="100" value="2500">
-            <p class="nr-prod-r">Soit <b id="nr-p-v">60&nbsp;000&nbsp;€&nbsp;HT</b> de production par filleul et par an</p>
           </div>
           <div class="nr-res"><b id="nr-r">12&nbsp;000&nbsp;€</b><span>par an, en plus de vos propres dossiers</span></div>
         </div>
@@ -9716,40 +9723,44 @@
       requestAnimationFrame(pas);
       setTimeout(() => { el.textContent = fmt.format(a) + suffixe; }, ms + 300);
     };
-    // le calculateur : un nombre de courtiers par niveau (barème Pretto
-    // Galaxie 5 / 4 / 2 / 1 / 0,5 %), plus 1 % de parrainage sur les seuls
-    // filleuls du niveau 1 venus par vous, donc jamais plus que le niveau 1
-    const NB = [2, 2, 0, 0, 0], MAXI = [12, 60, 60, 60, 60], TX = [0.05, 0.04, 0.02, 0.01, 0.005];
+    // le calculateur (piste A, 30/11/2026) : à chaque niveau, un nombre de
+    // filleuls et un nombre MOYEN de dossiers par an pour chacun, × une
+    // rémunération moyenne par dossier commune × le taux du niveau (barème
+    // Pretto Galaxie 5 / 4 / 2 / 1 / 0,5 %). Le parrainage (+ 1 %) ne porte
+    // que sur les filleuls du niveau 1 venus par vous, avec la moyenne du
+    // niveau 1, et jamais sur plus de filleuls que le niveau 1 n'en compte.
+    const NB = [2, 2, 0, 0, 0], DOS = [24, 24, 24, 24, 24], MAXI = [12, 60, 60, 60, 60], TX = [0.05, 0.04, 0.02, 0.01, 0.005];
     let par = 2, dernier = 12000;
     const euros = (v) => fmt.format(v) + ' €';
     const calc = () => {
-      const d = +$('nr-d').value, e = +$('nr-e').value, p = d * e;
-      $('nr-d-v').textContent = d;
-      $('nr-e-v').textContent = euros(e) + '\u00a0HT';
-      $('nr-p-v').textContent = euros(p) + '\u00a0HT';
+      const e = +$('nr-e').value;
+      $('nr-e-v').textContent = euros(e) + ' HT';
       par = Math.min(par, NB[0]);
       let tot = 0;
       NB.forEach((n, i) => {
-        const m = Math.round(n * p * TX[i]); tot += m;
-        $('nr-c' + i).textContent = n; $('nr-m' + i).textContent = euros(m);
+        const m = Math.round(n * DOS[i] * e * TX[i]); tot += m;
+        $('nr-c' + i).textContent = n; $('nr-d' + i).textContent = DOS[i]; $('nr-m' + i).textContent = euros(m);
         $('nr-m' + i).parentElement.classList.toggle('zero', !n);
       });
-      const mp = Math.round(par * p * 0.01); tot += mp;
+      const mp = Math.round(par * DOS[0] * e * 0.01); tot += mp;
       $('nr-cp').textContent = par; $('nr-mp').textContent = euros(mp);
       document.querySelectorAll('.nr-calc [data-niv]').forEach((b) => {
-        const k = b.dataset.niv, v = k === 'p' ? par : NB[k], max = k === 'p' ? NB[0] : MAXI[k];
-        b.disabled = +b.dataset.d < 0 ? v <= 0 : v >= max;
+        const k = b.dataset.niv, q = b.dataset.quoi;
+        const v = k === 'p' ? par : (q === 'd' ? DOS[k] : NB[k]);
+        const min = q === 'd' ? 2 : 0, max = k === 'p' ? NB[0] : (q === 'd' ? 80 : MAXI[k]);
+        b.disabled = +b.dataset.d < 0 ? v <= min : v >= max;
       });
       compte($('nr-r'), dernier, tot, 450, ' €'); dernier = tot;
     };
     document.querySelectorAll('.nr-calc [data-niv]').forEach((b) => b.addEventListener('click', () => {
-      const k = b.dataset.niv, d = +b.dataset.d;
+      const k = b.dataset.niv, q = b.dataset.quoi, d = +b.dataset.d;
       if (k === 'p') par = Math.max(0, Math.min(NB[0], par + d));
+      else if (q === 'd') DOS[k] = Math.max(2, Math.min(80, DOS[k] + 2 * d));
       else NB[k] = Math.max(0, Math.min(MAXI[k], NB[k] + d));
       calc();
       const l = b.closest('.nr-pas'); l.classList.remove('bump'); void l.offsetWidth; l.classList.add('bump');
     }));
-    ['nr-d', 'nr-e'].forEach((k) => $(k).addEventListener('input', calc));
+    $('nr-e').addEventListener('input', calc);
     // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
     const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
     const TOT = [3600, 12000, 24000, 34200, 40500];
