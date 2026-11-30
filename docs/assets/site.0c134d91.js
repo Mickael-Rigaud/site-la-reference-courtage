@@ -190,6 +190,51 @@
     cas.forEach((el) => io.observe(el));
   })();
 
+  // ---------- Le cas chiffré de l'assurance : les montants se comptent ----------
+  // ⚠ 21 DESCEND DEPUIS 38, IL NE MONTE PAS DEPUIS ZÉRO : c'est la
+  //   substitution elle-même qui se joue à l'écran. Un compte depuis zéro
+  //   n'aurait rien montré d'autre qu'un chiffre qui défile.
+  // ⚠ ET LA LARGEUR NE BOUGE PAS : les deux valeurs ont deux chiffres, et le
+  //   montant d'après part de 38 — donc rien ne se déplace à côté.
+  const animerAssurance = (cas) => {
+    const champs = [...cas.querySelectorAll('b[data-vers]')];
+    if (!champs.length) return;
+    const pastille = cas.querySelector('.as-gain');
+    let fini = 0;
+    champs.forEach((champ, rang) => {
+      const nb = champ.querySelector('.as-nb');
+      const vers = parseInt(champ.dataset.vers, 10);
+      const depuis = champ.dataset.depuis ? parseInt(champ.dataset.depuis, 10) : 0;
+      const arrivee = nb.textContent;        // « 21 € », espace insécable comprise
+      const duree = 650, attente = rang * 480;
+      const ecrire = (v) => { nb.textContent = v + '\u00A0\u20AC'; };
+      ecrire(depuis);
+      setTimeout(() => requestAnimationFrame((t0) => {
+        const pas = (t) => {
+          const k = Math.min(1, (t - t0) / duree);
+          if (k < 1) {
+            ecrire(Math.round(depuis + (vers - depuis) * (1 - Math.pow(1 - k, 3))));
+            requestAnimationFrame(pas);
+          } else {
+            nb.textContent = arrivee;
+            if (++fini === champs.length && pastille) pastille.classList.add('is-pop');
+          }
+        };
+        requestAnimationFrame(pas);
+      }), attente);
+      // ⚠ LE FILET. Les minuteries tournent quand `requestAnimationFrame` ne
+      //   tourne pas. Sans lui, un rendu suspendu laisse un montant
+      //   intermédiaire affiché — vu le 26/11 sur la page regroupement, où
+      //   « 459 € » est resté à la place de 723. Sur un montant d'assurance,
+      //   ce serait un chiffre faux.
+      setTimeout(() => {
+        if (nb.textContent === arrivee) return;
+        nb.textContent = arrivee;
+        if (pastille) pastille.classList.add('is-pop');
+      }, attente + duree + 400);
+    });
+  };
+
   // ---------- Le chemin de la frise se dessine ----------
   const tracerChemin = (svg) => {
     const trace = svg.querySelector('path');
@@ -321,7 +366,13 @@
 
   // ---------- Arrivées au défilement ----------
   const risers = document.querySelectorAll('.rise');
-  const revealAll = () => risers.forEach(el => el.classList.add('is-in'));
+  // ⚠ LE FILET DE RÉVÉLATION POSE AUSSI LES ÉTATS FINAUX. Sans cela, un
+  //   onglet laissé en arrière-plan afficherait les deux montants mais
+  //   garderait la pastille à `scale(0)`, donc invisible.
+  const revealAll = () => {
+    risers.forEach(el => el.classList.add('is-in'));
+    document.querySelectorAll('.as-gain').forEach(p => p.classList.add('is-pop'));
+  };
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('reveal');
     const io = new IntersectionObserver((entries, obs) => {
@@ -330,6 +381,8 @@
         const siblings = [...entry.target.parentElement.children].filter(el => el.classList.contains('rise'));
         entry.target.style.transitionDelay = Math.min(siblings.indexOf(entry.target), 6) * 70 + 'ms';
         entry.target.classList.add('is-in');
+        // le cas chiffré de l'assurance compte ses montants
+        if (entry.target.classList.contains('as-cas')) animerAssurance(entry.target);
         // les frises dessinent leur chemin en arrivant. On ne le trace pas
         // quand le chemin est masqué (colonne étroite) : il n'y a rien à voir.
         // ⚠ DEUX PAGES ONT UNE FRISE, avec leur propre préfixe : regroupement

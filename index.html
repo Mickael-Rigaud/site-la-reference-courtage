@@ -2003,6 +2003,37 @@
      `margin-bottom: -1px` évite le liseré d'un pixel que laisse parfois
      l'arrondi du rendu, comme sur `.hero-scene` et `.rgp-scene`. */
   .as-scene { position: relative; line-height: 0; margin: clamp(26px, 3.4vw, 44px) 0 -1px; }
+
+  /* ---- la scène vit : les barques tanguent, le phare balaie, l'eau frissonne.
+     ⚠ PUREMENT DÉCORATIF, et c'est voulu : aucune de ces animations ne porte
+     une information. Elles se coupent toutes sous `prefers-reduced-motion`,
+     et la scène au repos est exactement celle d'avant. Les amplitudes sont
+     volontairement faibles — un tangage de 1,2° se remarque sans distraire de
+     ce qui est écrit au-dessus. */
+  @keyframes as-tangue {
+    0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+    50%      { transform: translateY(-3px) rotate(1.2deg); }
+  }
+  @keyframes as-phare {
+    0%, 62%, 100% { opacity: .18; }
+    72%           { opacity: .95; }
+    84%           { opacity: .3; }
+  }
+  @keyframes as-frissonne {
+    0%, 100% { opacity: .22; transform: translateX(0); }
+    50%      { opacity: .5;  transform: translateX(9px); }
+  }
+  .as-barque { transform-box: fill-box; transform-origin: 50% 90%; }
+  .as-b1 { animation: as-tangue 5.4s ease-in-out infinite; }
+  .as-b2 { animation: as-tangue 6.3s ease-in-out infinite .7s; }
+  .as-b3 { animation: as-tangue 4.9s ease-in-out infinite 1.4s; }
+  .as-b4 { animation: as-tangue 6.8s ease-in-out infinite .3s; }
+  .as-b5 { animation: as-tangue 5.8s ease-in-out infinite 1.9s; }
+  .as-faisceau { animation: as-phare 4.6s ease-in-out infinite; }
+  .as-vagues { animation: as-frissonne 7.2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .as-barque, .as-faisceau, .as-vagues { animation: none; }
+  }
   .as-scene svg { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) { .as-scene svg { height: 190px; object-fit: cover; } }
 
@@ -2047,6 +2078,17 @@
   .as-apres .as-chiffre b { color: var(--c); }
   .as-chiffre small {
     font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 1px;
+  }
+  /* ⚠ LA PASTILLE TOMBE À LA FIN DU COMPTE, pas à l'arrivée de l'encadré :
+     la baisse s'annonce une fois les deux montants affichés, sinon elle
+     commente un chiffre qui n'est pas encore là. */
+  :root.reveal .as-gain { transform: rotate(-4deg) scale(0); opacity: 0; }
+  :root.reveal .as-gain.is-pop {
+    transform: rotate(-4deg) scale(1); opacity: 1;
+    transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .25s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root.reveal .as-gain { transform: rotate(-4deg); opacity: 1; }
   }
   .as-gain {
     margin-left: auto; flex: none; padding: 7px 14px; border-radius: 999px;
@@ -6111,7 +6153,7 @@
                le détail, il tombait plus haut que celui d'en face, dont le
                détail fait deux lignes : l'œil traversait en diagonale au lieu
                de comparer. Même correction que sur la page Regroupement. -->
-          <div class="as-chiffre"><b>38&nbsp;€</b><small>/mois</small></div>
+          <div class="as-chiffre"><b data-vers="38"><span class="as-nb">38&nbsp;€</span></b><small>/mois</small></div>
         </div>
 
         <span class="as-fleche" aria-hidden="true">
@@ -6122,7 +6164,7 @@
           <span class="as-coiffe">À garanties équivalentes</span>
           <p class="as-detail">Soit 17&nbsp;€ de moins par mois, sur 216&nbsp;mois restants&nbsp;:
             <b>3&nbsp;672&nbsp;€</b> d’économie estimée.</p>
-          <div class="as-chiffre"><b>21&nbsp;€</b><small>/mois</small><span class="as-gain">&minus;45&nbsp;%</span></div>
+          <div class="as-chiffre"><b data-vers="21" data-depuis="38"><span class="as-nb">21&nbsp;€</span></b><small>/mois</small><span class="as-gain">&minus;45&nbsp;%</span></div>
         </div>
       </div>
 
@@ -6213,7 +6255,7 @@
             <rect x="1436" y="262" width="24" height="16" fill="#E4785C"/>
             <rect x="1433" y="180" width="30" height="10" rx="2" fill="#15384E"/>
             <rect x="1440" y="162" width="16" height="20" rx="3" fill="#FFD84E"/>
-            <path d="M1458 168h30M1458 175h22" stroke="#FFD84E" stroke-width="3.4" stroke-linecap="round" opacity=".75"/>
+            <path class="as-faisceau" d="M1458 168h30M1458 175h22" stroke="#FFD84E" stroke-width="3.4" stroke-linecap="round" opacity=".75"/>
           </g>
 
           <!-- l'eau du bassin -->
@@ -6225,7 +6267,7 @@
             <rect x="674" y="318" width="98" height="40"/><rect x="914" y="318" width="94" height="38"/>
             <rect x="1136" y="318" width="90" height="34"/>
           </g>
-          <g stroke="#EAFBFF" stroke-width="2.4" stroke-linecap="round" opacity=".4" fill="none">
+          <g class="as-vagues" stroke="#EAFBFF" stroke-width="2.4" stroke-linecap="round" opacity=".4" fill="none">
             <path d="M120 366q13-6 26 0"/><path d="M392 384q13-6 26 0"/><path d="M660 370q13-6 26 0"/>
             <path d="M930 388q13-6 26 0"/><path d="M1200 372q13-6 26 0"/><path d="M1420 390q13-6 26 0"/>
           </g>
@@ -6234,31 +6276,31 @@
                version : une voile et un trait, qui donnaient des barques sans
                corps, posées sur l'eau sans y flotter. -->
           <g>
-            <g transform="translate(300,344)">
+            <g class="as-barque as-b1" transform="translate(300,344)">
               <path d="M-54 0h108l-14 20H-40z" fill="#E4785C"/>
               <rect x="-54" y="-6" width="108" height="7" rx="3" fill="#FFF9EC"/>
               <rect x="-2" y="-62" width="5" height="56" fill="#C08B52"/>
               <path d="M3 -60l34 40H3z" fill="#FFF9EC"/>
             </g>
-            <g transform="translate(596,356)">
+            <g class="as-barque as-b2" transform="translate(596,356)">
               <path d="M-46 0h92l-12 18H-34z" fill="#0E9BBC"/>
               <rect x="-46" y="-6" width="92" height="6" rx="3" fill="#FFF9EC"/>
               <rect x="-2" y="-54" width="5" height="48" fill="#C08B52"/>
               <path d="M3 -52l30 34H3z" fill="#FFF9EC"/>
             </g>
-            <g transform="translate(880,346)">
+            <g class="as-barque as-b3" transform="translate(880,346)">
               <path d="M-50 0h100l-13 19H-37z" fill="#FFD08A"/>
               <rect x="-50" y="-6" width="100" height="6" rx="3" fill="#FFF9EC"/>
               <rect x="-2" y="-58" width="5" height="52" fill="#C08B52"/>
               <path d="M3 -56l32 38H3z" fill="#FFF9EC"/>
             </g>
-            <g transform="translate(1160,360)">
+            <g class="as-barque as-b4" transform="translate(1160,360)">
               <path d="M-42 0h84l-11 17H-31z" fill="#4E7A54"/>
               <rect x="-42" y="-6" width="84" height="6" rx="3" fill="#FFF9EC"/>
               <rect x="-2" y="-48" width="5" height="42" fill="#C08B52"/>
               <path d="M3 -46l26 30H3z" fill="#FFF9EC"/>
             </g>
-            <g transform="translate(1400,350)">
+            <g class="as-barque as-b5" transform="translate(1400,350)">
               <path d="M-38 0h76l-10 16H-28z" fill="#B85236"/>
               <rect x="-38" y="-6" width="76" height="6" rx="3" fill="#FFF9EC"/>
               <rect x="-2" y="-44" width="5" height="38" fill="#C08B52"/>
@@ -8276,6 +8318,51 @@
     cas.forEach((el) => io.observe(el));
   })();
 
+  // ---------- Le cas chiffré de l'assurance : les montants se comptent ----------
+  // ⚠ 21 DESCEND DEPUIS 38, IL NE MONTE PAS DEPUIS ZÉRO : c'est la
+  //   substitution elle-même qui se joue à l'écran. Un compte depuis zéro
+  //   n'aurait rien montré d'autre qu'un chiffre qui défile.
+  // ⚠ ET LA LARGEUR NE BOUGE PAS : les deux valeurs ont deux chiffres, et le
+  //   montant d'après part de 38 — donc rien ne se déplace à côté.
+  const animerAssurance = (cas) => {
+    const champs = [...cas.querySelectorAll('b[data-vers]')];
+    if (!champs.length) return;
+    const pastille = cas.querySelector('.as-gain');
+    let fini = 0;
+    champs.forEach((champ, rang) => {
+      const nb = champ.querySelector('.as-nb');
+      const vers = parseInt(champ.dataset.vers, 10);
+      const depuis = champ.dataset.depuis ? parseInt(champ.dataset.depuis, 10) : 0;
+      const arrivee = nb.textContent;        // « 21 € », espace insécable comprise
+      const duree = 650, attente = rang * 480;
+      const ecrire = (v) => { nb.textContent = v + '\u00A0\u20AC'; };
+      ecrire(depuis);
+      setTimeout(() => requestAnimationFrame((t0) => {
+        const pas = (t) => {
+          const k = Math.min(1, (t - t0) / duree);
+          if (k < 1) {
+            ecrire(Math.round(depuis + (vers - depuis) * (1 - Math.pow(1 - k, 3))));
+            requestAnimationFrame(pas);
+          } else {
+            nb.textContent = arrivee;
+            if (++fini === champs.length && pastille) pastille.classList.add('is-pop');
+          }
+        };
+        requestAnimationFrame(pas);
+      }), attente);
+      // ⚠ LE FILET. Les minuteries tournent quand `requestAnimationFrame` ne
+      //   tourne pas. Sans lui, un rendu suspendu laisse un montant
+      //   intermédiaire affiché — vu le 26/11 sur la page regroupement, où
+      //   « 459 € » est resté à la place de 723. Sur un montant d'assurance,
+      //   ce serait un chiffre faux.
+      setTimeout(() => {
+        if (nb.textContent === arrivee) return;
+        nb.textContent = arrivee;
+        if (pastille) pastille.classList.add('is-pop');
+      }, attente + duree + 400);
+    });
+  };
+
   // ---------- Le chemin de la frise se dessine ----------
   const tracerChemin = (svg) => {
     const trace = svg.querySelector('path');
@@ -8407,7 +8494,13 @@
 
   // ---------- Arrivées au défilement ----------
   const risers = document.querySelectorAll('.rise');
-  const revealAll = () => risers.forEach(el => el.classList.add('is-in'));
+  // ⚠ LE FILET DE RÉVÉLATION POSE AUSSI LES ÉTATS FINAUX. Sans cela, un
+  //   onglet laissé en arrière-plan afficherait les deux montants mais
+  //   garderait la pastille à `scale(0)`, donc invisible.
+  const revealAll = () => {
+    risers.forEach(el => el.classList.add('is-in'));
+    document.querySelectorAll('.as-gain').forEach(p => p.classList.add('is-pop'));
+  };
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('reveal');
     const io = new IntersectionObserver((entries, obs) => {
@@ -8416,6 +8509,8 @@
         const siblings = [...entry.target.parentElement.children].filter(el => el.classList.contains('rise'));
         entry.target.style.transitionDelay = Math.min(siblings.indexOf(entry.target), 6) * 70 + 'ms';
         entry.target.classList.add('is-in');
+        // le cas chiffré de l'assurance compte ses montants
+        if (entry.target.classList.contains('as-cas')) animerAssurance(entry.target);
         // les frises dessinent leur chemin en arrivant. On ne le trace pas
         // quand le chemin est masqué (colonne étroite) : il n'y a rien à voir.
         // ⚠ DEUX PAGES ONT UNE FRISE, avec leur propre préfixe : regroupement

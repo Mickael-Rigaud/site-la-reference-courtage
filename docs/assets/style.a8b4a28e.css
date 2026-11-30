@@ -1997,6 +1997,37 @@
      `margin-bottom: -1px` évite le liseré d'un pixel que laisse parfois
      l'arrondi du rendu, comme sur `.hero-scene` et `.rgp-scene`. */
   .as-scene { position: relative; line-height: 0; margin: clamp(26px, 3.4vw, 44px) 0 -1px; }
+
+  /* ---- la scène vit : les barques tanguent, le phare balaie, l'eau frissonne.
+     ⚠ PUREMENT DÉCORATIF, et c'est voulu : aucune de ces animations ne porte
+     une information. Elles se coupent toutes sous `prefers-reduced-motion`,
+     et la scène au repos est exactement celle d'avant. Les amplitudes sont
+     volontairement faibles — un tangage de 1,2° se remarque sans distraire de
+     ce qui est écrit au-dessus. */
+  @keyframes as-tangue {
+    0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+    50%      { transform: translateY(-3px) rotate(1.2deg); }
+  }
+  @keyframes as-phare {
+    0%, 62%, 100% { opacity: .18; }
+    72%           { opacity: .95; }
+    84%           { opacity: .3; }
+  }
+  @keyframes as-frissonne {
+    0%, 100% { opacity: .22; transform: translateX(0); }
+    50%      { opacity: .5;  transform: translateX(9px); }
+  }
+  .as-barque { transform-box: fill-box; transform-origin: 50% 90%; }
+  .as-b1 { animation: as-tangue 5.4s ease-in-out infinite; }
+  .as-b2 { animation: as-tangue 6.3s ease-in-out infinite .7s; }
+  .as-b3 { animation: as-tangue 4.9s ease-in-out infinite 1.4s; }
+  .as-b4 { animation: as-tangue 6.8s ease-in-out infinite .3s; }
+  .as-b5 { animation: as-tangue 5.8s ease-in-out infinite 1.9s; }
+  .as-faisceau { animation: as-phare 4.6s ease-in-out infinite; }
+  .as-vagues { animation: as-frissonne 7.2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .as-barque, .as-faisceau, .as-vagues { animation: none; }
+  }
   .as-scene svg { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) { .as-scene svg { height: 190px; object-fit: cover; } }
 
@@ -2041,6 +2072,17 @@
   .as-apres .as-chiffre b { color: var(--c); }
   .as-chiffre small {
     font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 1px;
+  }
+  /* ⚠ LA PASTILLE TOMBE À LA FIN DU COMPTE, pas à l'arrivée de l'encadré :
+     la baisse s'annonce une fois les deux montants affichés, sinon elle
+     commente un chiffre qui n'est pas encore là. */
+  :root.reveal .as-gain { transform: rotate(-4deg) scale(0); opacity: 0; }
+  :root.reveal .as-gain.is-pop {
+    transform: rotate(-4deg) scale(1); opacity: 1;
+    transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .25s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root.reveal .as-gain { transform: rotate(-4deg); opacity: 1; }
   }
   .as-gain {
     margin-left: auto; flex: none; padding: 7px 14px; border-radius: 999px;
