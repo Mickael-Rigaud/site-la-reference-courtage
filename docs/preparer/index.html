@@ -111,6 +111,7 @@
        Les lignes ci-dessous sont écrites au caractère près comme là-bas :
        c'est ce qui rend la comparaison possible. */
     var AIGUILLAGE = [
+      ['rejoindre', ''],
       ['professionnel', '/simulateur-pro/?prepa=1'],
       ['regroupement', '/simulateur-regroupement/?prepa=1'],
     ];
@@ -121,6 +122,21 @@
       if (projetBas.indexOf(AIGUILLAGE[i][0]) >= 0) { voie = AIGUILLAGE[i]; break; }
     }
     var cible = voie ? voie[1] : AIGUILLAGE_DEFAUT;
+
+    /* ⚠ UNE DESTINATION VIDE N'EST PAS UN ÉCHEC (30/11/2026).
+       « Rejoindre l'équipe » n'ouvre aucun simulateur : il n'y a rien à
+       préparer. On le DIT, au lieu de retomber sur `repli()`, dont le titre
+       (« Nous n'avons pas retrouvé vos réponses ») serait faux et inquiétant
+       alors que tout va bien. Et surtout au lieu de rediriger vers le
+       questionnaire d'achat, qui ne le concerne pas. */
+    if (!cible) {
+      var r0 = document.getElementById('rond');
+      if (r0) r0.style.display = 'none';
+      document.getElementById('titre').textContent = 'Votre rendez-vous est bien enregistré';
+      document.getElementById('mot').textContent = 'Il n’y a rien d’autre à préparer : '
+        + 'Mickael vous appelle à l’horaire convenu.';
+      return;
+    }
 
     /* `replace` et non `href` : le jeton ne reste pas dans l'historique, et le
        bouton « retour » ne ramène pas sur cette page de passage. */

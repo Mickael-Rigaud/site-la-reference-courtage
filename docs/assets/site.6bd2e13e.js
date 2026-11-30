@@ -846,23 +846,40 @@
        mauvaise étiquette sans qu’aucune erreur ne le signale — ici, au
        pire, on retombe sur le mot neutre « Montant ».
        ⚠ L’ORDRE DE CETTE LISTE COMPTE : le premier motif qui reconnaît le
-       projet gagne. « Construction / VEFA » doit être vu avant le motif des
-       achats, sans quoi un terrain à bâtir s’annoncerait comme un prix de
-       bien déjà construit. */
+       projet gagne. Aucun des cinq libellés actuels n’en satisfait deux à la
+       fois, mais la règle reste : un libellé reformulé demain pourrait le
+       faire, et c’est le premier motif qui trancherait.
+       ⚠ DEUX MOTIFS SONT PARTIS AVEC LES LIBELLÉS (30/11/2026) :
+       « Renégociation de prêt » et « Construction / VEFA » ne figurent plus
+       dans la liste des projets. Les laisser ici aurait été du code que rien
+       ne peut plus atteindre — et un commentaire qui l’explique est publié
+       tel quel dans le source de la page. */
     const MONTANT_SELON_PROJET = [
+      [/rejoindre/i,               null,                  null],
       [/regroupement/i,            null,                  null],
       [/assurance/i,               'Capital assuré',      '250 000 €'],
-      [/négociation|negociation/i,  'Capital restant dû',  '180 000 €'],
-      [/construction|vefa/i,       'Budget total du projet', '320 000 €'],
       [/professionnel/i,           'Montant recherché',    '120 000 €'],
-      [/achat|locatif|résidence|residence/i, 'Prix du bien', '250 000 €'],
+      [/achat|immobilier/i,        'Prix du bien',        '250 000 €'],
     ];
+    /* ⚠ LE PROJET N'EST PLUS UN CHAMP, C'EST UN GROUPE DE BOUTONS
+       (30/11/2026). La valeur vit donc ici, dans `projetChoisi`, et plus dans
+       un `.value`. Trois endroits la lisent : cette fonction, l'envoi du
+       formulaire et l'aiguillage vers le simulateur. */
     const projetEl = document.getElementById('r-projet');
+    const tuilesProjet = Array.from(projetEl.querySelectorAll('.rdv-projet'));
+    let projetChoisi = '';
+    projetEl.addEventListener('click', (ev) => {
+      const tuile = ev.target.closest('.rdv-projet');
+      if (!tuile) return;
+      projetChoisi = tuile.dataset.projet || '';
+      tuilesProjet.forEach((t) => t.setAttribute('aria-pressed', t === tuile ? 'true' : 'false'));
+      montantSelonProjet();
+    });
     const ligneMontant = document.getElementById('r-ligne-montant');
     const etiquetteMontant = document.querySelector('#r-champ-montant label');
 
     function montantSelonProjet() {
-      const choix = projetEl.value || '';
+      const choix = projetChoisi;
       const regle = choix ? MONTANT_SELON_PROJET.find((r) => r[0].test(choix)) : null;
       /* Pas encore de projet choisi, ou un projet qui n’appelle pas de
          montant : dans les deux cas le champ n’a rien à demander. */
@@ -887,8 +904,7 @@
       /* Hors du parcours au clavier tant qu’il est masqué. */
       montantEl.disabled = sansMontant;
     }
-    projetEl.addEventListener('change', montantSelonProjet);
-    montantSelonProjet();   /* et au chargement, si le navigateur a restauré un choix */
+    montantSelonProjet();   /* au chargement : aucune tuile choisie, donc pas de montant */
 
     modesEl.addEventListener('click', e => {
       const b = e.target.closest('.rdv-mode');
@@ -912,7 +928,7 @@
       const nom = document.getElementById('r-nom').value.trim();
       const tel = document.getElementById('r-tel').value.trim();
       const email = document.getElementById('r-email').value.trim();
-      const projet = document.getElementById('r-projet').value;
+      const projet = projetChoisi;
       const montant = document.getElementById('r-montant').value.trim();
       const ville = document.getElementById('r-ville').value.trim();
       const mot = document.getElementById('r-mot').value.trim();
@@ -929,7 +945,13 @@
          seulement remplacé un projet faux par un projet vide — et le
          visiteur serait reparti vers le simulateur d’achat par défaut,
          quel que soit son besoin. */
-      if (!projet) { statusEl.textContent = 'Merci de choisir votre projet.'; projetEl.focus(); return; }
+      /* `projetEl` est un `<div>` : c'est la première tuile qu'on met sous
+         le doigt du clavier, pas le groupe. */
+      if (!projet) {
+        statusEl.textContent = 'Merci de choisir votre projet.';
+        if (tuilesProjet[0]) tuilesProjet[0].focus();
+        return;
+      }
       if (!consentementDonne(form)) { statusEl.textContent = MSG_RGPD; return; }
 
       const bouton = form.querySelector('button[type="submit"]');
@@ -1038,6 +1060,7 @@
          de générer le site si elles divergent, parce qu'un commentaire
          comme celui-ci n'a jamais empêché personne. */
       const AIGUILLAGE = [
+        ['rejoindre', ''],
         ['professionnel', '/simulateur-pro/?prepa=1'],
         ['regroupement', '/simulateur-regroupement/?prepa=1'],
       ];
@@ -1046,7 +1069,14 @@
       const voie = AIGUILLAGE.find((v) => projetBas.indexOf(v[0]) >= 0);
       const cibleSimulateur = voie ? voie[1] : AIGUILLAGE_DEFAUT;
 
-      if (prepa) {
+      /* ⚠ UNE DESTINATION VIDE EST UNE VRAIE DESTINATION (30/11/2026).
+         « Rejoindre l’équipe » n’est pas un dossier : il n’y a rien à
+         simuler. On ne montre pas l’encadré et on ne redirige pas — le
+         candidat reste sur sa confirmation de rendez-vous. Le repli par
+         défaut l’aurait envoyé sur un questionnaire d’achat immobilier. */
+      if (prepa && !cibleSimulateur) prepa.style.display = 'none';
+
+      if (prepa && cibleSimulateur) {
         prepa.href = cibleSimulateur;
         /* ⚠ L'ENCADRÉ ANNONCE CE QUI VA S'OUVRIR. « Avis de faisabilité »
            est le mot du simulateur d'achat ; les deux autres rendent
@@ -1083,7 +1113,7 @@
          est bloquée (navigateur restrictif, lien ouvert autrement), l'encadré
          est toujours là et reste cliquable. On ne remplace pas un chemin sûr
          par un chemin unique. */
-      setTimeout(() => { location.href = cibleSimulateur; }, 900);
+      if (cibleSimulateur) setTimeout(() => { location.href = cibleSimulateur; }, 900);
     });
 
     document.getElementById('rdv-again').addEventListener('click', () => {

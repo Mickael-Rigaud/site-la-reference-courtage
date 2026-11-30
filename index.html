@@ -3685,6 +3685,57 @@
   }
   .rdv-mode[aria-pressed="true"] .m-time { color: var(--sea-ink); }
 
+  /* ===== LES CINQ PROJETS (30/11/2026) =====
+     Même grammaire que `.rdv-mode` juste au-dessus : même fond, même
+     épaisseur de trait, même état choisi. Une seule différence, et elle est
+     volontaire : la tuile de projet glisse vers la DROITE au survol là où
+     celle du mode se soulève. Cinq lignes empilées qui se soulèveraient
+     chacune à son tour donneraient une colonne qui tressaute ; le glissement
+     latéral se lit comme un curseur qui descend la liste.
+     ⚠ LE SURVOL EST SOUS `@media (hover: hover)` : au doigt, `:hover` reste
+     collé sur la dernière tuile touchée après le clic, et deux lignes
+     paraissent choisies. */
+  .rdv-projets { display: grid; gap: 7px; }
+  .rdv-projet {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 13px;
+    background: var(--ground-3);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    transition: border-color .2s, transform .2s cubic-bezier(.2,.8,.2,1),
+                box-shadow .2s, background .2s;
+  }
+  /* Les icônes sont à l'orange de la charte, pas à l'azur (30/11/2026,
+     Mickael : « mets les icônes de votre projet en orange »). Le cadre, lui,
+     reste azur comme les autres tuiles du formulaire : c'est l'icône qui
+     distingue la ligne, pas la boîte. */
+  .rdv-projet .p-ico { color: var(--accent); display: flex; flex-shrink: 0;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .rdv-projet .p-nom { font-weight: 650; font-size: 14px; color: var(--ink); line-height: 1.25; }
+  .rdv-projet[aria-pressed="true"] {
+    border-color: var(--sea);
+    background: var(--sea-soft);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--sea) 16%, transparent);
+  }
+  .rdv-projet[aria-pressed="true"] .p-ico { transform: scale(1.1); }
+  /* ⚠ 46 PX AU DOIGT, PAS 42. Sur téléphone la tuile EST la commande : en
+     dessous de 44 px, on vise entre deux lignes et on en choisit une autre.
+     Le reste du formulaire garde ses marges. */
+  @media (max-width: 760px) { .rdv-projet { padding: 12px 13px; } }
+  @media (hover: hover) {
+    .rdv-projet:hover { transform: translateX(3px);
+      border-color: color-mix(in oklab, var(--sea) 45%, transparent); }
+    .rdv-projet:hover .p-ico { transform: scale(1.12); }
+    .rdv-projet[aria-pressed="true"]:hover .p-ico { transform: scale(1.18); }
+  }
+  /* Le libellé du groupe n'est pas un `<label>` : un `<div>` ne se laisse pas
+     étiqueter. Il en garde l'apparence exacte. */
+  .form-pseudo-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
+  .rdv-form .form-pseudo-label { font-size: 11.5px; letter-spacing: 0.05em; }
+
   /* bandeau des jours */
   .rdv-week {
     display: flex;
@@ -8088,7 +8139,7 @@
               <input type="email" id="r-email" autocomplete="email" placeholder="camille.martin@exemple.fr">
             </div>
             <div class="form-field">
-              <label for="r-projet">Votre projet</label>
+              <span class="form-pseudo-label" id="r-projet-label">Votre projet</span>
               <!-- ⚠ AUCUN PROJET PRÉ-COCHÉ (25/11/2026, Mickael : « en
                    pré-rempli je ne veux pas qu’il y ait achat de résidence
                    principale dans "votre projet" »). La liste s’ouvrait sur
@@ -8096,22 +8147,33 @@
                    pas étaient enregistrés comme tels, et la fiche portait un
                    projet que personne n’avait déclaré. Une donnée fausse est pire
                    qu’une donnée absente : elle ne se voit pas.
-                   ⚠ DONC LE CHOIX DEVIENT OBLIGATOIRE, vérifié à l’envoi. Sans
+                   ⚠ DONC LE CHOIX RESTE OBLIGATOIRE, vérifié à l’envoi. Sans
                    ça on troquerait seulement le faux contre le vide — et c’est
                    ce choix qui décide de l’étiquette du montant ET du simulateur
-                   proposé ensuite. Un clic, rien à taper : le coût est nul. -->
-              <select id="r-projet">
-                <option value="" selected disabled>Choisissez votre projet</option>
-                <option>Achat résidence principale</option>
-                <option>Achat résidence secondaire</option>
-                <option>Investissement locatif</option>
-                <option>Construction / VEFA</option>
-                <option>Renégociation de prêt</option>
-                <option>Regroupement de crédits</option>
-                <option>Assurance emprunteur</option>
-                <option>Financement professionnel</option>
-                <option>Autre projet</option>
-              </select>
+                   proposé ensuite. Un clic, rien à taper : le coût est nul.
+                   ⚠ CINQ CHOIX, PLUS NEUF (30/11/2026). Les quatre nuances
+                   d’achat n’en font plus qu’une : le simulateur reposera la
+                   question, c’est son métier, et le formulaire cesse de
+                   demander une précision qu’il ne sait pas exploiter.
+                   ⚠ ET « REJOINDRE L’ÉQUIPE » EST LÀ POUR UNE RAISON PRÉCISE :
+                   le même jour, la page « Nous rejoindre » a remplacé son
+                   formulaire de candidature par un bouton qui mène ici. Sans
+                   cette ligne, un courtier candidat devrait cocher un projet
+                   qui n’est pas le sien. Elle n’ouvre aucun simulateur et ne
+                   demande aucun montant.
+                   ⚠ DES BOUTONS, PAS UN SELECT : même modèle que les tuiles
+                   « En visio / Par téléphone » de l’étape 1 (`role="group"` +
+                   `aria-pressed`), pour ne pas faire vivre deux façons de
+                   choisir dans le même formulaire. Pas de select caché à
+                   côté : deux sources pour une seule valeur finissent par
+                   diverger, et un champ masqué reste atteignable au clavier. -->
+              <div class="rdv-projets" id="r-projet" role="group" aria-labelledby="r-projet-label">
+                <button type="button" class="rdv-projet" data-projet="Achat immobilier" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 10.4 12 3.3l8.8 7.1"/><path d="M5.2 9.2V20.7h13.6V9.2"/><path d="M9.6 20.7v-5.6h4.8v5.6"/></svg></span><span class="p-nom">Achat immobilier</span></button>
+                <button type="button" class="rdv-projet" data-projet="Assurance emprunteur" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 5.3 6.1v5.4c0 4.2 2.8 8 6.7 9.3 3.9-1.3 6.7-5.1 6.7-9.3V6.1L12 3.2z"/><polyline points="9.1 12.1 11.2 14.2 15.1 10.2"/></svg></span><span class="p-nom">Assurance emprunteur</span></button>
+                <button type="button" class="rdv-projet" data-projet="Regroupement de crédits" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.3 5.5h3.4c2.8 0 2.8 6.5 5.6 6.5"/><path d="M3.3 18.5h3.4c2.8 0 2.8-6.5 5.6-6.5"/><line x1="12.3" y1="12" x2="19.8" y2="12"/><polyline points="17 9.2 19.8 12 17 14.8"/></svg></span><span class="p-nom">Regroupement de crédits</span></button>
+                <button type="button" class="rdv-projet" data-projet="Prêt professionnel" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7.4" width="17.6" height="12.9" rx="2.1"/><path d="M9.1 7.4V5.9a1.9 1.9 0 0 1 1.9-1.9h2a1.9 1.9 0 0 1 1.9 1.9v1.5"/><line x1="3.2" y1="12.9" x2="20.8" y2="12.9"/></svg></span><span class="p-nom">Prêt professionnel</span></button>
+                <button type="button" class="rdv-projet" data-projet="Rejoindre l’équipe" aria-pressed="false"><span class="p-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 20.4v-1.9a3.8 3.8 0 0 0-3.8-3.8H7.4a3.8 3.8 0 0 0-3.8 3.8v1.9"/><circle cx="9.2" cy="7.4" r="3.1"/><path d="M20.4 20.4v-1.9a3.8 3.8 0 0 0-2.9-3.7"/><path d="M15.6 4.4a3.8 3.8 0 0 1 0 5.9"/></svg></span><span class="p-nom">Rejoindre l’équipe</span></button>
+              </div>
             </div>
             <!-- ⚠ LE PROJET SE DEMANDE AVANT LE MONTANT (25/11/2026,
                  Mickael : « je trouve ça bizarre de demander le montant
@@ -10063,23 +10125,40 @@
        mauvaise étiquette sans qu’aucune erreur ne le signale — ici, au
        pire, on retombe sur le mot neutre « Montant ».
        ⚠ L’ORDRE DE CETTE LISTE COMPTE : le premier motif qui reconnaît le
-       projet gagne. « Construction / VEFA » doit être vu avant le motif des
-       achats, sans quoi un terrain à bâtir s’annoncerait comme un prix de
-       bien déjà construit. */
+       projet gagne. Aucun des cinq libellés actuels n’en satisfait deux à la
+       fois, mais la règle reste : un libellé reformulé demain pourrait le
+       faire, et c’est le premier motif qui trancherait.
+       ⚠ DEUX MOTIFS SONT PARTIS AVEC LES LIBELLÉS (30/11/2026) :
+       « Renégociation de prêt » et « Construction / VEFA » ne figurent plus
+       dans la liste des projets. Les laisser ici aurait été du code que rien
+       ne peut plus atteindre — et un commentaire qui l’explique est publié
+       tel quel dans le source de la page. */
     const MONTANT_SELON_PROJET = [
+      [/rejoindre/i,               null,                  null],
       [/regroupement/i,            null,                  null],
       [/assurance/i,               'Capital assuré',      '250 000 €'],
-      [/négociation|negociation/i,  'Capital restant dû',  '180 000 €'],
-      [/construction|vefa/i,       'Budget total du projet', '320 000 €'],
       [/professionnel/i,           'Montant recherché',    '120 000 €'],
-      [/achat|locatif|résidence|residence/i, 'Prix du bien', '250 000 €'],
+      [/achat|immobilier/i,        'Prix du bien',        '250 000 €'],
     ];
+    /* ⚠ LE PROJET N'EST PLUS UN CHAMP, C'EST UN GROUPE DE BOUTONS
+       (30/11/2026). La valeur vit donc ici, dans `projetChoisi`, et plus dans
+       un `.value`. Trois endroits la lisent : cette fonction, l'envoi du
+       formulaire et l'aiguillage vers le simulateur. */
     const projetEl = document.getElementById('r-projet');
+    const tuilesProjet = Array.from(projetEl.querySelectorAll('.rdv-projet'));
+    let projetChoisi = '';
+    projetEl.addEventListener('click', (ev) => {
+      const tuile = ev.target.closest('.rdv-projet');
+      if (!tuile) return;
+      projetChoisi = tuile.dataset.projet || '';
+      tuilesProjet.forEach((t) => t.setAttribute('aria-pressed', t === tuile ? 'true' : 'false'));
+      montantSelonProjet();
+    });
     const ligneMontant = document.getElementById('r-ligne-montant');
     const etiquetteMontant = document.querySelector('#r-champ-montant label');
 
     function montantSelonProjet() {
-      const choix = projetEl.value || '';
+      const choix = projetChoisi;
       const regle = choix ? MONTANT_SELON_PROJET.find((r) => r[0].test(choix)) : null;
       /* Pas encore de projet choisi, ou un projet qui n’appelle pas de
          montant : dans les deux cas le champ n’a rien à demander. */
@@ -10104,8 +10183,7 @@
       /* Hors du parcours au clavier tant qu’il est masqué. */
       montantEl.disabled = sansMontant;
     }
-    projetEl.addEventListener('change', montantSelonProjet);
-    montantSelonProjet();   /* et au chargement, si le navigateur a restauré un choix */
+    montantSelonProjet();   /* au chargement : aucune tuile choisie, donc pas de montant */
 
     modesEl.addEventListener('click', e => {
       const b = e.target.closest('.rdv-mode');
@@ -10129,7 +10207,7 @@
       const nom = document.getElementById('r-nom').value.trim();
       const tel = document.getElementById('r-tel').value.trim();
       const email = document.getElementById('r-email').value.trim();
-      const projet = document.getElementById('r-projet').value;
+      const projet = projetChoisi;
       const montant = document.getElementById('r-montant').value.trim();
       const ville = document.getElementById('r-ville').value.trim();
       const mot = document.getElementById('r-mot').value.trim();
@@ -10146,7 +10224,13 @@
          seulement remplacé un projet faux par un projet vide — et le
          visiteur serait reparti vers le simulateur d’achat par défaut,
          quel que soit son besoin. */
-      if (!projet) { statusEl.textContent = 'Merci de choisir votre projet.'; projetEl.focus(); return; }
+      /* `projetEl` est un `<div>` : c'est la première tuile qu'on met sous
+         le doigt du clavier, pas le groupe. */
+      if (!projet) {
+        statusEl.textContent = 'Merci de choisir votre projet.';
+        if (tuilesProjet[0]) tuilesProjet[0].focus();
+        return;
+      }
       if (!consentementDonne(form)) { statusEl.textContent = MSG_RGPD; return; }
 
       const bouton = form.querySelector('button[type="submit"]');
@@ -10255,6 +10339,7 @@
          de générer le site si elles divergent, parce qu'un commentaire
          comme celui-ci n'a jamais empêché personne. */
       const AIGUILLAGE = [
+        ['rejoindre', ''],
         ['professionnel', '/simulateur-pro/?prepa=1'],
         ['regroupement', '/simulateur-regroupement/?prepa=1'],
       ];
@@ -10263,7 +10348,14 @@
       const voie = AIGUILLAGE.find((v) => projetBas.indexOf(v[0]) >= 0);
       const cibleSimulateur = voie ? voie[1] : AIGUILLAGE_DEFAUT;
 
-      if (prepa) {
+      /* ⚠ UNE DESTINATION VIDE EST UNE VRAIE DESTINATION (30/11/2026).
+         « Rejoindre l’équipe » n’est pas un dossier : il n’y a rien à
+         simuler. On ne montre pas l’encadré et on ne redirige pas — le
+         candidat reste sur sa confirmation de rendez-vous. Le repli par
+         défaut l’aurait envoyé sur un questionnaire d’achat immobilier. */
+      if (prepa && !cibleSimulateur) prepa.style.display = 'none';
+
+      if (prepa && cibleSimulateur) {
         prepa.href = cibleSimulateur;
         /* ⚠ L'ENCADRÉ ANNONCE CE QUI VA S'OUVRIR. « Avis de faisabilité »
            est le mot du simulateur d'achat ; les deux autres rendent
@@ -10300,7 +10392,7 @@
          est bloquée (navigateur restrictif, lien ouvert autrement), l'encadré
          est toujours là et reste cliquable. On ne remplace pas un chemin sûr
          par un chemin unique. */
-      setTimeout(() => { location.href = cibleSimulateur; }, 900);
+      if (cibleSimulateur) setTimeout(() => { location.href = cibleSimulateur; }, 900);
     });
 
     document.getElementById('rdv-again').addEventListener('click', () => {

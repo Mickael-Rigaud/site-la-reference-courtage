@@ -3679,6 +3679,57 @@
   }
   .rdv-mode[aria-pressed="true"] .m-time { color: var(--sea-ink); }
 
+  /* ===== LES CINQ PROJETS (30/11/2026) =====
+     Même grammaire que `.rdv-mode` juste au-dessus : même fond, même
+     épaisseur de trait, même état choisi. Une seule différence, et elle est
+     volontaire : la tuile de projet glisse vers la DROITE au survol là où
+     celle du mode se soulève. Cinq lignes empilées qui se soulèveraient
+     chacune à son tour donneraient une colonne qui tressaute ; le glissement
+     latéral se lit comme un curseur qui descend la liste.
+     ⚠ LE SURVOL EST SOUS `@media (hover: hover)` : au doigt, `:hover` reste
+     collé sur la dernière tuile touchée après le clic, et deux lignes
+     paraissent choisies. */
+  .rdv-projets { display: grid; gap: 7px; }
+  .rdv-projet {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 13px;
+    background: var(--ground-3);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    transition: border-color .2s, transform .2s cubic-bezier(.2,.8,.2,1),
+                box-shadow .2s, background .2s;
+  }
+  /* Les icônes sont à l'orange de la charte, pas à l'azur (30/11/2026,
+     Mickael : « mets les icônes de votre projet en orange »). Le cadre, lui,
+     reste azur comme les autres tuiles du formulaire : c'est l'icône qui
+     distingue la ligne, pas la boîte. */
+  .rdv-projet .p-ico { color: var(--accent); display: flex; flex-shrink: 0;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .rdv-projet .p-nom { font-weight: 650; font-size: 14px; color: var(--ink); line-height: 1.25; }
+  .rdv-projet[aria-pressed="true"] {
+    border-color: var(--sea);
+    background: var(--sea-soft);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--sea) 16%, transparent);
+  }
+  .rdv-projet[aria-pressed="true"] .p-ico { transform: scale(1.1); }
+  /* ⚠ 46 PX AU DOIGT, PAS 42. Sur téléphone la tuile EST la commande : en
+     dessous de 44 px, on vise entre deux lignes et on en choisit une autre.
+     Le reste du formulaire garde ses marges. */
+  @media (max-width: 760px) { .rdv-projet { padding: 12px 13px; } }
+  @media (hover: hover) {
+    .rdv-projet:hover { transform: translateX(3px);
+      border-color: color-mix(in oklab, var(--sea) 45%, transparent); }
+    .rdv-projet:hover .p-ico { transform: scale(1.12); }
+    .rdv-projet[aria-pressed="true"]:hover .p-ico { transform: scale(1.18); }
+  }
+  /* Le libellé du groupe n'est pas un `<label>` : un `<div>` ne se laisse pas
+     étiqueter. Il en garde l'apparence exacte. */
+  .form-pseudo-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
+  .rdv-form .form-pseudo-label { font-size: 11.5px; letter-spacing: 0.05em; }
+
   /* bandeau des jours */
   .rdv-week {
     display: flex;

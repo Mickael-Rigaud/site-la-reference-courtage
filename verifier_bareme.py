@@ -303,7 +303,12 @@ def _controler_aiguillage_simulateurs(racine, source, ecarts):
         if not bloc:
             ecarts.append('la table `AIGUILLAGE` est introuvable dans %s' % quoi)
             return None
-        couples = re.findall(r"\[\s*'([^']+)'\s*,\s*'([^']+)'\s*\]", bloc.group(1))
+        # ⚠ `[^']*` POUR L'ADRESSE, PAS `[^']+`. Avec `+`, le couple
+        #   `['rejoindre', '']` — la destination vide, celle qui n'ouvre aucun
+        #   simulateur — n'était tout simplement PAS LU. Les deux fichiers
+        #   paraissaient alors d'accord même après qu'on l'ait retiré de l'un
+        #   des deux : le contrôle se taisait sur la seule chose qu'il garde.
+        couples = re.findall(r"\[\s*'([^']+)'\s*,\s*'([^']*)'\s*\]", bloc.group(1))
         if not couples:
             ecarts.append('la table `AIGUILLAGE` de %s ne porte aucun couple '
                           '(mot, adresse)' % quoi)
@@ -333,6 +338,12 @@ def _controler_aiguillage_simulateurs(racine, source, ecarts):
     #   fait retrouver le dossier du rendez-vous côté CRM ; sans lui, un
     #   second dossier s'ouvre à côté, en silence.
     for mot, url in a[0] + [('(défaut)', a[1])]:
+        # ⚠ UNE ADRESSE VIDE EST UNE VRAIE DESTINATION : « Rejoindre l'équipe »
+        #   n'ouvre aucun simulateur. Elle n'a donc pas à porter `?prepa=1`.
+        #   C'est le défaut, lui, qui ne peut jamais être vide : tout le monde
+        #   doit aboutir quelque part.
+        if url == '' and mot != '(défaut)':
+            continue
         if '?prepa=1' not in url:
             ecarts.append("l'aiguillage « %s » mène à %s, sans `?prepa=1` : "
                           "l'étude ouvrirait un second dossier au lieu de "
@@ -344,14 +355,28 @@ def _controler_aiguillage_simulateurs(racine, source, ecarts):
     #   se déclencherait plus jamais — sans erreur, sans trace, et tout le monde
     #   repartirait sur le simulateur d'achat. On exige donc qu'au moins un choix
     #   de la liste mène à chaque destination.
-    liste = re.search(r'<select id="r-projet">(.*?)</select>', source, re.S)
-    if not liste:
+    # ⚠ LA LISTE N'EST PLUS UN `<select>` (30/11/2026) : ce sont cinq boutons
+    #   `.rdv-projet`, et le libellé vit dans `data-projet`. Un motif resté sur
+    #   `<option>` n'aurait rien trouvé et aurait accusé la page au lieu de la
+    #   vérifier.
+    #   ⚠ ET ON NE BORNE PAS SUR LE PREMIER `</div>` : il suffirait qu'une
+    #   tuile reçoive un `<div>` interne pour que la lecture s'arrête au
+    #   milieu et n'y voie plus qu'un seul projet — sans erreur. On vérifie
+    #   que le groupe existe, puis on lit les libellés dans TOUT le fichier,
+    #   en exigeant qu'il y en ait autant que de tuiles : un `data-projet`
+    #   posé ailleurs serait alors signalé, au lieu de passer inaperçu.
+    if '<div class="rdv-projets" id="r-projet"' not in source:
         ecarts.append("la liste des projets (`#r-projet`) est introuvable dans "
                       "index.html : impossible de vérifier que chaque simulateur "
                       "reste joignable")
     else:
-        choix = [re.sub(r'<[^>]+>', '', c).strip().lower()
-                 for c in re.findall(r'<option[^>]*>(.*?)</option>', liste.group(1))]
+        libelles = re.findall(r'data-projet="([^"]*)"', source)
+        tuiles = source.count('class="rdv-projet"')
+        if len(libelles) != tuiles:
+            ecarts.append("%d tuiles de projet mais %d attributs `data-projet` : "
+                          "l'un d'eux est posé hors de la liste, ou une tuile n'en "
+                          "porte pas" % (tuiles, len(libelles)))
+        choix = [c.strip().lower() for c in libelles]
         for mot, url in a[0]:
             if not any(mot in c for c in choix):
                 ecarts.append(
