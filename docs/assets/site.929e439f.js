@@ -458,15 +458,30 @@
     const PROD = 60000, TAUX = [0.05, 0.04, 0.02, 0.01, 0.005], PCT = ['5 %', '4 %', '2 %', '1 %', '0,5 %'];
     const detail = (k) => ANS[k].map((nb, i) => nb * PROD * TAUX[i]);
     ANS.forEach((_, k) => { const s = detail(k).reduce((x, y) => x + y, 0) + ANS[k][0] * PROD * 0.01; if (Math.round(s) !== TOT[k]) console.error('Nous rejoindre : le détail de l’année ' + (k + 1) + ' ne retombe pas sur le total publié'); });
-    const org = $('nr-org'); let totPrec = 0, minuterie = null;
+    const org = $('nr-org'); let totPrec = 0, minuterie = null, anPrec = -1;
+    // ⚠ LENT EXPRÈS (30/11/2026, Élodie : « on voit les chiffres défiler mais
+    // on ne comprend pas de quoi il s'agit ») : une phrase raconte l'année,
+    // les nouveaux niveaux s'allument, et chaque année reste 3,6 s à l'écran.
+    const DUREE = 3600;
+    const RECIT = [
+      'Vous faites venir votre premier filleul et vous l’accompagnez.',
+      'Deux filleuls directs, qui accompagnent chacun un courtier : votre niveau 2 démarre.',
+      'Trois filleuls directs, quatre courtiers au niveau 2, et déjà trois au niveau 3.',
+      'Votre organisation descend jusqu’au niveau 4 : 18 courtiers.',
+      'Cinq niveaux et 27 courtiers dans votre organisation.',
+    ];
+    const recit = $('nr-recit');
     const montrer = (k) => {
+      recit.classList.add('change');
+      setTimeout(() => { recit.innerHTML = '<b>Année ' + (k + 1) + '</b> ' + RECIT[k]; recit.classList.remove('change'); }, reduit ? 0 : 250);
       document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.classList.toggle('on', +b.dataset.an === k));
       const d = detail(k);
       let html = '';
       for (let i = 0; i < 5; i++) {
         const nb = ANS[k][i] || 0;
-        html += '<div class="nr-rang' + (nb ? '' : ' vide') + '"><span>Niveau ' + (i + 1) + '<small>' + PCT[i] + '</small></span><div class="nr-points">'
-          + (nb ? Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (i * .1 + j * .03).toFixed(2) + 's"></i>').join('') : '<em>pas encore</em>')
+        const neuf = nb && anPrec >= 0 && anPrec < k && !ANS[anPrec][i];
+        html += '<div class="nr-rang' + (nb ? '' : ' vide') + (neuf ? ' neuf' : '') + '"><span>Niveau ' + (i + 1) + '<small>' + PCT[i] + '</small></span><div class="nr-points">'
+          + (nb ? Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (.3 + i * .35 + j * .07).toFixed(2) + 's"></i>').join('') : '<em>pas encore</em>')
           + '</div><b>' + (nb ? fmt.format(d[i]) + ' €' : '—') + '</b></div>';
       }
       html += '<div class="nr-rang parrain"><span>Parrainage<small>1 % des filleuls venus par vous</small></span><div class="nr-points"></div><b>'
@@ -474,15 +489,17 @@
       org.innerHTML = html;
       const c = ANS[k].reduce((x, y) => x + y, 0);
       $('nr-tot-l').textContent = 'par an en année ' + (k + 1) + ' · ' + c + ' courtier' + (c > 1 ? 's' : '') + ' dans votre organisation';
-      compte($('nr-tot'), totPrec, TOT[k], 600, ' €'); totPrec = TOT[k];
+      compte($('nr-tot'), totPrec, TOT[k], 1600, ' €'); totPrec = TOT[k]; anPrec = k;
     };
+    racine.style.setProperty('--duree', DUREE + 'ms');
     const jouer = () => {
-      clearInterval(minuterie); totPrec = 0; montrer(0);
+      clearInterval(minuterie); totPrec = 0; anPrec = -1;
       if (reduit) { montrer(4); return; }
+      racine.classList.add('joue'); montrer(0);
       let k = 0;
-      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); return; } montrer(k); }, 1100);
+      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); racine.classList.remove('joue'); return; } montrer(k); }, DUREE);
     };
-    document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.addEventListener('click', () => { clearInterval(minuterie); montrer(+b.dataset.an); }));
+    document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.addEventListener('click', () => { clearInterval(minuterie); racine.classList.remove('joue'); montrer(+b.dataset.an); }));
     $('nr-play').addEventListener('click', jouer);
     montrer(4);
     calc();

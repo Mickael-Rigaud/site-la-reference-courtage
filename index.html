@@ -4722,7 +4722,48 @@
   .nr-source { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) { .nr-etoile, .nr-lien, .nr-n, .nr-etq, .nr-vous .nr-halo, .nr-points i, .nr-tape i { animation: none; } }
-  .nr-candidater { padding-block: clamp(48px, 6vw, 80px) 0; scroll-margin-top: 90px; }
+  /* --- la phrase de l'année, dans le lecteur --- */
+  .nr-recit { margin: 0; min-height: 3em; font-size: 15.5px; line-height: 1.45; color: #fff; transition: opacity .35s; }
+  .nr-recit b { display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: var(--accent); font-size: 13px; vertical-align: 1px; }
+  .nr-recit.change { opacity: 0; }
+  .nr-rang.neuf { animation: nr-neuf 1.6s ease both; }
+  @keyframes nr-neuf { 0%, 100% { background: rgba(255,255,255,.05); } 25% { background: rgba(255,164,61,.32); } }
+  .nr-annees button { position: relative; overflow: hidden; }
+  .nr-lecteur.joue .nr-annees button.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #fff; transform-origin: left; animation: nr-duree var(--duree, 3s) linear both; }
+  @keyframes nr-duree { from { transform: scaleX(0); } }
+  /* --- comment ça se passe : la frise --- */
+  .nr-etapes-s { padding-block: clamp(56px, 7vw, 96px) 0; scroll-margin-top: 90px; }
+  .nr-etapes { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; position: relative; }
+  .nr-etapes::before, .nr-etapes::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 25px; height: 3px; border-radius: 3px; background: var(--line-strong); }
+  .nr-etapes::after { background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; transition: transform 2s cubic-bezier(.6,0,.3,1) .3s; }
+  .nr-etapes li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; transition: opacity .6s calc(.3s + var(--i) * .5s), transform .6s calc(.3s + var(--i) * .5s); }
+  .nr-et-n { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--display); font-weight: 700; font-size: 21px; box-shadow: 0 0 0 6px var(--ground); transition: transform .5s cubic-bezier(.3,1.6,.5,1) calc(.3s + var(--i) * .5s); }
+  .nr-et-n::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
+  .nr-etapes.vu .nr-et-n::after { animation: nr-onde 3.2s ease-out calc(2.6s + var(--i) * .8s) infinite; }
+  @keyframes nr-onde { 0% { transform: scale(1); opacity: .7; } 40%, 100% { transform: scale(1.7); opacity: 0; } }
+  .nr-et-carte { flex: 1; width: 100%; border-radius: 20px; padding: 22px 20px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 8px; transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .nr-et-carte:hover { transform: translateY(-5px); border-color: var(--accent-2); box-shadow: 0 18px 36px -22px rgba(11,35,51,.4); }
+  .nr-et-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .nr-et-carte:hover .nr-et-ic { transform: rotate(-8deg) scale(1.1); }
+  .nr-et-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .nr-et-carte h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--ink); }
+  .nr-et-carte p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  :root.reveal .nr-etapes:not(.vu)::after { transform: scaleX(0); }
+  :root.reveal .nr-etapes:not(.vu) li { opacity: 0; transform: translateY(22px); }
+  :root.reveal .nr-etapes:not(.vu) .nr-et-n { transform: scale(.3); }
+  .nr-cta { margin-top: 30px; border-radius: 22px; padding: 24px 28px; background: radial-gradient(ellipse at 85% 0%, #24597A, #15384E 60%); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+  .nr-cta b { font-family: var(--display); font-size: 22px; }
+  .nr-cta p { margin: 4px 0 0; color: rgba(255,255,255,.75); font-size: 15px; }
+  @media (max-width: 860px) {
+    .nr-etapes { grid-template-columns: 1fr; gap: 18px; }
+    .nr-etapes::before, .nr-etapes::after { left: 25px; right: auto; top: 26px; bottom: 26px; width: 3px; height: auto; }
+    .nr-etapes::after { background: linear-gradient(180deg, var(--accent), var(--accent-2)); transform-origin: top; }
+    :root.reveal .nr-etapes:not(.vu)::after { transform: scaleY(0); }
+    .nr-etapes li { flex-direction: row; align-items: flex-start; text-align: left; }
+    .nr-et-n { flex: none; }
+    .nr-et-carte { align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .nr-etapes .nr-et-n::after, .nr-rang.neuf, .nr-lecteur.joue .nr-annees button.on::after { animation: none; } }
   .nr-renvoi { padding-block: 24px clamp(56px, 7vw, 90px); }
 </style>
 
@@ -8154,10 +8195,10 @@
       <h1>Ne soyez plus courtier <em>tout seul</em>.</h1>
       <p>Courtier confirmé ou en reconversion, rejoignez La Référence Courtage et le réseau Pretto Galaxie : un mentor à vos côtés dès votre premier dossier, plus de 100 banques, et une rémunération qui grandit avec les courtiers que vous accompagnez.</p>
       <ul class="nr-trois"><li><b>1 mentor</b>dès le 1er dossier</li><li><b>5 niveaux</b>de rémunération</li><li><b>0&nbsp;€</b>de droit d’entrée</li></ul>
-      <div class="hero-actions"><a class="btn btn-primary" href="#candidater">Candidater <span class="arrow">→</span></a><button class="btn btn-ghost" data-nav="rdv">Échanger 30 min avec Mickael</button></div>
+      <div class="hero-actions"><button class="btn btn-primary" data-nav="rdv">Prendre rendez-vous avec Mickael <span class="arrow">→</span></button><a class="btn btn-ghost" href="#candidater">Comment ça se passe</a></div>
     </div>
-    <svg class="nr-ciel" viewBox="0 0 760 540" role="img" aria-label="Vous au centre, vos filleuls, leurs filleuls, puis le niveau suivant : la rémunération remonte vers vous">
-  <circle cx="463" cy="476" r="1" class="nr-etoile" style="--d:2.03s"/><circle cx="601" cy="194" r="0.7" class="nr-etoile" style="--d:3.22s"/><circle cx="487" cy="190" r="0.7" class="nr-etoile" style="--d:1.79s"/><circle cx="145" cy="92" r="1.3" class="nr-etoile" style="--d:3.24s"/><circle cx="710" cy="42" r="1.3" class="nr-etoile" style="--d:3.93s"/><circle cx="463" cy="161" r="1.3" class="nr-etoile" style="--d:0.06s"/><circle cx="541" cy="64" r="0.7" class="nr-etoile" style="--d:0.14s"/><circle cx="247" cy="30" r="1" class="nr-etoile" style="--d:1.31s"/><circle cx="605" cy="200" r="1.3" class="nr-etoile" style="--d:0.93s"/><circle cx="301" cy="511" r="0.7" class="nr-etoile" style="--d:2.65s"/><circle cx="468" cy="284" r="1" class="nr-etoile" style="--d:3.99s"/><circle cx="85" cy="260" r="1" class="nr-etoile" style="--d:3.03s"/><circle cx="525" cy="295" r="0.7" class="nr-etoile" style="--d:0.28s"/><circle cx="110" cy="410" r="0.7" class="nr-etoile" style="--d:3.39s"/><circle cx="395" cy="68" r="0.7" class="nr-etoile" style="--d:3.39s"/><circle cx="0" cy="218" r="0.7" class="nr-etoile" style="--d:3.71s"/><circle cx="53" cy="481" r="1" class="nr-etoile" style="--d:3.92s"/><circle cx="406" cy="429" r="0.7" class="nr-etoile" style="--d:2.26s"/><circle cx="203" cy="276" r="1" class="nr-etoile" style="--d:0.35s"/><circle cx="340" cy="15" r="1" class="nr-etoile" style="--d:3.03s"/><circle cx="120" cy="137" r="0.7" class="nr-etoile" style="--d:2.83s"/><circle cx="11" cy="61" r="1" class="nr-etoile" style="--d:3.19s"/><circle cx="181" cy="192" r="1" class="nr-etoile" style="--d:2.04s"/><circle cx="749" cy="134" r="1" class="nr-etoile" style="--d:2.57s"/><circle cx="119" cy="404" r="1" class="nr-etoile" style="--d:3.96s"/><circle cx="0" cy="276" r="1.3" class="nr-etoile" style="--d:1.22s"/><circle cx="20" cy="215" r="0.7" class="nr-etoile" style="--d:1.58s"/><circle cx="616" cy="102" r="0.7" class="nr-etoile" style="--d:3.96s"/><circle cx="218" cy="452" r="1" class="nr-etoile" style="--d:0.04s"/><circle cx="624" cy="336" r="1" class="nr-etoile" style="--d:1.54s"/><circle cx="76" cy="92" r="0.7" class="nr-etoile" style="--d:2.33s"/><circle cx="248" cy="15" r="1.3" class="nr-etoile" style="--d:1.47s"/><circle cx="637" cy="464" r="0.7" class="nr-etoile" style="--d:3.84s"/><circle cx="495" cy="138" r="1" class="nr-etoile" style="--d:0.73s"/><circle cx="157" cy="318" r="0.7" class="nr-etoile" style="--d:3.27s"/><circle cx="255" cy="194" r="0.7" class="nr-etoile" style="--d:2.96s"/><circle cx="567" cy="201" r="1.3" class="nr-etoile" style="--d:3.80s"/><circle cx="494" cy="80" r="1" class="nr-etoile" style="--d:0.19s"/><circle cx="111" cy="39" r="1.3" class="nr-etoile" style="--d:3.85s"/><circle cx="244" cy="401" r="1" class="nr-etoile" style="--d:1.68s"/><circle cx="610" cy="502" r="1" class="nr-etoile" style="--d:2.08s"/><circle cx="737" cy="70" r="0.7" class="nr-etoile" style="--d:0.91s"/><circle cx="572" cy="75" r="1" class="nr-etoile" style="--d:0.85s"/><circle cx="208" cy="16" r="0.7" class="nr-etoile" style="--d:1.08s"/><circle cx="456" cy="255" r="0.7" class="nr-etoile" style="--d:0.19s"/><circle cx="288" cy="377" r="1.3" class="nr-etoile" style="--d:2.29s"/><circle cx="134" cy="94" r="1" class="nr-etoile" style="--d:0.55s"/><circle cx="461" cy="338" r="1.3" class="nr-etoile" style="--d:2.93s"/><circle cx="534" cy="143" r="1.3" class="nr-etoile" style="--d:0.14s"/><circle cx="18" cy="486" r="1" class="nr-etoile" style="--d:2.80s"/><circle cx="34" cy="21" r="1.3" class="nr-etoile" style="--d:2.54s"/><circle cx="493" cy="68" r="1.3" class="nr-etoile" style="--d:1.24s"/><circle cx="139" cy="74" r="0.7" class="nr-etoile" style="--d:1.81s"/><circle cx="376" cy="45" r="1.3" class="nr-etoile" style="--d:2.95s"/><circle cx="132" cy="349" r="1" class="nr-etoile" style="--d:0.34s"/><circle cx="484" cy="79" r="1" class="nr-etoile" style="--d:3.78s"/><circle cx="30" cy="511" r="1.3" class="nr-etoile" style="--d:0.06s"/><circle cx="678" cy="391" r="1" class="nr-etoile" style="--d:2.33s"/><circle cx="623" cy="73" r="0.7" class="nr-etoile" style="--d:0.36s"/><circle cx="118" cy="263" r="1" class="nr-etoile" style="--d:2.91s"/><circle cx="397" cy="468" r="1" class="nr-etoile" style="--d:1.85s"/><circle cx="554" cy="85" r="1.3" class="nr-etoile" style="--d:3.00s"/><circle cx="30" cy="317" r="1.3" class="nr-etoile" style="--d:0.35s"/><circle cx="22" cy="235" r="1.3" class="nr-etoile" style="--d:0.45s"/><circle cx="629" cy="497" r="1" class="nr-etoile" style="--d:3.59s"/><circle cx="376" cy="308" r="0.7" class="nr-etoile" style="--d:2.71s"/><circle cx="207" cy="530" r="0.7" class="nr-etoile" style="--d:3.02s"/><circle cx="350" cy="452" r="1" class="nr-etoile" style="--d:3.57s"/><circle cx="334" cy="414" r="1.3" class="nr-etoile" style="--d:1.00s"/><circle cx="649" cy="441" r="0.7" class="nr-etoile" style="--d:3.52s"/><circle cx="393" cy="224" r="1.3" class="nr-etoile" style="--d:3.68s"/><circle cx="214" cy="139" r="0.7" class="nr-etoile" style="--d:1.99s"/><circle cx="41" cy="65" r="1" class="nr-etoile" style="--d:3.29s"/><circle cx="115" cy="461" r="1" class="nr-etoile" style="--d:1.10s"/><circle cx="219" cy="423" r="1" class="nr-etoile" style="--d:2.50s"/><circle cx="505" cy="322" r="1.3" class="nr-etoile" style="--d:3.36s"/><circle cx="639" cy="463" r="1" class="nr-etoile" style="--d:0.30s"/><circle cx="32" cy="284" r="1.3" class="nr-etoile" style="--d:0.17s"/><circle cx="725" cy="287" r="1.3" class="nr-etoile" style="--d:1.42s"/><circle cx="664" cy="19" r="1.3" class="nr-etoile" style="--d:0.54s"/><line x1="380.0" y1="270.0" x2="380.0" y2="173.2" class="nr-lien l1" style="--d:0.20s"/><line x1="380.0" y1="270.0" x2="482.2" y2="318.4" class="nr-lien l1" style="--d:0.32s"/><line x1="380.0" y1="270.0" x2="277.8" y2="318.4" class="nr-lien l1" style="--d:0.44s"/><line x1="380.0" y1="173.2" x2="295.4" y2="114.2" class="nr-lien l2" style="--d:1.00s"/><line x1="380.0" y1="173.2" x2="464.6" y2="114.2" class="nr-lien l2" style="--d:1.08s"/><line x1="482.2" y1="318.4" x2="586.9" y2="287.8" class="nr-lien l2" style="--d:1.16s"/><line x1="482.2" y1="318.4" x2="502.3" y2="408.0" class="nr-lien l2" style="--d:1.24s"/><line x1="277.8" y1="318.4" x2="257.7" y2="408.0" class="nr-lien l2" style="--d:1.32s"/><line x1="277.8" y1="318.4" x2="173.1" y2="287.8" class="nr-lien l2" style="--d:1.40s"/><line x1="295.4" y1="114.2" x2="212.5" y2="73.9" class="nr-lien l3" style="--d:1.80s"/><line x1="295.4" y1="114.2" x2="314.3" y2="36.7" class="nr-lien l3" style="--d:1.85s"/><line x1="464.6" y1="114.2" x2="445.7" y2="36.7" class="nr-lien l3" style="--d:1.90s"/><line x1="464.6" y1="114.2" x2="547.5" y2="73.9" class="nr-lien l3" style="--d:1.95s"/><line x1="586.9" y1="287.8" x2="670.9" y2="249.1" class="nr-lien l3" style="--d:2.00s"/><line x1="586.9" y1="287.8" x2="659.2" y2="340.0" class="nr-lien l3" style="--d:2.05s"/><line x1="502.3" y1="408.0" x2="593.6" y2="433.3" class="nr-lien l3" style="--d:2.10s"/><line x1="502.3" y1="408.0" x2="503.4" y2="487.0" class="nr-lien l3" style="--d:2.15s"/><line x1="257.7" y1="408.0" x2="256.6" y2="487.0" class="nr-lien l3" style="--d:2.20s"/><line x1="257.7" y1="408.0" x2="166.4" y2="433.3" class="nr-lien l3" style="--d:2.25s"/><line x1="173.1" y1="287.8" x2="100.8" y2="340.0" class="nr-lien l3" style="--d:2.30s"/><line x1="173.1" y1="287.8" x2="89.1" y2="249.1" class="nr-lien l3" style="--d:2.35s"/><circle cx="380.0" cy="173.2" r="17" class="nr-n n1" style="--d:0.45s"/><circle cx="482.2" cy="318.4" r="17" class="nr-n n1" style="--d:0.57s"/><circle cx="277.8" cy="318.4" r="17" class="nr-n n1" style="--d:0.69s"/><circle cx="295.4" cy="114.2" r="11" class="nr-n n2" style="--d:1.25s"/><circle cx="464.6" cy="114.2" r="11" class="nr-n n2" style="--d:1.33s"/><circle cx="586.9" cy="287.8" r="11" class="nr-n n2" style="--d:1.41s"/><circle cx="502.3" cy="408.0" r="11" class="nr-n n2" style="--d:1.49s"/><circle cx="257.7" cy="408.0" r="11" class="nr-n n2" style="--d:1.57s"/><circle cx="173.1" cy="287.8" r="11" class="nr-n n2" style="--d:1.65s"/><circle cx="212.5" cy="73.9" r="6.5" class="nr-n n3" style="--d:2.05s"/><circle cx="314.3" cy="36.7" r="6.5" class="nr-n n3" style="--d:2.10s"/><circle cx="445.7" cy="36.7" r="6.5" class="nr-n n3" style="--d:2.15s"/><circle cx="547.5" cy="73.9" r="6.5" class="nr-n n3" style="--d:2.20s"/><circle cx="670.9" cy="249.1" r="6.5" class="nr-n n3" style="--d:2.25s"/><circle cx="659.2" cy="340.0" r="6.5" class="nr-n n3" style="--d:2.30s"/><circle cx="593.6" cy="433.3" r="6.5" class="nr-n n3" style="--d:2.35s"/><circle cx="503.4" cy="487.0" r="6.5" class="nr-n n3" style="--d:2.40s"/><circle cx="256.6" cy="487.0" r="6.5" class="nr-n n3" style="--d:2.45s"/><circle cx="166.4" cy="433.3" r="6.5" class="nr-n n3" style="--d:2.50s"/><circle cx="100.8" cy="340.0" r="6.5" class="nr-n n3" style="--d:2.55s"/><circle cx="89.1" cy="249.1" r="6.5" class="nr-n n3" style="--d:2.60s"/><text x="278" y="352" class="nr-etq" style="--d:0.9s">Filleuls · 5 %</text><text x="258" y="436" class="nr-etq" style="--d:1.7s">Sous-filleuls · 4 %</text><text x="166" y="455" class="nr-etq" style="--d:2.5s">Niveau 3 · 2 %</text><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="3.20s" repeatCount="indefinite" path="M212.5,73.9 L295.4,114.2 L380.0,173.2 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="3.20s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="3.75s" repeatCount="indefinite" path="M445.7,36.7 L464.6,114.2 L380.0,173.2 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="3.75s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="4.30s" repeatCount="indefinite" path="M670.9,249.1 L586.9,287.8 L482.2,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="4.30s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="4.85s" repeatCount="indefinite" path="M593.6,433.3 L502.3,408.0 L482.2,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="4.85s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="5.40s" repeatCount="indefinite" path="M256.6,487.0 L257.7,408.0 L277.8,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="5.40s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="5.95s" repeatCount="indefinite" path="M100.8,340.0 L173.1,287.8 L277.8,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="5.95s" repeatCount="indefinite"/></circle>
+    <svg class="nr-ciel" viewBox="0 0 760 540" role="img" aria-label="Vous au centre, le niveau 1 (5 %), le niveau 2 (4 %) puis le niveau 3 (2 %) : la rémunération remonte vers vous">
+  <circle cx="463" cy="476" r="1" class="nr-etoile" style="--d:2.03s"/><circle cx="601" cy="194" r="0.7" class="nr-etoile" style="--d:3.22s"/><circle cx="487" cy="190" r="0.7" class="nr-etoile" style="--d:1.79s"/><circle cx="145" cy="92" r="1.3" class="nr-etoile" style="--d:3.24s"/><circle cx="710" cy="42" r="1.3" class="nr-etoile" style="--d:3.93s"/><circle cx="463" cy="161" r="1.3" class="nr-etoile" style="--d:0.06s"/><circle cx="541" cy="64" r="0.7" class="nr-etoile" style="--d:0.14s"/><circle cx="247" cy="30" r="1" class="nr-etoile" style="--d:1.31s"/><circle cx="605" cy="200" r="1.3" class="nr-etoile" style="--d:0.93s"/><circle cx="301" cy="511" r="0.7" class="nr-etoile" style="--d:2.65s"/><circle cx="468" cy="284" r="1" class="nr-etoile" style="--d:3.99s"/><circle cx="85" cy="260" r="1" class="nr-etoile" style="--d:3.03s"/><circle cx="525" cy="295" r="0.7" class="nr-etoile" style="--d:0.28s"/><circle cx="110" cy="410" r="0.7" class="nr-etoile" style="--d:3.39s"/><circle cx="395" cy="68" r="0.7" class="nr-etoile" style="--d:3.39s"/><circle cx="0" cy="218" r="0.7" class="nr-etoile" style="--d:3.71s"/><circle cx="53" cy="481" r="1" class="nr-etoile" style="--d:3.92s"/><circle cx="406" cy="429" r="0.7" class="nr-etoile" style="--d:2.26s"/><circle cx="203" cy="276" r="1" class="nr-etoile" style="--d:0.35s"/><circle cx="340" cy="15" r="1" class="nr-etoile" style="--d:3.03s"/><circle cx="120" cy="137" r="0.7" class="nr-etoile" style="--d:2.83s"/><circle cx="11" cy="61" r="1" class="nr-etoile" style="--d:3.19s"/><circle cx="181" cy="192" r="1" class="nr-etoile" style="--d:2.04s"/><circle cx="749" cy="134" r="1" class="nr-etoile" style="--d:2.57s"/><circle cx="119" cy="404" r="1" class="nr-etoile" style="--d:3.96s"/><circle cx="0" cy="276" r="1.3" class="nr-etoile" style="--d:1.22s"/><circle cx="20" cy="215" r="0.7" class="nr-etoile" style="--d:1.58s"/><circle cx="616" cy="102" r="0.7" class="nr-etoile" style="--d:3.96s"/><circle cx="218" cy="452" r="1" class="nr-etoile" style="--d:0.04s"/><circle cx="624" cy="336" r="1" class="nr-etoile" style="--d:1.54s"/><circle cx="76" cy="92" r="0.7" class="nr-etoile" style="--d:2.33s"/><circle cx="248" cy="15" r="1.3" class="nr-etoile" style="--d:1.47s"/><circle cx="637" cy="464" r="0.7" class="nr-etoile" style="--d:3.84s"/><circle cx="495" cy="138" r="1" class="nr-etoile" style="--d:0.73s"/><circle cx="157" cy="318" r="0.7" class="nr-etoile" style="--d:3.27s"/><circle cx="255" cy="194" r="0.7" class="nr-etoile" style="--d:2.96s"/><circle cx="567" cy="201" r="1.3" class="nr-etoile" style="--d:3.80s"/><circle cx="494" cy="80" r="1" class="nr-etoile" style="--d:0.19s"/><circle cx="111" cy="39" r="1.3" class="nr-etoile" style="--d:3.85s"/><circle cx="244" cy="401" r="1" class="nr-etoile" style="--d:1.68s"/><circle cx="610" cy="502" r="1" class="nr-etoile" style="--d:2.08s"/><circle cx="737" cy="70" r="0.7" class="nr-etoile" style="--d:0.91s"/><circle cx="572" cy="75" r="1" class="nr-etoile" style="--d:0.85s"/><circle cx="208" cy="16" r="0.7" class="nr-etoile" style="--d:1.08s"/><circle cx="456" cy="255" r="0.7" class="nr-etoile" style="--d:0.19s"/><circle cx="288" cy="377" r="1.3" class="nr-etoile" style="--d:2.29s"/><circle cx="134" cy="94" r="1" class="nr-etoile" style="--d:0.55s"/><circle cx="461" cy="338" r="1.3" class="nr-etoile" style="--d:2.93s"/><circle cx="534" cy="143" r="1.3" class="nr-etoile" style="--d:0.14s"/><circle cx="18" cy="486" r="1" class="nr-etoile" style="--d:2.80s"/><circle cx="34" cy="21" r="1.3" class="nr-etoile" style="--d:2.54s"/><circle cx="493" cy="68" r="1.3" class="nr-etoile" style="--d:1.24s"/><circle cx="139" cy="74" r="0.7" class="nr-etoile" style="--d:1.81s"/><circle cx="376" cy="45" r="1.3" class="nr-etoile" style="--d:2.95s"/><circle cx="132" cy="349" r="1" class="nr-etoile" style="--d:0.34s"/><circle cx="484" cy="79" r="1" class="nr-etoile" style="--d:3.78s"/><circle cx="30" cy="511" r="1.3" class="nr-etoile" style="--d:0.06s"/><circle cx="678" cy="391" r="1" class="nr-etoile" style="--d:2.33s"/><circle cx="623" cy="73" r="0.7" class="nr-etoile" style="--d:0.36s"/><circle cx="118" cy="263" r="1" class="nr-etoile" style="--d:2.91s"/><circle cx="397" cy="468" r="1" class="nr-etoile" style="--d:1.85s"/><circle cx="554" cy="85" r="1.3" class="nr-etoile" style="--d:3.00s"/><circle cx="30" cy="317" r="1.3" class="nr-etoile" style="--d:0.35s"/><circle cx="22" cy="235" r="1.3" class="nr-etoile" style="--d:0.45s"/><circle cx="629" cy="497" r="1" class="nr-etoile" style="--d:3.59s"/><circle cx="376" cy="308" r="0.7" class="nr-etoile" style="--d:2.71s"/><circle cx="207" cy="530" r="0.7" class="nr-etoile" style="--d:3.02s"/><circle cx="350" cy="452" r="1" class="nr-etoile" style="--d:3.57s"/><circle cx="334" cy="414" r="1.3" class="nr-etoile" style="--d:1.00s"/><circle cx="649" cy="441" r="0.7" class="nr-etoile" style="--d:3.52s"/><circle cx="393" cy="224" r="1.3" class="nr-etoile" style="--d:3.68s"/><circle cx="214" cy="139" r="0.7" class="nr-etoile" style="--d:1.99s"/><circle cx="41" cy="65" r="1" class="nr-etoile" style="--d:3.29s"/><circle cx="115" cy="461" r="1" class="nr-etoile" style="--d:1.10s"/><circle cx="219" cy="423" r="1" class="nr-etoile" style="--d:2.50s"/><circle cx="505" cy="322" r="1.3" class="nr-etoile" style="--d:3.36s"/><circle cx="639" cy="463" r="1" class="nr-etoile" style="--d:0.30s"/><circle cx="32" cy="284" r="1.3" class="nr-etoile" style="--d:0.17s"/><circle cx="725" cy="287" r="1.3" class="nr-etoile" style="--d:1.42s"/><circle cx="664" cy="19" r="1.3" class="nr-etoile" style="--d:0.54s"/><line x1="380.0" y1="270.0" x2="380.0" y2="173.2" class="nr-lien l1" style="--d:0.20s"/><line x1="380.0" y1="270.0" x2="482.2" y2="318.4" class="nr-lien l1" style="--d:0.32s"/><line x1="380.0" y1="270.0" x2="277.8" y2="318.4" class="nr-lien l1" style="--d:0.44s"/><line x1="380.0" y1="173.2" x2="295.4" y2="114.2" class="nr-lien l2" style="--d:1.00s"/><line x1="380.0" y1="173.2" x2="464.6" y2="114.2" class="nr-lien l2" style="--d:1.08s"/><line x1="482.2" y1="318.4" x2="586.9" y2="287.8" class="nr-lien l2" style="--d:1.16s"/><line x1="482.2" y1="318.4" x2="502.3" y2="408.0" class="nr-lien l2" style="--d:1.24s"/><line x1="277.8" y1="318.4" x2="257.7" y2="408.0" class="nr-lien l2" style="--d:1.32s"/><line x1="277.8" y1="318.4" x2="173.1" y2="287.8" class="nr-lien l2" style="--d:1.40s"/><line x1="295.4" y1="114.2" x2="212.5" y2="73.9" class="nr-lien l3" style="--d:1.80s"/><line x1="295.4" y1="114.2" x2="314.3" y2="36.7" class="nr-lien l3" style="--d:1.85s"/><line x1="464.6" y1="114.2" x2="445.7" y2="36.7" class="nr-lien l3" style="--d:1.90s"/><line x1="464.6" y1="114.2" x2="547.5" y2="73.9" class="nr-lien l3" style="--d:1.95s"/><line x1="586.9" y1="287.8" x2="670.9" y2="249.1" class="nr-lien l3" style="--d:2.00s"/><line x1="586.9" y1="287.8" x2="659.2" y2="340.0" class="nr-lien l3" style="--d:2.05s"/><line x1="502.3" y1="408.0" x2="593.6" y2="433.3" class="nr-lien l3" style="--d:2.10s"/><line x1="502.3" y1="408.0" x2="503.4" y2="487.0" class="nr-lien l3" style="--d:2.15s"/><line x1="257.7" y1="408.0" x2="256.6" y2="487.0" class="nr-lien l3" style="--d:2.20s"/><line x1="257.7" y1="408.0" x2="166.4" y2="433.3" class="nr-lien l3" style="--d:2.25s"/><line x1="173.1" y1="287.8" x2="100.8" y2="340.0" class="nr-lien l3" style="--d:2.30s"/><line x1="173.1" y1="287.8" x2="89.1" y2="249.1" class="nr-lien l3" style="--d:2.35s"/><circle cx="380.0" cy="173.2" r="17" class="nr-n n1" style="--d:0.45s"/><circle cx="482.2" cy="318.4" r="17" class="nr-n n1" style="--d:0.57s"/><circle cx="277.8" cy="318.4" r="17" class="nr-n n1" style="--d:0.69s"/><circle cx="295.4" cy="114.2" r="11" class="nr-n n2" style="--d:1.25s"/><circle cx="464.6" cy="114.2" r="11" class="nr-n n2" style="--d:1.33s"/><circle cx="586.9" cy="287.8" r="11" class="nr-n n2" style="--d:1.41s"/><circle cx="502.3" cy="408.0" r="11" class="nr-n n2" style="--d:1.49s"/><circle cx="257.7" cy="408.0" r="11" class="nr-n n2" style="--d:1.57s"/><circle cx="173.1" cy="287.8" r="11" class="nr-n n2" style="--d:1.65s"/><circle cx="212.5" cy="73.9" r="6.5" class="nr-n n3" style="--d:2.05s"/><circle cx="314.3" cy="36.7" r="6.5" class="nr-n n3" style="--d:2.10s"/><circle cx="445.7" cy="36.7" r="6.5" class="nr-n n3" style="--d:2.15s"/><circle cx="547.5" cy="73.9" r="6.5" class="nr-n n3" style="--d:2.20s"/><circle cx="670.9" cy="249.1" r="6.5" class="nr-n n3" style="--d:2.25s"/><circle cx="659.2" cy="340.0" r="6.5" class="nr-n n3" style="--d:2.30s"/><circle cx="593.6" cy="433.3" r="6.5" class="nr-n n3" style="--d:2.35s"/><circle cx="503.4" cy="487.0" r="6.5" class="nr-n n3" style="--d:2.40s"/><circle cx="256.6" cy="487.0" r="6.5" class="nr-n n3" style="--d:2.45s"/><circle cx="166.4" cy="433.3" r="6.5" class="nr-n n3" style="--d:2.50s"/><circle cx="100.8" cy="340.0" r="6.5" class="nr-n n3" style="--d:2.55s"/><circle cx="89.1" cy="249.1" r="6.5" class="nr-n n3" style="--d:2.60s"/><text x="278" y="352" class="nr-etq" style="--d:0.9s">Niveau 1 · 5 %</text><text x="258" y="436" class="nr-etq" style="--d:1.7s">Niveau 2 · 4 %</text><text x="166" y="455" class="nr-etq" style="--d:2.5s">Niveau 3 · 2 %</text><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="3.20s" repeatCount="indefinite" path="M212.5,73.9 L295.4,114.2 L380.0,173.2 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="3.20s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="3.75s" repeatCount="indefinite" path="M445.7,36.7 L464.6,114.2 L380.0,173.2 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="3.75s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="4.30s" repeatCount="indefinite" path="M670.9,249.1 L586.9,287.8 L482.2,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="4.30s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="4.85s" repeatCount="indefinite" path="M593.6,433.3 L502.3,408.0 L482.2,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="4.85s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="5.40s" repeatCount="indefinite" path="M256.6,487.0 L257.7,408.0 L277.8,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="5.40s" repeatCount="indefinite"/></circle><circle r="3.6" class="nr-flux"><animateMotion dur="2.6s" begin="5.95s" repeatCount="indefinite" path="M100.8,340.0 L173.1,287.8 L277.8,318.4 L380,270"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="5.95s" repeatCount="indefinite"/></circle>
   <g class="nr-vous"><circle cx="380" cy="270" r="38" class="nr-halo"/><circle cx="380" cy="270" r="38"/><text x="380" y="276">Vous</text></g>
 </svg>
   </div>
@@ -8192,7 +8233,8 @@
           <button type="button" data-an="0" class="on">Année 1</button><button type="button" data-an="1">Année 2</button><button type="button" data-an="2">Année 3</button><button type="button" data-an="3">Année 4</button><button type="button" data-an="4">Année 5</button>
           <button type="button" class="nr-play" id="nr-play" aria-label="Rejouer les cinq années">▶</button>
         </div>
-        <div class="nr-org" id="nr-org" aria-live="polite"></div>
+        <p class="nr-recit" id="nr-recit" aria-live="polite"><b>Année 5</b> Cinq niveaux et 27 courtiers dans votre organisation.</p>
+        <div class="nr-org" id="nr-org"></div>
         <div class="nr-total"><b id="nr-tot">3&nbsp;600&nbsp;€</b><span id="nr-tot-l">par an · 1 courtier dans votre organisation</span></div>
         <p class="nr-avert">Scénario publié par Pretto Galaxie, pas une promesse : tout dépend de la production de chacun, du rythme de développement et de l’implication du mentor. La rémunération collective est assurée les 12 premiers mois, puis suppose une production personnelle d’au moins 20&nbsp;000&nbsp;€&nbsp;HT par an.</p>
       </div>
@@ -8242,64 +8284,24 @@
   </div>
 </section>
 
-  <section class="wrap nr-candidater" id="candidater">
-    <header class="section-head">
+  <!-- ⚠ PLUS DE FORMULAIRE DE CANDIDATURE ICI (30/11/2026, Élodie : « enlève
+       le formulaire candidater, mets juste un bouton pour prendre rdv »).
+       La frise s'anime à l'arrivée (`.nr-vu` → `.vu`) et reste complète
+       sans script. L'ancre #candidater est gardée : le haut de page y mène. -->
+  <section class="nr-etapes-s" id="candidater">
+    <div class="wrap">
       <span class="eyebrow">Comment ça se passe</span>
-      <h2 class="section-title">Quatre étapes, sans engagement de votre part.</h2>
-    </header>
-    <div class="job-form-grid">
-      <ol class="job-etapes">
-          <li><span><b>Un premier échange</b>Trente minutes en visio pour comprendre votre activité, vos objectifs et voir si nos façons de travailler se rejoignent.</span></li>
-          <li><span><b>Une mise en situation</b>Nous regardons ensemble un dossier réel : c'est le meilleur moyen de mesurer concrètement ce que la collaboration change pour vous.</span></li>
-          <li><span><b>La proposition</b>Conditions de collaboration, accompagnement, calendrier : tout est écrit noir sur blanc avant que vous décidiez quoi que ce soit.</span></li>
-          <li><span><b>Le démarrage</b>Mise en place du cadre, ouverture de vos accès aux outils Pretto Galaxie et premiers dossiers accompagnés.</span></li>
+      <h2 class="nr-titre">Quatre étapes, <em>sans engagement de votre part</em>.</h2>
+      <ol class="nr-etapes nr-vu">
+      <li style="--i:0"><span class="nr-et-n">1</span><div class="nr-et-carte"><span class="nr-et-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h11v9h-11z"/><path d="m14.5 10.5 6-3v9l-6-3"/></svg></span><h3>Un premier échange</h3><p>Trente minutes en visio pour comprendre votre activité, vos objectifs et voir si nos façons de travailler se rejoignent.</p></div></li>
+      <li style="--i:1"><span class="nr-et-n">2</span><div class="nr-et-carte"><span class="nr-et-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg></span><h3>Une mise en situation</h3><p>Nous regardons ensemble un dossier réel : c’est le meilleur moyen de mesurer ce que la collaboration change pour vous.</p></div></li>
+      <li style="--i:2"><span class="nr-et-n">3</span><div class="nr-et-carte"><span class="nr-et-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M13.5 7.5l3 3M4 20h16"/></svg></span><h3>La proposition</h3><p>Conditions, accompagnement, calendrier : tout est écrit noir sur blanc avant que vous décidiez quoi que ce soit.</p></div></li>
+      <li style="--i:3"><span class="nr-et-n">4</span><div class="nr-et-carte"><span class="nr-et-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2 5 5.5 4.5 10l-2.5 2.5h-4L7.5 13C7 8.5 9 5 12 3z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9.5 15.5 7 19l3-.5M14.5 15.5 17 19l-3-.5"/></svg></span><h3>Le démarrage</h3><p>Ouverture de vos accès aux outils Pretto Galaxie et premiers dossiers montés avec Mickael.</p></div></li>
       </ol>
-
-      <form class="job-form" id="job-form" novalidate>
-        <h3 style="margin:0; font-family: var(--display); font-weight:600; font-size:18px; color: var(--ink)">Candidater</h3>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="j-prenom">Prénom</label>
-            <input type="text" id="j-prenom" autocomplete="given-name">
-          </div>
-          <div class="form-field">
-            <label for="j-nom">Nom</label>
-            <input type="text" id="j-nom" autocomplete="family-name">
-          </div>
-        </div>
-        <div class="form-field">
-          <label for="j-tel">Téléphone</label>
-          <input type="tel" id="j-tel" autocomplete="tel" placeholder="06 12 34 56 78">
-        </div>
-        <div class="form-field">
-          <label for="j-email">E-mail</label>
-          <input type="email" id="j-email" autocomplete="email" placeholder="vous@exemple.fr">
-        </div>
-        <div class="form-field">
-          <label for="j-profil">Votre situation</label>
-          <select id="j-profil">
-            <option>Courtier confirmé</option>
-            <option>Courtier en cours d'installation</option>
-            <option>En reconversion (banque, conseil…)</option>
-            <option>Autre</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="j-mot">Quelques mots sur vous</label>
-          <textarea id="j-mot" placeholder="Votre parcours, ce que vous cherchez, vos disponibilités…"></textarea>
-        </div>
-        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-          <label for="j-piege">Ne pas remplir</label>
-          <input type="text" id="j-piege" tabindex="-1" autocomplete="off">
-        </div>
-        <div class="form-consent" id="j-consent">
-          <input type="checkbox" id="j-rgpd" required>
-          <label for="j-rgpd">J’accepte que mes données soient utilisées pour traiter ma demande et me recontacter. Elles ne sont ni vendues ni cédées. <a href="#mentions" data-nav="mentions">En savoir plus et exercer mes droits</a>.</label>
-        </div>
-        <button type="submit" class="btn btn-primary">Envoyer ma candidature <span class="arrow">→</span></button>
-        <span class="job-status" id="job-status" role="status"></span>
-        <p class="job-note">Votre candidature reste confidentielle. Nous revenons vers vous sous 48 h ouvrées.</p>
-      </form>
+      <div class="nr-cta rise">
+        <div><b>On en parle&nbsp;?</b><p>La première étape, c’est trente minutes avec Mickael. Sans engagement.</p></div>
+        <button class="btn btn-primary" data-nav="rdv">Prendre rendez-vous avec Mickael <span class="arrow">→</span></button>
+      </div>
     </div>
   </section>
 
@@ -9627,15 +9629,30 @@
     const PROD = 60000, TAUX = [0.05, 0.04, 0.02, 0.01, 0.005], PCT = ['5 %', '4 %', '2 %', '1 %', '0,5 %'];
     const detail = (k) => ANS[k].map((nb, i) => nb * PROD * TAUX[i]);
     ANS.forEach((_, k) => { const s = detail(k).reduce((x, y) => x + y, 0) + ANS[k][0] * PROD * 0.01; if (Math.round(s) !== TOT[k]) console.error('Nous rejoindre : le détail de l’année ' + (k + 1) + ' ne retombe pas sur le total publié'); });
-    const org = $('nr-org'); let totPrec = 0, minuterie = null;
+    const org = $('nr-org'); let totPrec = 0, minuterie = null, anPrec = -1;
+    // ⚠ LENT EXPRÈS (30/11/2026, Élodie : « on voit les chiffres défiler mais
+    // on ne comprend pas de quoi il s'agit ») : une phrase raconte l'année,
+    // les nouveaux niveaux s'allument, et chaque année reste 3,6 s à l'écran.
+    const DUREE = 3600;
+    const RECIT = [
+      'Vous faites venir votre premier filleul et vous l’accompagnez.',
+      'Deux filleuls directs, qui accompagnent chacun un courtier : votre niveau 2 démarre.',
+      'Trois filleuls directs, quatre courtiers au niveau 2, et déjà trois au niveau 3.',
+      'Votre organisation descend jusqu’au niveau 4 : 18 courtiers.',
+      'Cinq niveaux et 27 courtiers dans votre organisation.',
+    ];
+    const recit = $('nr-recit');
     const montrer = (k) => {
+      recit.classList.add('change');
+      setTimeout(() => { recit.innerHTML = '<b>Année ' + (k + 1) + '</b> ' + RECIT[k]; recit.classList.remove('change'); }, reduit ? 0 : 250);
       document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.classList.toggle('on', +b.dataset.an === k));
       const d = detail(k);
       let html = '';
       for (let i = 0; i < 5; i++) {
         const nb = ANS[k][i] || 0;
-        html += '<div class="nr-rang' + (nb ? '' : ' vide') + '"><span>Niveau ' + (i + 1) + '<small>' + PCT[i] + '</small></span><div class="nr-points">'
-          + (nb ? Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (i * .1 + j * .03).toFixed(2) + 's"></i>').join('') : '<em>pas encore</em>')
+        const neuf = nb && anPrec >= 0 && anPrec < k && !ANS[anPrec][i];
+        html += '<div class="nr-rang' + (nb ? '' : ' vide') + (neuf ? ' neuf' : '') + '"><span>Niveau ' + (i + 1) + '<small>' + PCT[i] + '</small></span><div class="nr-points">'
+          + (nb ? Array.from({ length: nb }, (_, j) => '<i style="animation-delay:' + (.3 + i * .35 + j * .07).toFixed(2) + 's"></i>').join('') : '<em>pas encore</em>')
           + '</div><b>' + (nb ? fmt.format(d[i]) + ' €' : '—') + '</b></div>';
       }
       html += '<div class="nr-rang parrain"><span>Parrainage<small>1 % des filleuls venus par vous</small></span><div class="nr-points"></div><b>'
@@ -9643,15 +9660,17 @@
       org.innerHTML = html;
       const c = ANS[k].reduce((x, y) => x + y, 0);
       $('nr-tot-l').textContent = 'par an en année ' + (k + 1) + ' · ' + c + ' courtier' + (c > 1 ? 's' : '') + ' dans votre organisation';
-      compte($('nr-tot'), totPrec, TOT[k], 600, ' €'); totPrec = TOT[k];
+      compte($('nr-tot'), totPrec, TOT[k], 1600, ' €'); totPrec = TOT[k]; anPrec = k;
     };
+    racine.style.setProperty('--duree', DUREE + 'ms');
     const jouer = () => {
-      clearInterval(minuterie); totPrec = 0; montrer(0);
+      clearInterval(minuterie); totPrec = 0; anPrec = -1;
       if (reduit) { montrer(4); return; }
+      racine.classList.add('joue'); montrer(0);
       let k = 0;
-      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); return; } montrer(k); }, 1100);
+      minuterie = setInterval(() => { k++; if (k > 4) { clearInterval(minuterie); racine.classList.remove('joue'); return; } montrer(k); }, DUREE);
     };
-    document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.addEventListener('click', () => { clearInterval(minuterie); montrer(+b.dataset.an); }));
+    document.querySelectorAll('.nr-annees [data-an]').forEach((b) => b.addEventListener('click', () => { clearInterval(minuterie); racine.classList.remove('joue'); montrer(+b.dataset.an); }));
     $('nr-play').addEventListener('click', jouer);
     montrer(4);
     calc();
