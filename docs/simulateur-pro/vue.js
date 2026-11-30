@@ -12,8 +12,8 @@
    quelques éléments propres au pro sont en `pro-*`, dans
    `habillage-pro.css`.
    ===================================================================== */
-import { questions, TYPES_PRO, STATUTS, SECTEURS, PARTS_APPORT, SANS_APPORT } from './parcours.js?v=2daa1fc9';
-import { BAREME, scenarios, fraisAnnexesEstimes, feu as feuDe } from './moteur.js?v=2daa1fc9';
+import { questions, TYPES_PRO, STATUTS, SECTEURS, PARTS_APPORT, SANS_APPORT } from './parcours.js?v=cd87ba1c';
+import { BAREME, scenarios, fraisAnnexesEstimes, feu as feuDe } from './moteur.js?v=cd87ba1c';
 
 const $ = (s) => document.querySelector(s);
 const R = {};              // les réponses, au fil du parcours
@@ -65,6 +65,13 @@ function formaterMontant(el) {
 
 /* « 1 an », « 2 ans » : la trésorerie se simule sur un an. */
 const ans = (n) => n + (n > 1 ? ' ans' : ' an');
+/* Le SIRET : 14 chiffres, affichés « 123 456 789 00012 » — le SIREN de
+   9 chiffres, puis le numéro d'établissement de 5. On n'enregistre que les
+   chiffres. */
+const siretLisible = (c) => {
+  const d = String(c || '').replace(/\D/g, '').slice(0, 14);
+  return [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9), d.slice(9)].filter(Boolean).join(' ');
+};
 const libelle = (liste, v) => (liste.find((x) => x.v === v) || {}).label || '';
 
 /* ------------------------------------------------------------------ */
@@ -184,7 +191,18 @@ function ecranIdentite() {
       ${champ('email', 'E-mail', 'email', 'email')}
       ${champ('telephone', 'Téléphone', 'tel', 'tel')}
     </div>
-    ${champ('societe', 'Société <span class="pro-facultatif">(facultatif)</span>', 'text', 'organization')}
+    <!-- La société et son SIRET (30/11/2026, Élodie : « je veux aussi
+         demander le siret de l'entreprise qui demande le prêt avec la
+         société »). Une entreprise en création n'a pas encore de SIRET :
+         pour elle le champ est facultatif, et le dit. -->
+    <div class="rg-duo">
+      ${champ('societe', 'Nom de la société', 'text', 'organization')}
+      <div class="field">
+        <label class="lab" for="id-siret">SIRET${R.statut === 'creation' ? ' <span class="pro-facultatif">(si déjà immatriculée)</span>' : ''}</label>
+        <input class="in" id="id-siret" data-siret="1" type="text" inputmode="numeric" autocomplete="off"
+               placeholder="123 456 789 00012" maxlength="17" value="${R.siret ? esc(siretLisible(R.siret)) : ''}">
+      </div>
+    </div>
     <div class="field">
       <label class="lab" style="display:flex;gap:10px;align-items:flex-start;font-weight:500">
         <input type="checkbox" id="rgpd" style="margin-top:3px" ${R.consent ? 'checked' : ''}>
@@ -361,6 +379,7 @@ function recapHtml(s, choisi, couleur) {
         ${ligne('Téléphone', tel ? `<a href="tel:${esc(tel)}" style="color:#F4801C;text-decoration:none;font-weight:700;font-size:16px">${esc(R.telephone)}</a>` : '')}
         ${ligne('E-mail', R.email ? `<a href="mailto:${esc(R.email)}" style="color:#0A6F86;text-decoration:none">${esc(R.email)}</a>` : '')}
         ${ligne('Société', esc(R.societe || ''))}
+        ${ligne('SIRET', R.siret ? `<a href="https://annuaire-entreprises.data.gouv.fr/etablissement/${esc(R.siret)}" style="color:#0A6F86;text-decoration:none">${esc(siretLisible(R.siret))}</a> <span style="color:#8CA2B3">(fiche officielle)</span>` : (R.statut === 'creation' ? '<span style="color:#8CA2B3">pas encore immatriculée</span>' : ''))}
         ${ligne('Entreprise', esc(libelle(STATUTS, R.statut)))}
         ${ligne('Secteur', esc(libelle(SECTEURS, R.secteur)))}
       </table>
@@ -535,6 +554,10 @@ function manque(q) {
     if (!String(R.prenom || '').trim()) return 'Indiquez votre prénom.';
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(R.email || '').trim())) return 'Indiquez une adresse e-mail valide.';
     if (String(R.telephone || '').replace(/\D/g, '').length < 9) return 'Indiquez un numéro de téléphone.';
+    if (!String(R.societe || '').trim()) return 'Indiquez le nom de votre société.';
+    const siret = String(R.siret || '');
+    if (R.statut !== 'creation' && !siret) return 'Indiquez le SIRET de votre société.';
+    if (siret && siret.length !== 14) return 'Le SIRET compte 14 chiffres.';
     if (!R.consent) return 'Cochez la case d’accord pour recevoir votre simulation.';
   }
   return '';
@@ -610,6 +633,12 @@ $('#stage').addEventListener('input', (e) => {
     }
     document.querySelectorAll(`#stage [data-sugg="${cle}"]`).forEach((b) =>
       b.classList.toggle('sel', Number(b.getAttribute('data-v')) === n));
+    $('#erreur').classList.remove('on');
+    return;
+  }
+  if (el.hasAttribute('data-siret')) {
+    R.siret = el.value.replace(/\D/g, '').slice(0, 14);
+    el.value = siretLisible(R.siret);
     $('#erreur').classList.remove('on');
     return;
   }
