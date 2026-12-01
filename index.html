@@ -3628,7 +3628,14 @@
   #page-rdv .rdv-step-hint { color: var(--ink-2); font-weight: 600; }
 
   /* ---------- PRISE DE RENDEZ-VOUS ---------- */
-  .rdv-hero { padding: clamp(40px, 6vw, 76px) 0 clamp(20px, 2.6vw, 32px); }
+  /* ⚠ `padding-block`, PAS LE RACCOURCI `padding`. La section porte aussi
+     `.wrap`, qui lui donne sa marge latérale (`padding: 0 var(--pad)`) ; un
+     raccourci `padding: X 0 Y` l'écrase et la ramène à zéro. Mesuré à
+     390 px : le texte du titre démarrait à x = 0, contre le bord de l'écran,
+     alors que la carte en dessous se tient à 20 px — les deux ne
+     s'alignaient pas. Le défaut valait à toutes les largeurs ; il ne se
+     voyait qu'au téléphone. */
+  .rdv-hero { padding-block: clamp(40px, 6vw, 76px) clamp(20px, 2.6vw, 32px); }
   /* ⚠ `.rdv-grid`, `.rdv-step`, `.rdv-step-head` et `.rdv-step-num` ont été
      RETIRÉS le 30/11/2026 avec les deux colonnes : plus aucun élément ne les
      portait. Du style qu'aucun sélecteur ne peut plus atteindre se lit comme
@@ -3708,7 +3715,10 @@
   /* ⚠ 46 PX AU DOIGT, PAS 42. Sur téléphone la tuile EST la commande : en
      dessous de 44 px, on vise entre deux lignes et on en choisit une autre.
      Le reste du formulaire garde ses marges. */
-  @media (max-width: 760px) { .rdv-projet { padding: 12px 13px; } }
+  /* ⚠ 48 PX DE HAUT, PAS 46 : c'est le minimum tenu par Apple comme par
+     Google pour une cible au doigt. À 12 px de rembourrage vertical la tuile
+     en faisait 46. Un pixel de rembourrage de plus de chaque côté suffit. */
+  @media (max-width: 760px) { .rdv-projet { padding: 13px; } }
   @media (hover: hover) {
     .rdv-projet:hover { transform: translateX(3px);
       border-color: color-mix(in oklab, var(--sea) 45%, transparent); }
@@ -4005,8 +4015,21 @@
        numéro plutôt que de disparaître. Savoir où l'on en est vaut plus que
        deux lignes gagnées. */
     .rdv-jalon button { flex-direction: column; align-items: flex-start; gap: 5px; }
-    .rdv-jalon .j-nom { font-size: 11.5px; }
+    /* ⚠ 10,5 PX, ET C'EST UNE MESURE : à 11,5 px « Vos coordonnées »
+       réclamait 95 px pour une colonne de 99 et passait sur deux lignes,
+       pendant que les deux autres tenaient sur une. La barre de progression
+       montait à 78 px et se lisait de travers. */
+    .rdv-jalon .j-nom { font-size: 10.5px; }
+    /* ⚠ LA CARTE REND 4 PX DE CHAQUE CÔTÉ : 20 de page + 20 de carte, cela
+       faisait 40 px de cadre pour 308 px de contenu utile. */
+    .rdv-carte { padding: 16px; }
+    /* ⚠ LE NOMBRE D'ÉLÉMENTS CHANGE EN COURS DE ROUTE : trois à l'étape 1,
+       QUATRE dès l'étape 2 (le format apparaît alors). Avec deux colonnes,
+       « Heure » restait seul sur une rangée ; passer bêtement à trois
+       colonnes aurait déplacé l'orphelin au lieu de le supprimer. On suit
+       donc l'état réel, par la classe `avant-le-format` qui existe déjà. */
     .rdv-resume { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .rdv-resume.avant-le-format { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 10px; }
     /* Deux tuiles de projet côte à côte sur un téléphone couperaient les
        libellés les plus longs en deux lignes : on repasse à une colonne. */
     .rdv-projets { grid-template-columns: minmax(0, 1fr); }
@@ -4019,12 +4042,18 @@
        cela faisait 30 px chacune : moins que la pulpe d'un doigt, et le clic
        tombe a cote (44 px est le minimum tenu par Apple comme par Google).
        Deux de ces sept jours etaient le samedi et le dimanche, affiches grises
-       et non cliquables. On les retire ici et on resserre les fleches : cinq
-       jours de 45 px, atteignables. C'est le JS qui pose rdv-day-we. */
+       et non cliquables. On les retire ici et on resserre les fleches. C'est
+       le JS qui pose rdv-day-we.
+       ⚠ LES INTERVALLES SONT CALCULES, PAS CHOISIS. Ce commentaire annoncait
+       « cinq jours de 45 px » ; mesure le 01/12/2026 a 390 px, ils faisaient
+       40,8 — sous le minimum que ce commentaire cite lui-meme. Le chiffre
+       etait vrai quand il a ete ecrit et ne l'etait plus.
+       La rangee fait 316 px : 316 - 68 (deux fleches) - 12 (deux intervalles
+       exterieurs) = 236 pour les jours ; (236 - 4*4) / 5 = 44,0. */
     .rdv-day-we { display: none; }
-    .rdv-week { gap: 8px; }
+    .rdv-week { gap: 6px; }
     .rdv-arrow { width: 34px; height: 34px; }
-    .rdv-days { gap: 7px; }
+    .rdv-days { gap: 4px; }
     .rdv-day { padding: 10px 2px 11px; }
     .rdv-day .d-num { font-size: 18px; }
     .rdv-slots { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); }
