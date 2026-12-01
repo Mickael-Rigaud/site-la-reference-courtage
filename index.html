@@ -5407,9 +5407,9 @@
             <div class="sim-mini">
               <div class="sim-mini-top">
                 <label for="h-taux">Taux nominal</label>
-                <span class="val" id="h-taux-v">3,15 %</span>
+                <span class="val" id="h-taux-v">3,95 %</span>
               </div>
-              <input type="range" id="h-taux" min="0.5" max="6" step="0.05" value="3.15">
+              <input type="range" id="h-taux" min="0.5" max="6" step="0.05" value="3.95">
             </div>
   
             <div class="sim-mini-out">
@@ -7320,9 +7320,9 @@
           <div class="field">
             <div class="field-head">
               <label for="taux">Taux nominal</label>
-              <span class="field-value" id="taux-v">3,45 %</span>
+              <span class="field-value" id="taux-v">4,15 %</span>
             </div>
-            <input type="range" id="taux" min="0.5" max="7" step="0.05" value="3.45" />
+            <input type="range" id="taux" min="0.5" max="7" step="0.05" value="4.15" />
           </div>
           <div class="field">
             <div class="field-head">
@@ -7396,10 +7396,10 @@
            script ou avec moins d’animations, c’est lui qu’on voit. Le script
            repart de l’ordre d’arrivée (`--r`) puis trie. -->
       <div class="pi-hc-scene trie" aria-hidden="true">
-        <div class="pi-hc-carte" style="--r:3;--o:2"><span>Offre 1</span><b>3,42&nbsp;%</b><i style="--w:92%"></i></div>
-        <div class="pi-hc-carte" style="--r:1;--o:1"><span>Offre 2</span><b>3,21&nbsp;%</b><i style="--w:74%"></i></div>
-        <div class="pi-hc-carte" style="--r:0;--o:3"><span>Offre 3</span><b>3,55&nbsp;%</b><i style="--w:100%"></i></div>
-        <div class="pi-hc-carte pi-hc-mieux" style="--r:2;--o:0"><span>Offre 4</span><b>3,08&nbsp;%</b><i style="--w:62%"></i><em>La meilleure</em></div>
+        <div class="pi-hc-carte" style="--r:3;--o:2"><span>Offre 1</span><b>4,10&nbsp;%</b><i style="--w:87%"></i></div>
+        <div class="pi-hc-carte" style="--r:1;--o:1"><span>Offre 2</span><b>4,00&nbsp;%</b><i style="--w:75%"></i></div>
+        <div class="pi-hc-carte" style="--r:0;--o:3"><span>Offre 3</span><b>4,20&nbsp;%</b><i style="--w:100%"></i></div>
+        <div class="pi-hc-carte pi-hc-mieux" style="--r:2;--o:0"><span>Offre 4</span><b>3,90&nbsp;%</b><i style="--w:62%"></i><em>La meilleure</em></div>
         <p class="pi-hc-note">Illustration</p>
       </div>
     </div>
@@ -7453,33 +7453,40 @@
     <!-- ⚠ « EN CHIFFRES », REFAITE LE 27/11/2026 (Élodie : « changer les
          couleurs, plus moderne, plus dynamique »). Le bleu nuit cède la place
          au sable ; les chiffres se manipulent. Les valeurs écrites ici sont
-         celles du repos, calculées par `chiffres_pret_immo.py` ; le script
-         les recalcule avec la même formule quand on bouge un curseur. -->
+         celles du repos ; le script plus bas les recalcule avec la même
+         formule quand on bouge un curseur, et il porte LE MÊME TAUX — s'ils
+         divergent, la page affiche une valeur au repos et une autre au
+         premier mouvement de curseur, sans que rien ne le signale.
+         ⚠ CE COMMENTAIRE RENVOYAIT À UN SCRIPT `chiffres_pret_immo.py` QUI
+         N'A JAMAIS ÉTÉ VERSIONNÉ (cherché dans tout l'historique le
+         01/12/2026) : il n'y avait rien à relancer. Les chiffres se
+         recalculent à la main, et `verifier_bareme.py` les contrôle à
+         chaque génération. -->
     <div class="wrap">
       <div class="rise"><span class="eyebrow">En chiffres</span>
       <h2 class="pi-titre">Ce qui se joue <em>sur votre prêt</em>.</h2></div>
       <div class="pi-c1-bento pi-vu">
         <div class="pi-c1-tuile pi-c1-grande">
           <span class="pi-c1-k">L’écart de taux</span>
-          <p class="pi-c1-q">Sur 300&nbsp;000&nbsp;€ et 25&nbsp;ans, si nous obtenons <output id="pi-c1-e" for="pi-c1-ei">0,20</output>&nbsp;point de moins qu’à 3,35&nbsp;% :</p>
+          <p class="pi-c1-q">Sur 300&nbsp;000&nbsp;€ et 25&nbsp;ans, si nous obtenons <output id="pi-c1-e" for="pi-c1-ei">0,20</output>&nbsp;point de moins qu’à 4,15&nbsp;% :</p>
           <input type="range" id="pi-c1-ei" min="0.05" max="0.6" step="0.05" value="0.2" aria-label="Écart de taux obtenu, en points">
-          <div class="pi-c1-big"><b id="pi-c1-r">9&nbsp;600&nbsp;€</b><span>économisés sur la durée du prêt</span></div>
+          <div class="pi-c1-big"><b id="pi-c1-r">9&nbsp;900&nbsp;€</b><span>économisés sur la durée du prêt</span></div>
           <div class="pi-c1-barres">
-            <div><span>À 3,35&nbsp;% : <b>1&nbsp;478&nbsp;€</b> par mois</span><i style="--w:100%"></i></div>
-            <div><span>Taux négocié : <b id="pi-c1-m">1&nbsp;446&nbsp;€</b> par mois</span><i id="pi-c1-b2" style="--w:97.9%"></i></div>
+            <div><span>À 4,15&nbsp;% : <b>1&nbsp;608&nbsp;€</b> par mois</span><i style="--w:100%"></i></div>
+            <div><span>Taux négocié : <b id="pi-c1-m">1&nbsp;575&nbsp;€</b> par mois</span><i id="pi-c1-b2" style="--w:97.9%"></i></div>
           </div>
         </div>
         <div class="pi-c1-tuile pi-c1-sea">
           <span class="pi-c1-k">Votre capacité</span>
           <p class="pi-c1-q">Avec <output id="pi-c1-v" for="pi-c1-vi">4&nbsp;300&nbsp;€</output> de revenus nets par mois</p>
           <input type="range" id="pi-c1-vi" min="2000" max="12000" step="100" value="4300" aria-label="Revenus nets mensuels du foyer">
-          <div class="pi-c1-big"><b id="pi-c1-c">312&nbsp;000&nbsp;€</b><span>empruntables sur 25 ans à 3,15&nbsp;%, au taux d’endettement de 35&nbsp;%</span></div>
+          <div class="pi-c1-big"><b id="pi-c1-c">287&nbsp;000&nbsp;€</b><span>empruntables sur 25 ans à 3,95&nbsp;%, au taux d’endettement de 35&nbsp;%</span></div>
         </div>
         <div class="pi-c1-tuile">
           <span class="pi-c1-k">Le coût réel</span>
-          <div class="pi-c1-pile" role="img" aria-label="Coût total de 160 900 € : intérêts 133 800 €, assurance 22 500 €, garantie 3 600 €, frais de dossier 1 000 €"><i style="--w:83.2%;--c:#F4801C"></i><i style="--w:14.0%;--c:#0FA3C4"></i><i style="--w:2.2%;--c:#3E7A4E"></i><i style="--w:0.6%;--c:#E0563C"></i></div>
-          <ul class="pi-c1-leg"><li><i style="--c:#F4801C"></i>Intérêts <b>133&nbsp;800&nbsp;€</b></li><li><i style="--c:#0FA3C4"></i>Assurance <b>22&nbsp;500&nbsp;€</b></li><li><i style="--c:#3E7A4E"></i>Garantie <b>3&nbsp;600&nbsp;€</b></li><li><i style="--c:#E0563C"></i>Frais de dossier <b>1&nbsp;000&nbsp;€</b></li></ul>
-          <p class="pi-c1-note">160&nbsp;900&nbsp;€ au total pour 300&nbsp;000&nbsp;€ empruntés. Nous négocions les quatre lignes, pas seulement la première.</p>
+          <div class="pi-c1-pile" role="img" aria-label="Coût total de 199 600 € : intérêts 172 500 €, assurance 22 500 €, garantie 3 600 €, frais de dossier 1 000 €"><i style="--w:86.4%;--c:#F4801C"></i><i style="--w:11.3%;--c:#0FA3C4"></i><i style="--w:1.8%;--c:#3E7A4E"></i><i style="--w:0.5%;--c:#E0563C"></i></div>
+          <ul class="pi-c1-leg"><li><i style="--c:#F4801C"></i>Intérêts <b>172&nbsp;500&nbsp;€</b></li><li><i style="--c:#0FA3C4"></i>Assurance <b>22&nbsp;500&nbsp;€</b></li><li><i style="--c:#3E7A4E"></i>Garantie <b>3&nbsp;600&nbsp;€</b></li><li><i style="--c:#E0563C"></i>Frais de dossier <b>1&nbsp;000&nbsp;€</b></li></ul>
+          <p class="pi-c1-note">199&nbsp;600&nbsp;€ au total pour 300&nbsp;000&nbsp;€ empruntés. Nous négocions les quatre lignes, pas seulement la première.</p>
         </div>
       </div>
       <p class="pi-c1-hyp">Hypothèses : assurance à 0,30&nbsp;% par an du capital emprunté ; caution à 1,2&nbsp;% ; 1&nbsp;000&nbsp;€ de frais de dossier. Mensualités hors assurance. Exemples indicatifs, sans valeur contractuelle.</p>
@@ -9152,7 +9159,7 @@
 <p>Le loyer que vous payez aujourd’hui n’entre pas dans le calcul si vous quittez votre location pour devenir propriétaire. À l’inverse, le HCSF interdit le calcul « différentiel » qui consisterait à soustraire un loyer perçu de la mensualité d’un investissement locatif. Depuis le 1er janvier 2024, un prêt relais dont le montant ne dépasse pas 80&nbsp;% de la valeur nette du bien mis en vente est exclu du calcul du taux d’effort.</p>
 <p>Reprenons le foyer à 4&nbsp;300&nbsp;€. Il rembourse un crédit auto de 250&nbsp;€ par mois, qui court encore plusieurs années.</p>
 <div class="pa-calcul"><div><b>1&nbsp;505&nbsp;€</b><span>mensualités maximales</span></div><div><b>− 250&nbsp;€</b><span>crédit auto en cours</span></div><div><b>1&nbsp;255&nbsp;€</b><span>disponibles pour le prêt immobilier, assurance comprise</span></div></div>
-<p>Si l’assurance coûte 45&nbsp;€ par mois, il reste 1&nbsp;210&nbsp;€ pour le capital et les intérêts. Avec un taux hypothétique de 3,5&nbsp;% sur 25 ans, cette mensualité permet d’emprunter environ 241&nbsp;700&nbsp;€ (1&nbsp;210&nbsp;€ × 199,75, le coefficient d’actualisation de 300 mensualités à 3,5&nbsp;% par an). Sans le crédit auto, le même foyer pourrait viser environ 50&nbsp;000&nbsp;€ de plus (250&nbsp;€ × 199,75).</p>
+<p>Si l’assurance coûte 45&nbsp;€ par mois, il reste 1&nbsp;210&nbsp;€ pour le capital et les intérêts. Avec un taux hypothétique de 4&nbsp;% sur 25 ans, cette mensualité permet d’emprunter environ 229&nbsp;200&nbsp;€ (1&nbsp;210&nbsp;€ × 189,45, le coefficient d’actualisation de 300 mensualités à 4&nbsp;% par an). Sans le crédit auto, le même foyer pourrait viser environ 47&nbsp;000&nbsp;€ de plus (250&nbsp;€ × 189,45).</p>
 <h2 id="taux-endettement-35-la-marge-de-flexibilite-qui-peut-depasser-35-nbsp">La marge de flexibilité : qui peut dépasser 35&nbsp;%</h2>
 <p>La règle n’est pas absolue. Chaque banque peut accorder des prêts qui dépassent 35&nbsp;% ou 25 ans, dans la limite de 20&nbsp;% de sa production de crédits immobiliers de chaque trimestre. Cette marge est encadrée depuis une décision du 29 juin 2023 :</p>
 <ul>
@@ -9288,8 +9295,8 @@
 </ul>
 <p>Pour comparer deux offres, regardez le TAEG (taux annuel effectif global) et le coût total du crédit, qui intègrent ces éléments. Le taux d’usure, plafond légal du TAEG, s’applique dans tous les cas.</p>
 <p>Un écart de taux qui paraît faible change pourtant beaucoup. Prenons 300&nbsp;000&nbsp;€ empruntés sur 25 ans, soit 300 mensualités, hors assurance :</p>
-<div class="pa-calcul"><div><b>1&nbsp;478&nbsp;€</b><span>par mois à 3,35&nbsp;%</span></div><div><b>1&nbsp;446&nbsp;€</b><span>par mois à 3,15&nbsp;%</span></div><div><b>9&nbsp;600&nbsp;€</b><span>d’écart sur 25 ans (32&nbsp;€ × 300 mois)</span></div></div>
-<p>Vingt centièmes de point représentent donc 32&nbsp;€ par mois et 9&nbsp;600&nbsp;€ sur la durée du prêt. Ces taux sont donnés à titre d’exemple : ils ne préjugent pas des conditions qui vous seront proposées.</p>
+<div class="pa-calcul"><div><b>1&nbsp;608&nbsp;€</b><span>par mois à 4,15&nbsp;%</span></div><div><b>1&nbsp;575&nbsp;€</b><span>par mois à 3,95&nbsp;%</span></div><div><b>9&nbsp;900&nbsp;€</b><span>d’écart sur 25 ans (33&nbsp;€ × 300 mois)</span></div></div>
+<p>Vingt centièmes de point représentent donc 33&nbsp;€ par mois et 9&nbsp;900&nbsp;€ sur la durée du prêt. Ces taux sont donnés à titre d’exemple : ils ne préjugent pas des conditions qui vous seront proposées.</p>
 <h2 id="courtier-ou-banque-l-assurance-emprunteur-le-levier-souvent-oublie">L’assurance emprunteur, le levier souvent oublié</h2>
 <p>La banque propose en général son propre contrat d’assurance, dit contrat groupe. Vous avez le droit de choisir un autre assureur : c’est la <strong>délégation d’assurance</strong>. La seule condition est que le contrat choisi offre des garanties équivalentes à celles exigées par la banque. Elle doit vous remettre une fiche standardisée d’information qui précise ces exigences.</p>
 <p>Depuis la loi Lemoine, vous pouvez aussi changer d’assurance à tout moment pendant le prêt, sans frais. Selon votre âge et votre profil, un contrat individuel peut coûter sensiblement moins cher qu’un contrat groupe. Un courtier compare ces contrats en même temps que les offres de prêt, ce qui permet de raisonner sur le coût total, et non sur le seul taux.</p>
@@ -10148,12 +10155,12 @@
       const eur = (v) => fmt.format(Math.round(v)) + '\u00A0€';
       const mensu = (P, t, a) => { const i = t / 1200, n = a * 12; return P * i / (1 - Math.pow(1 + i, -n)); };
       const recalc = () => {
-        const e = +c1e.value, base = mensu(300000, 3.35, 25), neg = mensu(300000, 3.35 - e, 25);
+        const e = +c1e.value, base = mensu(300000, 4.15, 25), neg = mensu(300000, 4.15 - e, 25);
         $c('pi-c1-e').textContent = e.toFixed(2).replace('.', ',');
         $c('pi-c1-r').textContent = eur((Math.round(base) - Math.round(neg)) * 300);
         $c('pi-c1-m').textContent = eur(neg);
         $c('pi-c1-b2').style.setProperty('--w', (neg / base * 100).toFixed(1) + '%');
-        const r = +$c('pi-c1-vi').value, i = 3.15 / 1200;
+        const r = +$c('pi-c1-vi').value, i = 3.95 / 1200;
         $c('pi-c1-v').textContent = eur(r);
         $c('pi-c1-c').textContent = eur(Math.round(r * 0.35 * (1 - Math.pow(1 + i, -300)) / i / 1000) * 1000);
       };

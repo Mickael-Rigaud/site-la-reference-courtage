@@ -378,12 +378,12 @@
       const eur = (v) => fmt.format(Math.round(v)) + '\u00A0€';
       const mensu = (P, t, a) => { const i = t / 1200, n = a * 12; return P * i / (1 - Math.pow(1 + i, -n)); };
       const recalc = () => {
-        const e = +c1e.value, base = mensu(300000, 3.35, 25), neg = mensu(300000, 3.35 - e, 25);
+        const e = +c1e.value, base = mensu(300000, 4.15, 25), neg = mensu(300000, 4.15 - e, 25);
         $c('pi-c1-e').textContent = e.toFixed(2).replace('.', ',');
         $c('pi-c1-r').textContent = eur((Math.round(base) - Math.round(neg)) * 300);
         $c('pi-c1-m').textContent = eur(neg);
         $c('pi-c1-b2').style.setProperty('--w', (neg / base * 100).toFixed(1) + '%');
-        const r = +$c('pi-c1-vi').value, i = 3.15 / 1200;
+        const r = +$c('pi-c1-vi').value, i = 3.95 / 1200;
         $c('pi-c1-v').textContent = eur(r);
         $c('pi-c1-c').textContent = eur(Math.round(r * 0.35 * (1 - Math.pow(1 + i, -300)) / i / 1000) * 1000);
       };

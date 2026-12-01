@@ -148,10 +148,10 @@
            script ou avec moins d’animations, c’est lui qu’on voit. Le script
            repart de l’ordre d’arrivée (`--r`) puis trie. -->
       <div class="pi-hc-scene trie" aria-hidden="true">
-        <div class="pi-hc-carte" style="--r:3;--o:2"><span>Offre 1</span><b>3,42&nbsp;%</b><i style="--w:92%"></i></div>
-        <div class="pi-hc-carte" style="--r:1;--o:1"><span>Offre 2</span><b>3,21&nbsp;%</b><i style="--w:74%"></i></div>
-        <div class="pi-hc-carte" style="--r:0;--o:3"><span>Offre 3</span><b>3,55&nbsp;%</b><i style="--w:100%"></i></div>
-        <div class="pi-hc-carte pi-hc-mieux" style="--r:2;--o:0"><span>Offre 4</span><b>3,08&nbsp;%</b><i style="--w:62%"></i><em>La meilleure</em></div>
+        <div class="pi-hc-carte" style="--r:3;--o:2"><span>Offre 1</span><b>4,10&nbsp;%</b><i style="--w:87%"></i></div>
+        <div class="pi-hc-carte" style="--r:1;--o:1"><span>Offre 2</span><b>4,00&nbsp;%</b><i style="--w:75%"></i></div>
+        <div class="pi-hc-carte" style="--r:0;--o:3"><span>Offre 3</span><b>4,20&nbsp;%</b><i style="--w:100%"></i></div>
+        <div class="pi-hc-carte pi-hc-mieux" style="--r:2;--o:0"><span>Offre 4</span><b>3,90&nbsp;%</b><i style="--w:62%"></i><em>La meilleure</em></div>
         <p class="pi-hc-note">Illustration</p>
       </div>
     </div>
@@ -205,33 +205,40 @@
     <!-- ⚠ « EN CHIFFRES », REFAITE LE 27/11/2026 (Élodie : « changer les
          couleurs, plus moderne, plus dynamique »). Le bleu nuit cède la place
          au sable ; les chiffres se manipulent. Les valeurs écrites ici sont
-         celles du repos, calculées par `chiffres_pret_immo.py` ; le script
-         les recalcule avec la même formule quand on bouge un curseur. -->
+         celles du repos ; le script plus bas les recalcule avec la même
+         formule quand on bouge un curseur, et il porte LE MÊME TAUX — s'ils
+         divergent, la page affiche une valeur au repos et une autre au
+         premier mouvement de curseur, sans que rien ne le signale.
+         ⚠ CE COMMENTAIRE RENVOYAIT À UN SCRIPT `chiffres_pret_immo.py` QUI
+         N'A JAMAIS ÉTÉ VERSIONNÉ (cherché dans tout l'historique le
+         01/12/2026) : il n'y avait rien à relancer. Les chiffres se
+         recalculent à la main, et `verifier_bareme.py` les contrôle à
+         chaque génération. -->
     <div class="wrap">
       <div class="rise"><span class="eyebrow">En chiffres</span>
       <h2 class="pi-titre">Ce qui se joue <em>sur votre prêt</em>.</h2></div>
       <div class="pi-c1-bento pi-vu">
         <div class="pi-c1-tuile pi-c1-grande">
           <span class="pi-c1-k">L’écart de taux</span>
-          <p class="pi-c1-q">Sur 300&nbsp;000&nbsp;€ et 25&nbsp;ans, si nous obtenons <output id="pi-c1-e" for="pi-c1-ei">0,20</output>&nbsp;point de moins qu’à 3,35&nbsp;% :</p>
+          <p class="pi-c1-q">Sur 300&nbsp;000&nbsp;€ et 25&nbsp;ans, si nous obtenons <output id="pi-c1-e" for="pi-c1-ei">0,20</output>&nbsp;point de moins qu’à 4,15&nbsp;% :</p>
           <input type="range" id="pi-c1-ei" min="0.05" max="0.6" step="0.05" value="0.2" aria-label="Écart de taux obtenu, en points">
-          <div class="pi-c1-big"><b id="pi-c1-r">9&nbsp;600&nbsp;€</b><span>économisés sur la durée du prêt</span></div>
+          <div class="pi-c1-big"><b id="pi-c1-r">9&nbsp;900&nbsp;€</b><span>économisés sur la durée du prêt</span></div>
           <div class="pi-c1-barres">
-            <div><span>À 3,35&nbsp;% : <b>1&nbsp;478&nbsp;€</b> par mois</span><i style="--w:100%"></i></div>
-            <div><span>Taux négocié : <b id="pi-c1-m">1&nbsp;446&nbsp;€</b> par mois</span><i id="pi-c1-b2" style="--w:97.9%"></i></div>
+            <div><span>À 4,15&nbsp;% : <b>1&nbsp;608&nbsp;€</b> par mois</span><i style="--w:100%"></i></div>
+            <div><span>Taux négocié : <b id="pi-c1-m">1&nbsp;575&nbsp;€</b> par mois</span><i id="pi-c1-b2" style="--w:97.9%"></i></div>
           </div>
         </div>
         <div class="pi-c1-tuile pi-c1-sea">
           <span class="pi-c1-k">Votre capacité</span>
           <p class="pi-c1-q">Avec <output id="pi-c1-v" for="pi-c1-vi">4&nbsp;300&nbsp;€</output> de revenus nets par mois</p>
           <input type="range" id="pi-c1-vi" min="2000" max="12000" step="100" value="4300" aria-label="Revenus nets mensuels du foyer">
-          <div class="pi-c1-big"><b id="pi-c1-c">312&nbsp;000&nbsp;€</b><span>empruntables sur 25 ans à 3,15&nbsp;%, au taux d’endettement de 35&nbsp;%</span></div>
+          <div class="pi-c1-big"><b id="pi-c1-c">287&nbsp;000&nbsp;€</b><span>empruntables sur 25 ans à 3,95&nbsp;%, au taux d’endettement de 35&nbsp;%</span></div>
         </div>
         <div class="pi-c1-tuile">
           <span class="pi-c1-k">Le coût réel</span>
-          <div class="pi-c1-pile" role="img" aria-label="Coût total de 160 900 € : intérêts 133 800 €, assurance 22 500 €, garantie 3 600 €, frais de dossier 1 000 €"><i style="--w:83.2%;--c:#F4801C"></i><i style="--w:14.0%;--c:#0FA3C4"></i><i style="--w:2.2%;--c:#3E7A4E"></i><i style="--w:0.6%;--c:#E0563C"></i></div>
-          <ul class="pi-c1-leg"><li><i style="--c:#F4801C"></i>Intérêts <b>133&nbsp;800&nbsp;€</b></li><li><i style="--c:#0FA3C4"></i>Assurance <b>22&nbsp;500&nbsp;€</b></li><li><i style="--c:#3E7A4E"></i>Garantie <b>3&nbsp;600&nbsp;€</b></li><li><i style="--c:#E0563C"></i>Frais de dossier <b>1&nbsp;000&nbsp;€</b></li></ul>
-          <p class="pi-c1-note">160&nbsp;900&nbsp;€ au total pour 300&nbsp;000&nbsp;€ empruntés. Nous négocions les quatre lignes, pas seulement la première.</p>
+          <div class="pi-c1-pile" role="img" aria-label="Coût total de 199 600 € : intérêts 172 500 €, assurance 22 500 €, garantie 3 600 €, frais de dossier 1 000 €"><i style="--w:86.4%;--c:#F4801C"></i><i style="--w:11.3%;--c:#0FA3C4"></i><i style="--w:1.8%;--c:#3E7A4E"></i><i style="--w:0.5%;--c:#E0563C"></i></div>
+          <ul class="pi-c1-leg"><li><i style="--c:#F4801C"></i>Intérêts <b>172&nbsp;500&nbsp;€</b></li><li><i style="--c:#0FA3C4"></i>Assurance <b>22&nbsp;500&nbsp;€</b></li><li><i style="--c:#3E7A4E"></i>Garantie <b>3&nbsp;600&nbsp;€</b></li><li><i style="--c:#E0563C"></i>Frais de dossier <b>1&nbsp;000&nbsp;€</b></li></ul>
+          <p class="pi-c1-note">199&nbsp;600&nbsp;€ au total pour 300&nbsp;000&nbsp;€ empruntés. Nous négocions les quatre lignes, pas seulement la première.</p>
         </div>
       </div>
       <p class="pi-c1-hyp">Hypothèses : assurance à 0,30&nbsp;% par an du capital emprunté ; caution à 1,2&nbsp;% ; 1&nbsp;000&nbsp;€ de frais de dossier. Mensualités hors assurance. Exemples indicatifs, sans valeur contractuelle.</p>
@@ -314,6 +321,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.e93b4e16.js" defer></script>
+<script src="/assets/site.7fa941f5.js" defer></script>
 </body>
 </html>
