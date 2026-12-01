@@ -39,6 +39,11 @@
 
   document.querySelector('.burger').addEventListener('click', function() {
     const open = document.getElementById('nav-links').classList.toggle('open');
+    /* La page se fige derrière le panneau, et la barre reprend sa hauteur
+       pleine pour que le panneau commence juste dessous. */
+    document.documentElement.classList.toggle('nav-ouvert', open);
+    if (open) document.documentElement.classList.remove('nav-compact');
+    else syncNav();
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
@@ -54,17 +59,42 @@
 
   // ---------- Le menu s'efface au-dessus du hero ----------
   const navEl = document.querySelector('.nav');
+  /* ⚠ ON MESURE LA HAUTEUR AU REPOS, pas celle du moment. `--nav-h` sert au
+     décalage négatif du hero et au point de départ du panneau du menu : mesurée
+     pendant que la barre est resserrée (ce qui arrive dès qu'on redimensionne
+     en ayant défilé), elle vaudrait 20 px de moins et le hero remonterait
+     d'autant. */
   const setNavHeight = () => {
+    const resserre = root.classList.contains('nav-compact');
+    if (resserre) root.classList.remove('nav-compact');
     document.documentElement.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
+    if (resserre) root.classList.add('nav-compact');
   };
   const syncNav = () => {
     const surAccueil = !!document.getElementById('page-accueil');
-    document.documentElement.classList.toggle('nav-over', surAccueil && window.scrollY < 40);
+    const enHaut = window.scrollY < 40;
+    document.documentElement.classList.toggle('nav-over', surAccueil && enHaut);
+    /* ⚠ MÊME SEUIL QUE `nav-over`, pour qu'il n'existe aucune fenêtre où la
+       barre serait à la fois transparente et resserrée.
+       ⚠ ET JAMAIS QUAND LE MENU EST OUVERT : le panneau part de `--nav-h`,
+       la hauteur au repos ; une barre resserrée le ferait commencer 20 px
+       trop bas et laisserait une bande de page visible au-dessus. */
+    const menuOuvert = document.getElementById('nav-links').classList.contains('open');
+    document.documentElement.classList.toggle('nav-compact', !enHaut && !menuOuvert);
   };
   setNavHeight();
   syncNav();
   window.addEventListener('resize', () => { setNavHeight(); syncNav(); });
   window.addEventListener('scroll', syncNav, { passive: true });
+  /* ⚠ CHANGER DE PAGE REND LA PAGE AU DÉFILEMENT. Le verrou est posé à
+     l'ouverture du panneau ; sans cette ligne, naviguer depuis le panneau le
+     laisserait en place et la page resterait figée. Elle est ici et pas dans
+     la fonction de routage, parce que `generer-site.py` remplace ce bloc-là
+     en entier : elle n'y serait jamais partie en production. */
+  document.addEventListener('claude:page', () => {
+    document.documentElement.classList.remove('nav-ouvert');
+    syncNav();
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavHeight);
 
   // ---------- Le fil de la frise se dessine ----------

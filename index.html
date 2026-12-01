@@ -81,16 +81,35 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+  /* Sur le ciel du hero, le texte passe à l'encre pleine et le trait au blanc :
+     l'orange de l'accent s'y perdrait. */
   :root.nav-over .nav-link { color: var(--ink); }
-  :root.nav-over .nav-link:hover { background: color-mix(in oklab, #FFFFFF 45%, transparent); }
-  :root.nav-over .nav-link.is-active { background: color-mix(in oklab, #FFFFFF 62%, transparent); }
+  :root.nav-over .nav-link::after { background: #FFFFFF; }
   @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+  /* ⚠ 220 PX ÉTAIENT PERDUS EN MARGES (110 de chaque côté, mesuré le
+     01/12/2026). C'est là qu'on reprend la place nécessaire pour écrire
+     « Regroupement de crédits » en entier ET garder la rangée sur une seule
+     ligne le plus bas possible. L'entête s'étend désormais vers les bords au
+     lieu de flotter dans une bande étroite. */
   .nav-inner {
-    padding: 16px clamp(20px, 8vw, 110px);
+    padding: 16px clamp(16px, 3.4vw, 76px);
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    gap: 14px;
+    gap: clamp(8px, 1vw, 14px);
+    transition: padding .3s ease;
+  }
+  /* ⚠ LA BARRE SE RESSERRE DÈS QU'ON QUITTE LE HAUT DE LA PAGE. Elle ne
+     change que de rembourrage et d'épaisseur visuelle — voir le commentaire
+     de `setNavHeight`, qui mesure la hauteur AU REPOS. */
+  :root.nav-compact .nav-inner { padding-top: 9px; padding-bottom: 9px; }
+  :root.nav-compact .brand-logo { --logo-h: 33px; }
+  :root.nav-compact .nav {
+    box-shadow: 0 10px 30px -22px rgba(var(--shade), .55);
+    background: color-mix(in oklab, var(--ground) 94%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-inner, .brand-logo { transition: none; }
   }
   .brand {
     display: flex;
@@ -135,41 +154,109 @@
     min-width: 0;
   }
   .nav-spacer { flex: 1; }
+  /* ⚠ TOUT EST FLUIDE ICI, et ce n'est pas de la coquetterie : avec six
+     entrées dont une longue, une taille fixe obligerait à choisir entre une
+     barre à l'étroit sur grand écran et un repli prématuré. En laissant la
+     taille et le rembourrage suivre la largeur, la rangée se resserre d'
+     elle-même et tient sur une seule ligne jusqu'à 1280 px — largeur
+     mesurée, pas estimée.
+     ⚠ TROIS ÉTATS, PAS DEUX : une seule ligne au-dessus de 1280, les titres
+     repliés sur leur propre rangée entre 1280 et 560, et le burger seulement
+     en dessous de 560. Le mot « seuil » désignait les deux à la fois dans les
+     commentaires précédents, et c'est ce qui les a rendus faux. */
   .nav-links {
     display: flex;
     flex: 0 0 auto;
-    gap: 2px;
+    gap: clamp(0px, 0.3vw, 7px);
     align-items: center;
   }
   .nav-link {
-    padding: 8px 11px;
+    position: relative;
+    padding: 9px clamp(4px, 0.6vw, 13px);
     white-space: nowrap;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: clamp(12.8px, 0.95vw, 15px);
+    font-weight: 550;
     color: var(--ink-2);
-    border-radius: 999px;
-    transition: color .18s, background .18s;
+    transition: color .2s;
   }
-  .nav-link:hover { color: var(--ink); background: var(--ground-2); }
-  .nav-link.is-active {
-    color: var(--ink);
-    background: var(--ground-2);
+  /* ⚠ UN SOULIGNEMENT QUI S'OUVRE DEPUIS LE CENTRE, plus une pastille grise.
+     La pastille ajoutait un bloc coloré derrière chaque mot survolé et
+     alourdissait une barre déjà dense ; le trait ne prend aucune place et se
+     lit instantanément. Il est sous le texte, donc il n'élargit jamais le
+     lien — ce qui compte quand la place est comptée. */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%; right: 50%; bottom: 1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transition: left .26s cubic-bezier(.2,.8,.2,1), right .26s cubic-bezier(.2,.8,.2,1);
+  }
+  @media (hover: hover) {
+    .nav-link:hover { color: var(--ink); }
+    .nav-link:hover::after { left: 16%; right: 16%; }
+  }
+  .nav-link.is-active { color: var(--ink); font-weight: 650; }
+  .nav-link.is-active::after { left: 11%; right: 11%; }
+  @media (prefers-reduced-motion: reduce) { .nav-link::after { transition: none; } }
+  /* ⚠ LA PAIRE DE BOUTONS EST UN BLOC. C'est ce bloc qui porte la marge de
+     gauche et l'intervalle entre les deux, et c'est lui qu'on envoie sur une
+     rangée à lui sur téléphone. Sans conteneur, le retour à la ligne se
+     décidait bouton par bouton et la rangée du logo absorbait le premier. */
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: clamp(5px, 0.6vw, 9px);
+    margin-left: clamp(4px, 0.6vw, 10px);
   }
   .nav-cta {
-    margin-left: 8px;
-    padding: 11px 20px;
+    padding: 11px clamp(12px, 1.1vw, 22px);
     white-space: nowrap;
     background: linear-gradient(135deg, var(--accent-2), var(--accent));
     color: #fff;
     font-size: 14px;
     font-weight: 600;
-    border: none;
+    /* ⚠ UN BORD TRANSPARENT, PAS « none » : le bouton voisin en porte un de
+       1,5 px, et sans celui-ci les deux boites faisaient 43,70 et 46,70 px.
+       Côte à côte, 3 px d'écart se voient. */
+    border: 1.5px solid transparent;
     border-radius: 999px;
     transition: background .18s, transform .1s;
   }
   .nav-cta:hover { background: linear-gradient(135deg, var(--accent-2), var(--mimosa)); color: #15384E; }
+  /* ⚠ L'AZUR CONTRE L'ORANGE, et en contour plutôt qu'en aplat : le
+     rendez-vous reste l'action principale, celui-ci la seconde. Deux aplats
+     orange côte à côte se seraient disputé l'œil. */
+  .nav-cta-2 {
+    background: var(--sea-soft);
+    color: var(--sea-ink);
+    border: 1.5px solid color-mix(in oklab, var(--sea) 34%, transparent);
+  }
+  .nav-cta-2:hover {
+    background: color-mix(in oklab, var(--sea) 20%, #FFFFFF);
+    color: var(--sea-ink);
+    border-color: var(--sea);
+  }
+  /* Sur le ciel du hero, le fond doux disparaîtrait : on le pose en blanc
+     translucide pour que le bouton garde sa forme. */
+  :root.nav-over .nav-cta-2 {
+    background: color-mix(in oklab, #FFFFFF 62%, transparent);
+    border-color: color-mix(in oklab, #FFFFFF 70%, transparent);
+  }
   .nav-cta:active { transform: translateY(1px); }
   .burger { display: none; background: none; border: none; padding: 6px; color: var(--ink); }
+  /* ⚠ DEUX TRAITS QUI DEVIENNENT UNE CROIX. Le dessin n'en porte que deux, et
+     c'est un avantage : pas de troisième trait à faire disparaître au milieu,
+     qui est ce qui rate le plus souvent dans cette animation. */
+  .burger svg line {
+    transition: transform .3s cubic-bezier(.2,.8,.2,1);
+    transform-origin: 11px 11px;
+  }
+  .burger[aria-expanded="true"] svg line:first-child { transform: translateY(4px) rotate(45deg); }
+  .burger[aria-expanded="true"] svg line:last-child { transform: translateY(-4px) rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce) { .burger svg line { transition: none; } }
 
   /* ---------- PAGES ---------- */
   .page { display: none; }
@@ -4158,18 +4245,76 @@
     .foot-grid { grid-template-columns: 1fr 1fr; }
     .form-row { grid-template-columns: 1fr; }
   }
-  @media (max-width: 1320px) {
+  /* ⚠ 1280 PX, ET C'EST UNE MESURE, PAS UN CALCUL — REFAITE APRÈS L'AJOUT
+     DU SECOND BOUTON. Le seuil valait 1200, mesuré quand la rangée portait un
+     seul bouton. « Nous rejoindre » en ajoute 133 px plus un intervalle : la
+     rangée réclame désormais 1265 px de largeur CSS. Entre 1200 et 1265, la
+     page débordait horizontalement, et ce commentaire affirmait encore
+     « la barre tient à 1210 » — vrai la veille, faux depuis.
+     Relevé du jeu réel (la largeur du séparateur élastique) : 76 px à 1405,
+     59 à 1365, 23 à 1305, ZERO à 1265. D'où 1280.
+     ⚠ UN SEUIL SE REMESURE À CHAQUE FOIS QU'ON AJOUTE QUELQUE CHOSE À LA
+     RANGÉE, et ce commentaire est publié tel quel : un chiffre périmé ici est
+     un chiffre faux en ligne. */
+  /* ⚠ ENTRE 560 ET 1280 PX, LA BARRE SE REPLIE AU LIEU DE SE CACHER
+     (01/12/2026, Mickael : « je veux les titres visibles »). Le logo et les
+     deux boutons restent en haut, les six entrées passent dessous, centrées et
+     à taille pleine. Elles sont lisibles là où un burger les escamotait.
+     Les boutons suivent la même règle de repli : s'ils ne tiennent pas au bout
+     de la rangée, ils passent à la ligne et se centrent à leur tour. Rien
+     n'est posé en absolu, donc rien ne se chevauche à une largeur imprévue. */
+  @media (max-width: 1280px) and (min-width: 561px) {
+    .nav-inner { flex-wrap: wrap; row-gap: 6px; padding-top: 12px; padding-bottom: 10px; }
+    /* Les boutons restent sur la première rangée, les liens prennent la seconde. */
+    .nav-actions { order: 2; }
+    .nav-links {
+      order: 3;
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(2px, 0.9vw, 10px);
+    }
+    /* ⚠ RESSERRE POUR TENIR SUR UNE SEULE RANGÉE le plus bas possible : à
+       14,5 px ils débordaient sur deux lignes dès 1000 px et l'entête montait
+       à 173 px. À 13 px ils tiennent sur une rangée jusque vers 800 px. */
+    .nav-link { font-size: 13px; padding: 7px 8px; }
+    .nav-actions { margin-left: 0; }
+    .burger { display: none; }
+  }
+
+  @media (max-width: 560px) {
     .nav-links { display: none; }
+    /* ⚠ LE PANNEAU COUVRE LA PAGE. Il n'en couvrait que 465 px sur 812, et
+       le contenu restait visible dessous : ça faisait inachevé, et la page
+       continuait de défiler derrière le menu. */
     .nav-links.open {
       display: flex;
+      /* ⚠ PAS `position: fixed` AVEC `bottom: 0` : `.nav` porte un
+         `backdrop-filter`, et un backdrop-filter CRÉE UN BLOC CONTENEUR pour
+         les descendants fixes. Le panneau se plaçait donc dans les 87 px de
+         l'entête au lieu de la fenêtre : il mesurait 29 px de haut et laissait
+         voir la page derrière lui, sans la moindre erreur.
+         En absolu sous une barre `sticky`, il suit l'entête, et sa hauteur est
+         donnée explicitement. `dvh` plutôt que `vh` : sur téléphone, la barre
+         d'adresse du navigateur mange la différence. */
       position: absolute;
       top: 100%; left: 0; right: 0;
+      height: calc(100vh - var(--nav-h));
+      height: calc(100dvh - var(--nav-h));
       background: var(--ground);
-      border-bottom: 1px solid var(--line);
+      border-top: 1px solid var(--line);
       flex-direction: column;
       align-items: stretch;
-      padding: 12px var(--pad) 20px;
-      gap: 4px;
+      padding: 10px var(--pad) calc(18px + env(safe-area-inset-bottom, 0px));
+      gap: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      animation: nav-voile .26s ease both;
+    }
+    @keyframes nav-voile { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes nav-entre {
+      from { opacity: 0; transform: translateX(14px); }
+      to   { opacity: 1; transform: none; }
     }
     .brand-logo { --logo-h: 34px; }
     /* la mention ne tient plus à côté du logo : on la met dessous,
@@ -4184,10 +4329,68 @@
       gap: 7px;
     }
     .nav .propulse .img-pg { height: 16px; width: 56px; }
-    .nav-links.open .nav-link { padding: 14px 16px; border-radius: 10px; }
-    .nav-links.open .nav-cta { margin: 12px 0 0; justify-content: center; }
-    .burger { display: block; }
+    .nav-links.open .nav-link {
+      padding: 16px 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      animation: nav-entre .34s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .nav-links.open .nav-link:last-of-type { border-bottom: none; }
+    /* ⚠ LE SOULIGNEMENT N'A PAS DE SENS EMPILÉ : sept traits alignés sous
+       sept lignes se liraient comme des séparateurs. La page courante se
+       marque par un fond et un filet à gauche. */
+    .nav-links.open .nav-link::after { display: none; }
+    .nav-links.open .nav-link.is-active {
+      background: var(--sea-soft);
+      box-shadow: inset 3px 0 0 var(--sea);
+    }
+    .nav-links.open .nav-link:nth-child(1) { animation-delay: 0ms; }
+    .nav-links.open .nav-link:nth-child(2) { animation-delay: 32ms; }
+    .nav-links.open .nav-link:nth-child(3) { animation-delay: 64ms; }
+    .nav-links.open .nav-link:nth-child(4) { animation-delay: 96ms; }
+    .nav-links.open .nav-link:nth-child(5) { animation-delay: 128ms; }
+    .nav-links.open .nav-link:nth-child(6) { animation-delay: 160ms; }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-links.open, .nav-links.open .nav-link { animation: none; }
+    }
+    /* ⚠ LES DEUX BOUTONS NE SONT PLUS DANS LE PANNEAU : ils vivent dans la
+       barre, visibles sans rien ouvrir. Mais logo + deux boutons + burger ne
+       tiennent pas sur la largeur d'un téléphone — la page débordait, mesuré
+       à 430 et 480 px. Ils partagent donc une rangée à eux, moitié-moitié :
+       une rangée chacun aurait donné une entête de 188 px. */
+    /* 143 px d'entête, décomposés : 32 de rembourrage, 54 la rangée du logo,
+       48 celle des boutons, 8 d'intervalle. Le rembourrage rend 12 px. */
+    .nav-inner { flex-wrap: wrap; row-gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+    /* ⚠ `width: 100%` SUR LE CONTENEUR, ET RIEN D'AUTRE NE DÉCIDE. Deux
+       tentatives ont échoué avant : `flex: 1 1 0` laissait les boutons sur la
+       rangée du logo en les écrasant à 24 px de large (le texte sortait, la
+       page débordait), et `flex: 1 1 calc(50% - 6px)` donnait une rangée à
+       chacun, soit 195 px d'entête. */
+    .nav-actions { order: 4; width: 100%; margin-left: 0; }
+    .nav-actions .nav-cta {
+      /* ⚠ `auto`, PAS `0` : avec une base de zéro les deux boutons se
+         partageaient la rangée en parts égales, et « Nous rejoindre » gardait
+         43 px de jeu pendant que « Prendre rendez-vous » débordait de son
+         bouton (1 px de trop à 360, 7 à 345, 16 à 320). Chacun part donc de
+         la largeur de son texte, et le reste se répartit. */
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: center;
+      padding: 12px 10px;
+      font-size: 13.5px;
+    }
+    /* ⚠ LE BURGER EST DÉCLARÉ ICI, ET NULLE PART AILLEURS. Il s'était
+       retrouvé dans un bloc « sous 400 px » lors d'une coupe : entre 401 et
+       560, les liens étaient cachés et le burger aussi, donc le menu devenait
+       inatteignable. Sans erreur, et invisible à un test qui ne regarde que
+       les liens. */
+    .burger { display: block; order: 3; }
   }
+  /* La page ne défile plus derrière le panneau ouvert. */
+  :root.nav-ouvert, :root.nav-ouvert body { overflow: hidden; }
   @media (max-width: 640px) {
     .services { grid-template-columns: 1fr; }
     .financing { grid-template-columns: 1fr; }
@@ -4901,13 +5104,24 @@
            présents (`.nav-link`) sans en attendre un en particulier. -->
       <a class="nav-link" href="#pret-immobilier" data-nav="pret-immobilier">Prêt immobilier</a>
       <a class="nav-link" href="#assurance" data-nav="assurance">Assurance</a>
-      <a class="nav-link" href="#regroupement" data-nav="regroupement">Regroupement</a>
+      <a class="nav-link" href="#regroupement" data-nav="regroupement">Regroupement de crédits</a>
       <a class="nav-link" href="#pret-pro" data-nav="pret-pro">Financement pro</a>
-      <a class="nav-link" href="#recrutement" data-nav="recrutement">Nous rejoindre</a>
       <a class="nav-link" href="#partenariat" data-nav="partenariat">Partenariat</a>
       <a class="nav-link" href="#conseils" data-nav="conseils">Conseils</a>
-      <button class="nav-cta" data-nav="rdv">Prendre rendez-vous</button>
     </nav>
+    <!-- ⚠ DEUX BOUTONS, DEUX RÔLES, ET HORS DU GROUPE DE LIENS
+         (01/12/2026, Mickael : « plus de délimitation »). À gauche la rangée
+         de ce qu'on vend, à droite les deux façons de travailler avec
+         l'agence ; « Nous rejoindre » était noyé au milieu des produits, au
+         même poids qu'un prêt immobilier.
+         Dans le groupe de liens, ils passaient à la ligne avec eux dès que la
+         barre se repliait et l'entête montait à 174 px. Dehors, ils restent
+         en haut à côté du logo — et sur téléphone ils sont visibles en
+         permanence, au lieu d'être enfermés dans le panneau. -->
+    <div class="nav-actions">
+      <button class="nav-cta nav-cta-2" data-nav="recrutement">Nous rejoindre</button>
+      <button class="nav-cta" data-nav="rdv">Prendre rendez-vous</button>
+    </div>
   </div>
 </header>
 
@@ -9343,6 +9557,11 @@
 
   document.querySelector('.burger').addEventListener('click', function() {
     const open = document.getElementById('nav-links').classList.toggle('open');
+    /* La page se fige derrière le panneau, et la barre reprend sa hauteur
+       pleine pour que le panneau commence juste dessous. */
+    document.documentElement.classList.toggle('nav-ouvert', open);
+    if (open) document.documentElement.classList.remove('nav-compact');
+    else syncNav();
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
@@ -9358,18 +9577,42 @@
 
   // ---------- Le menu s'efface au-dessus du hero ----------
   const navEl = document.querySelector('.nav');
+  /* ⚠ ON MESURE LA HAUTEUR AU REPOS, pas celle du moment. `--nav-h` sert au
+     décalage négatif du hero et au point de départ du panneau du menu : mesurée
+     pendant que la barre est resserrée (ce qui arrive dès qu'on redimensionne
+     en ayant défilé), elle vaudrait 20 px de moins et le hero remonterait
+     d'autant. */
   const setNavHeight = () => {
+    const resserre = root.classList.contains('nav-compact');
+    if (resserre) root.classList.remove('nav-compact');
     document.documentElement.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
+    if (resserre) root.classList.add('nav-compact');
   };
   const syncNav = () => {
     const surAccueil = document.getElementById('page-accueil').classList.contains('is-active');
-    document.documentElement.classList.toggle('nav-over', surAccueil && window.scrollY < 40);
+    const enHaut = window.scrollY < 40;
+    document.documentElement.classList.toggle('nav-over', surAccueil && enHaut);
+    /* ⚠ MÊME SEUIL QUE `nav-over`, pour qu'il n'existe aucune fenêtre où la
+       barre serait à la fois transparente et resserrée.
+       ⚠ ET JAMAIS QUAND LE MENU EST OUVERT : le panneau part de `--nav-h`,
+       la hauteur au repos ; une barre resserrée le ferait commencer 20 px
+       trop bas et laisserait une bande de page visible au-dessus. */
+    const menuOuvert = document.getElementById('nav-links').classList.contains('open');
+    document.documentElement.classList.toggle('nav-compact', !enHaut && !menuOuvert);
   };
   setNavHeight();
   syncNav();
   window.addEventListener('resize', () => { setNavHeight(); syncNav(); });
   window.addEventListener('scroll', syncNav, { passive: true });
-  document.addEventListener('claude:page', syncNav);
+  /* ⚠ CHANGER DE PAGE REND LA PAGE AU DÉFILEMENT. Le verrou est posé à
+     l'ouverture du panneau ; sans cette ligne, naviguer depuis le panneau le
+     laisserait en place et la page resterait figée. Elle est ici et pas dans
+     la fonction de routage, parce que `generer-site.py` remplace ce bloc-là
+     en entier : elle n'y serait jamais partie en production. */
+  document.addEventListener('claude:page', () => {
+    document.documentElement.classList.remove('nav-ouvert');
+    syncNav();
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavHeight);
 
   // ---------- Le fil de la frise se dessine ----------
