@@ -111,6 +111,9 @@ PAGES = [
      'Frais de notaire à Nice en 2026 : le calcul complet',
      'Frais de notaire à Nice en 2026 : droits de mutation à 4,50\xa0% dans les Alpes-Maritimes, barème du notaire et calcul détaillé pour un achat de 400\xa0000\xa0€.'),
 
+    ('conseils-quotite-assurance-emprunteur-couple', 'conseils/quotite-assurance-emprunteur-couple', 'article',
+     'Quotité d’assurance emprunteur à deux : 50/50 ou 100/100 ?',
+     'Assurance emprunteur à deux : comment fonctionne la quotité, ce que change une répartition 50/50, 70/30 ou 100/100, et son effet sur le questionnaire de santé.'),
     ('rdv', 'prendre-rendez-vous', 'page',
      "Prendre rendez-vous avec un courtier à Nice",
      "Un premier échange sans engagement, en visioconférence ou par téléphone. "
@@ -340,6 +343,12 @@ DONNEES_AGENCE = '''<script type="application/ld+json">
 </script>
 ''' % {'site': SITE}
 
+# ⚠ DATE DE PUBLICATION DES ARTICLES POSÉS PAR article_auto.py (les sept
+# premiers, sans entrée ici, datent du 27/11/2026).
+DATES_ARTICLES = {
+    'quotite-assurance-emprunteur-couple': '2026-12-01',
+}
+
 def donnees_fil(pid, slug, titre):
     """Le fil d'Ariane que Google affiche sous le titre dans ses résultats."""
     if not slug:
@@ -350,6 +359,7 @@ def donnees_fil(pid, slug, titre):
         # extrait du PREMIER <script> du fichier source ; un bloc ld+json posé
         # dans un article passait devant et cassait la génération.
         nom = titre.split('|')[0].strip().replace('"', '\\"')
+        jour = DATES_ARTICLES.get(slug.split('/', 1)[1], '2026-11-27')
         return DONNEES_AGENCE + '''<script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -366,15 +376,15 @@ def donnees_fil(pid, slug, titre):
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "%s",
-  "datePublished": "2026-11-27",
-  "dateModified": "2026-11-27",
+  "datePublished": "%s",
+  "dateModified": "%s",
   "inLanguage": "fr-FR",
   "mainEntityOfPage": "%s/%s/",
   "author": { "@type": "Organization", "name": "La Référence Courtage" },
   "publisher": { "@type": "Organization", "name": "La Référence Courtage" }
 }
 </script>
-''' % (SITE, SITE, nom, nom, SITE, slug)
+''' % (SITE, SITE, nom, nom, jour, jour, SITE, slug)
     return DONNEES_AGENCE + '''<script type="application/ld+json">
 {
   "@context": "https://schema.org",
