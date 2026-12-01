@@ -5075,7 +5075,9 @@
   .pt-halo { fill: #2A93B8; transform-box: fill-box; transform-origin: center; animation: pt-halo 2.6s ease-out infinite; }
   @keyframes pt-halo { from { transform: scale(1); opacity: .45; } to { transform: scale(1.9); opacity: 0; } }
   .pt-pont text { font-family: var(--sans); fill: var(--ink); font-size: 14px; font-weight: 600; text-anchor: middle; }
-  .pt-pont .pt-g { text-anchor: start; font-size: 14px; }
+  .pt-pont .pt-g { text-anchor: start; font-size: 14.5px; }
+  .pt-defile { opacity: 0; transform-box: view-box; animation: pt-defile 10s calc(var(--k) * 2.5s) infinite both; }
+  @keyframes pt-defile { 0% { opacity: 0; transform: translateY(10px); } 4%, 21% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-10px); } }
   .pt-pont .pt-metier { stroke: var(--line-strong); }
   .pt-pont .pt-ic-s path { fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .pt-pont .pt-petit { font-size: 12.5px; fill: var(--ink-2); font-weight: 500; }
@@ -5124,7 +5126,7 @@
   .pt-courtier b { color: var(--ink); }
   @media (max-width: 900px) { .pt-grille, .pt-metiers-g { grid-template-columns: 1fr; } .pt-av-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-pont { max-width: 640px; margin: 0 auto; } }
   @media (max-width: 520px) { .pt-av-g { grid-template-columns: 1fr; } .pt-panneau { min-height: 0; } }
-  @media (prefers-reduced-motion: reduce) { .pt-statut, .pt-halo, .pt-panneau.change > * { animation: none; } .pt-tourne { animation: none; opacity: 0; } .pt-tourne:first-of-type { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .pt-defile { animation: none; } .pt-defile:not([style*="--k:0"]) { opacity: 0; } .pt-defile[style*="--k:0"] { opacity: 1; } .pt-statut, .pt-halo, .pt-panneau.change > * { animation: none; } .pt-tourne { animation: none; opacity: 0; } .pt-tourne:first-of-type { opacity: 1; } }
   /* --- comment ça se passe : la frise --- */
   .nr-etapes-s { --nr-et-fond: #E4F4F9; padding-block: clamp(56px, 7vw, 96px); scroll-margin-top: 90px; background: var(--nr-et-fond); }
   .nr-ex-tete { grid-column: 1 / -1; margin-top: clamp(28px, 4vw, 48px); }
