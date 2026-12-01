@@ -73,9 +73,20 @@
      d'autant. */
   const setNavHeight = () => {
     const resserre = root.classList.contains('nav-compact');
+    /* ⚠ COUPER LA TRANSITION AVANT DE LIRE. Retirer `nav-compact` lance une
+       transition du rembourrage de 9 vers 16 px (`.nav-inner`), et la lecture
+       synchrone qui suit rend la valeur de DÉPART — donc la hauteur compacte.
+       Mesuré le 01/12/2026 : `--nav-h` valait 73 px pour une barre de 87, et
+       le panneau du menu, calé dessus, commençait 14 px trop haut et glissait
+       derrière la barre. */
+    const inner = navEl.querySelector('.nav-inner');
+    const gardee = inner ? inner.style.transition : '';
+    if (inner) inner.style.transition = 'none';
     if (resserre) root.classList.remove('nav-compact');
+    if (inner) void inner.offsetHeight;
     document.documentElement.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
     if (resserre) root.classList.add('nav-compact');
+    if (inner) { void inner.offsetHeight; inner.style.transition = gardee; }
   };
   const syncNav = () => {
     const surAccueil = !!document.getElementById('page-accueil');

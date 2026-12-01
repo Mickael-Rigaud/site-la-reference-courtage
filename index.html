@@ -4367,18 +4367,19 @@
        continuait de défiler derrière le menu. */
     :root.nav-ouvert .nav-drawer {
       display: flex;
-      /* ⚠ PAS `position: fixed` AVEC `bottom: 0` : `.nav` porte un
-         `backdrop-filter`, et un backdrop-filter CRÉE UN BLOC CONTENEUR pour
-         les descendants fixes. Le panneau se plaçait donc dans les 87 px de
-         l'entête au lieu de la fenêtre : il mesurait 29 px de haut et laissait
-         voir la page derrière lui, sans la moindre erreur.
-         En absolu sous une barre `sticky`, il suit l'entête, et sa hauteur est
-         donnée explicitement. `dvh` plutôt que `vh` : sur téléphone, la barre
-         d'adresse du navigateur mange la différence. */
-      position: absolute;
-      top: 100%; left: 0; right: 0;
-      height: calc(100vh - var(--nav-h));
-      height: calc(100dvh - var(--nav-h));
+      /* ⚠ CALÉ SUR LA FENÊTRE, PAS SUR LA BARRE. En absolu sous une barre
+         `sticky`, le panneau suivait l'entête — y compris quand l'entête
+         cessait d'être collante et retombait 1800 px plus haut (voir la règle
+         du défilement plus bas). `bottom: 0` supprime aussi l'arithmétique
+         `100dvh - var(--nav-h)`, qui avait déjà produit un dépassement de
+         9 px sous le bas de l'écran.
+         ⚠ POUR QUE `fixed` SE CALE SUR LA FENÊTRE, le `backdrop-filter` de la
+         barre doit disparaître le temps de l'ouverture : un backdrop-filter
+         crée un bloc conteneur pour les descendants fixes. C'est le piège qui
+         avait fait renoncer à `fixed` la première fois — il est désamorcé
+         juste en dessous, pas contourné. */
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0; bottom: 0;
       background: var(--ground);
       border-top: 1px solid var(--line);
       flex-direction: column;
@@ -4389,6 +4390,24 @@
       overscroll-behavior: contain;
       animation: nav-voile .26s ease both;
       z-index: 1;
+    }
+    /* ⚠ SANS CECI, `position: fixed` CI-DESSUS SE CALERAIT SUR LA BARRE :
+       un `backdrop-filter` crée un bloc conteneur pour les descendants fixes.
+       La barre garde son fond opaque, donc la disparition du flou ne se voit
+       pas — et il n'y a de toute façon plus rien à flouter derrière, le
+       panneau couvre tout. */
+    :root.nav-ouvert .nav {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      /* ⚠ ET SANS TRANSITION : la barre anime son flou sur 350 ms, et
+         pendant ce temps la valeur calculée n'est pas encore `none`, donc le
+         bloc conteneur existe toujours. Le panneau s'affichait rétréci (29 px
+         mesurés) avant de sauter à sa taille. */
+      transition: none;
+      background: var(--ground);
+      /* La barre est la seule surface tactile hors du panneau : sans ceci, un
+         glissement dessus ferait défiler la page derrière. */
+      touch-action: none;
     }
     /* Les titres s'empilent ; le conteneur fait le reste. */
     :root.nav-ouvert .nav-links {
@@ -4493,13 +4512,19 @@
   /* Le bloc « sous 400 px » n'a plus d'objet : il ne servait qu'à faire tenir
      « Partenariat » dans la barre, et « Partenariat » est passé dans le
      panneau. */
-  /* ⚠ ET CETTE RÈGLE N'ÉTAIT DANS AUCUNE REQUÊTE DE MEDIA. Ouvrir le menu sur
-     téléphone puis élargir la fenêtre laissait `nav-ouvert` en place et
-     bloquait le défilement sur grand écran, sans burger visible pour le
-     débloquer. */
-  @media (max-width: 640px) {
-    :root.nav-ouvert, :root.nav-ouvert body { overflow: hidden; }
-  }
+  /* ⚠ ICI SE TROUVAIT `:root.nav-ouvert { overflow: hidden }`, ET C'ÉTAIT LA
+     CAUSE DU FIGEMENT SIGNALÉ LE 01/12/2026 : « quand je défile la page et que
+     j'appuie sur le hamburger, le site se fige ».
+     `overflow: hidden` sur `html` DÉSACTIVE `position: sticky` — le collant a
+     besoin d'un ancêtre qui défile. Mesuré à 1800 px de défilement : la barre
+     retombait à sa position statique, 1800 px au-dessus de la fenêtre, et le
+     panneau, posé en absolu par rapport à elle, partait avec (de -1724 à
+     -957). Plus de barre, plus de menu, et la page ne défilait plus.
+     ⚠ AUCUN ESSAI NE POUVAIT LE VOIR : ils ouvraient tous le menu EN HAUT de
+     page, où la position statique de la barre vaut zéro.
+     La page n'est plus figée du tout : le panneau est `fixed` et couvre la
+     fenêtre, il retient son propre défilement (`overscroll-behavior`), et la
+     barre ne répond plus au toucher pendant l'ouverture. */
   @media (max-width: 640px) {
     .services { grid-template-columns: 1fr; }
     .financing { grid-template-columns: 1fr; }
@@ -9780,9 +9805,20 @@
      d'autant. */
   const setNavHeight = () => {
     const resserre = root.classList.contains('nav-compact');
+    /* ⚠ COUPER LA TRANSITION AVANT DE LIRE. Retirer `nav-compact` lance une
+       transition du rembourrage de 9 vers 16 px (`.nav-inner`), et la lecture
+       synchrone qui suit rend la valeur de DÉPART — donc la hauteur compacte.
+       Mesuré le 01/12/2026 : `--nav-h` valait 73 px pour une barre de 87, et
+       le panneau du menu, calé dessus, commençait 14 px trop haut et glissait
+       derrière la barre. */
+    const inner = navEl.querySelector('.nav-inner');
+    const gardee = inner ? inner.style.transition : '';
+    if (inner) inner.style.transition = 'none';
     if (resserre) root.classList.remove('nav-compact');
+    if (inner) void inner.offsetHeight;
     document.documentElement.style.setProperty('--nav-h', navEl.offsetHeight + 'px');
     if (resserre) root.classList.add('nav-compact');
+    if (inner) { void inner.offsetHeight; inner.style.transition = gardee; }
   };
   const syncNav = () => {
     const surAccueil = document.getElementById('page-accueil').classList.contains('is-active');
