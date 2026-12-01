@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.c4328b3d.css">
+<link rel="stylesheet" href="/assets/style.c1d6d011.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,6 +67,14 @@
     <button class="burger" aria-label="Menu" aria-expanded="false">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="7" x2="19" y2="7"/><line x1="3" y1="15" x2="19" y2="15"/></svg>
     </button>
+    <!-- ⚠ UN CONTENEUR QUI S'EFFACE SUR GRAND ÉCRAN (01/12/2026, Mickael :
+         « sur le téléphone je voudrais que les boutons […] et partenariat
+         soient dans le menu hamburger à la fin »).
+         Le CSS ne déplace pas un élément d'un parent à l'autre : les trois
+         étaient des frères du panneau, pas des enfants. Réunis ici, ils
+         deviennent le panneau sous 560 px ; au-dessus, `display: contents`
+         efface ce conteneur et la barre ne change pas d'un pixel. -->
+    <div class="nav-drawer">
     <nav class="nav-links" id="nav-links">
       <!-- ⚠ PAS D'ENTRÉE « ACCUEIL » ICI (retirée le 30/11/2026, Mickael :
            « retire accueil du menu »). Rien n'est perdu : le logo, juste à
@@ -104,6 +112,7 @@
     <div class="nav-actions">
       <a href="/nous-rejoindre/" class="nav-cta nav-cta-2">Nous rejoindre</a>
       <a href="/prendre-rendez-vous/" class="nav-cta">Prendre rendez-vous</a>
+    </div>
     </div>
   </div>
 </header>

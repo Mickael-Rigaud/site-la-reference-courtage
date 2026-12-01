@@ -155,8 +155,10 @@
      elle-même et tient sur une seule ligne jusqu'à 1320 px — largeur
      mesurée, pas estimée.
      ⚠ TROIS ÉTATS, PAS DEUX : une seule ligne au-dessus de 1320, les titres
-     repliés sur leur propre rangée entre 1320 et 560, et le burger seulement
-     en dessous de 560. Le mot « seuil » désignait les deux à la fois dans les
+     repliés sur leur propre rangée entre 1320 et 640, et le burger seulement
+     en dessous de 640. Ce dernier seuil est lui aussi mesuré : sous ~615 px
+     les titres passent à deux rangées et l'entête saute de 120 à 204 px,
+     alors que le panneau tient tout en 77. Le mot « seuil » désignait les deux à la fois dans les
      commentaires précédents, et c'est ce qui les a rendus faux. */
   .nav-links {
     display: flex;
@@ -205,11 +207,17 @@
     gap: clamp(5px, 0.6vw, 9px);
     margin-left: clamp(4px, 0.6vw, 10px);
   }
+  /* ⚠ `display: contents` NE CHANGE QUE LA MISE EN BOÎTE, PAS L'ARBRE. Les
+     enfants redeviennent des éléments de flex de `.nav-inner`, mais les
+     sélecteurs continuent de voir ce conteneur : tout ce qui visait
+     `.nav-inner > …` doit viser `.nav-drawer > …`. Une règle qui ne mord
+     plus ne produit aucune erreur — la page est simplement fausse. */
+  .nav-drawer { display: contents; }
   /* ⚠ LE FILET EST PORTÉ PAR LE LIEN, pas par un élément à part : un
      séparateur en plus dans le markup serait un élément de flex de plus à
      gérer à chaque largeur. C'est lui qui donne la délimitation demandée
      entre ce qu'on vend et les façons de travailler avec l'agence. */
-  .nav-inner > .nav-link {
+  .nav-drawer > .nav-link {
     flex: 0 0 auto;
     margin-left: clamp(6px, 0.9vw, 14px);
     padding-left: clamp(10px, 1.1vw, 18px);
@@ -219,7 +227,7 @@
      rapport de contraste de 1,02 contre le ciel du hero — le filet était
      invisible précisément là où on demandait la délimitation. Le texte du menu
      y est déjà à l'encre ; le filet le suit, et passe à 1,55. */
-  :root.nav-over .nav-inner > .nav-link {
+  :root.nav-over .nav-drawer > .nav-link {
     border-left-color: color-mix(in oklab, var(--ink) 24%, transparent);
   }
   .nav-cta {
@@ -4294,18 +4302,18 @@
      ⚠ UN SEUIL SE REMESURE À CHAQUE FOIS QU'ON AJOUTE QUELQUE CHOSE À LA
      RANGÉE, et ce commentaire est publié tel quel : un chiffre périmé ici est
      un chiffre faux en ligne. */
-  /* ⚠ ENTRE 560 ET 1320 PX, LA BARRE SE REPLIE AU LIEU DE SE CACHER
+  /* ⚠ ENTRE 640 ET 1320 PX, LA BARRE SE REPLIE AU LIEU DE SE CACHER
      (01/12/2026, Mickael : « je veux les titres visibles »). Le logo et les
      deux boutons restent en haut, les six entrées passent dessous, centrées et
      à taille pleine. Elles sont lisibles là où un burger les escamotait.
      Les boutons suivent la même règle de repli : s'ils ne tiennent pas au bout
      de la rangée, ils passent à la ligne et se centrent à leur tour. Rien
      n'est posé en absolu, donc rien ne se chevauche à une largeur imprévue. */
-  @media (max-width: 1320px) and (min-width: 561px) {
+  @media (max-width: 1320px) and (min-width: 641px) {
     .nav-inner { flex-wrap: wrap; row-gap: 6px; padding-top: 12px; padding-bottom: 10px; }
     /* Les boutons restent sur la première rangée, les liens prennent la seconde. */
     .nav-actions { order: 2; }
-    .nav-inner > .nav-link { order: 2; }
+    .nav-drawer > .nav-link { order: 2; }
     .nav-links {
       order: 3;
       width: 100%;
@@ -4321,12 +4329,15 @@
     .burger { display: none; }
   }
 
-  @media (max-width: 560px) {
-    .nav-links { display: none; }
+  @media (max-width: 640px) {
+    /* ⚠ C'EST LE CONTENEUR QUI EST LE PANNEAU, et il est piloté par
+       `:root.nav-ouvert`, plus par `.nav-links.open` : la classe `open` vit
+       sur le groupe des titres, qui n'est qu'une partie du panneau. */
+    .nav-drawer { display: none; }
     /* ⚠ LE PANNEAU COUVRE LA PAGE. Il n'en couvrait que 465 px sur 812, et
        le contenu restait visible dessous : ça faisait inachevé, et la page
        continuait de défiler derrière le menu. */
-    .nav-links.open {
+    :root.nav-ouvert .nav-drawer {
       display: flex;
       /* ⚠ PAS `position: fixed` AVEC `bottom: 0` : `.nav` porte un
          `backdrop-filter`, et un backdrop-filter CRÉE UN BLOC CONTENEUR pour
@@ -4349,6 +4360,14 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       animation: nav-voile .26s ease both;
+      z-index: 1;
+    }
+    /* Les titres s'empilent ; le conteneur fait le reste. */
+    :root.nav-ouvert .nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
     }
     @keyframes nav-voile { from { opacity: 0; } to { opacity: 1; } }
     @keyframes nav-entre {
@@ -4368,7 +4387,11 @@
       gap: 7px;
     }
     .nav .propulse .img-pg { height: 16px; width: 56px; }
-    .nav-links.open .nav-link {
+    /* ⚠ TOUTES LES ENTRÉES DU PANNEAU, titres ET « Partenariat » : il est
+       enfant direct du conteneur, les autres sont dans le groupe. Les viser
+       par `.nav-links .nav-link` seul en aurait laissé un de côté, resté au
+       style de la barre au milieu de la liste. */
+    :root.nav-ouvert .nav-drawer .nav-link {
       padding: 16px 14px;
       border-radius: 12px;
       font-size: 16px;
@@ -4377,60 +4400,60 @@
       border-bottom: 1px solid var(--line);
       animation: nav-entre .34s cubic-bezier(.2,.8,.2,1) both;
     }
-    .nav-links.open .nav-link:last-of-type { border-bottom: none; }
+    /* « Partenariat » ferme la liste : c'est lui qui perd le filet du bas, et
+       il abandonne le filet vertical qu'il porte dans la barre. */
+    :root.nav-ouvert .nav-drawer > .nav-link {
+      border-bottom: none;
+      border-left: none;
+      padding-left: 14px;
+      margin-left: 0;
+      font-size: 16px;
+    }
     /* ⚠ LE SOULIGNEMENT N'A PAS DE SENS EMPILÉ : sept traits alignés sous
        sept lignes se liraient comme des séparateurs. La page courante se
        marque par un fond et un filet à gauche. */
-    .nav-links.open .nav-link::after { display: none; }
-    .nav-links.open .nav-link.is-active {
+    :root.nav-ouvert .nav-drawer .nav-link::after { display: none; }
+    :root.nav-ouvert .nav-drawer .nav-link.is-active {
       background: var(--sea-soft);
       box-shadow: inset 3px 0 0 var(--sea);
     }
-    .nav-links.open .nav-link:nth-child(1) { animation-delay: 0ms; }
-    .nav-links.open .nav-link:nth-child(2) { animation-delay: 32ms; }
-    .nav-links.open .nav-link:nth-child(3) { animation-delay: 64ms; }
-    .nav-links.open .nav-link:nth-child(4) { animation-delay: 96ms; }
-    .nav-links.open .nav-link:nth-child(5) { animation-delay: 128ms; }
-    .nav-links.open .nav-link:nth-child(6) { animation-delay: 160ms; }
+    /* ⚠ LA CASCADE NE PEUT PLUS TENIR SUR `nth-child` SEUL : les six entrées
+       sont réparties dans DEUX parents, et un compteur repart à un dans
+       chacun. Les cinq titres se comptent dans leur groupe, « Partenariat »
+       et les boutons reçoivent leur retard à part. */
+    :root.nav-ouvert .nav-links .nav-link:nth-child(1) { animation-delay: 0ms; }
+    :root.nav-ouvert .nav-links .nav-link:nth-child(2) { animation-delay: 32ms; }
+    :root.nav-ouvert .nav-links .nav-link:nth-child(3) { animation-delay: 64ms; }
+    :root.nav-ouvert .nav-links .nav-link:nth-child(4) { animation-delay: 96ms; }
+    :root.nav-ouvert .nav-links .nav-link:nth-child(5) { animation-delay: 128ms; }
+    :root.nav-ouvert .nav-drawer > .nav-link { animation-delay: 160ms; }
     @media (prefers-reduced-motion: reduce) {
-      .nav-links.open, .nav-links.open .nav-link { animation: none; }
+      :root.nav-ouvert .nav-drawer,
+      :root.nav-ouvert .nav-drawer .nav-link,
+      :root.nav-ouvert .nav-actions { animation: none; }
     }
-    /* ⚠ LES DEUX BOUTONS NE SONT PLUS DANS LE PANNEAU : ils vivent dans la
-       barre, visibles sans rien ouvrir. Mais logo + deux boutons + burger ne
-       tiennent pas sur la largeur d'un téléphone — la page débordait, mesuré
-       à 430 et 480 px. Ils partagent donc une rangée à eux, moitié-moitié :
-       une rangée chacun aurait donné une entête de 188 px. */
-    /* 143 px d'entête, décomposés : 32 de rembourrage, 54 la rangée du logo,
-       48 celle des boutons, 8 d'intervalle. Le rembourrage rend 12 px. */
-    .nav-inner { flex-wrap: wrap; row-gap: 8px; padding-top: 10px; padding-bottom: 10px; }
-    /* ⚠ `width: 100%` SUR LE CONTENEUR, ET RIEN D'AUTRE NE DÉCIDE. Deux
-       tentatives ont échoué avant : `flex: 1 1 0` laissait les boutons sur la
-       rangée du logo en les écrasant à 24 px de large (le texte sortait, la
-       page débordait), et `flex: 1 1 calc(50% - 6px)` donnait une rangée à
-       chacun, soit 195 px d'entête. */
-    /* ⚠ SUR TÉLÉPHONE, PARTENARIAT REMONTE SUR LA RANGÉE DU LOGO, pas sur
-       celle des boutons : à 390 px, le lien et les deux boutons réclamaient
-       359 px pour 358 disponibles. Le filet disparaît, il n'y a plus de
-       titres à séparer. */
-    .nav-inner > .nav-link {
-      order: 1;
-      border-left: none;
-      padding-left: 0;
-      margin-left: 0;
-      font-size: 13.5px;
+    /* ⚠ LA BARRE NE GARDE QUE LE LOGO ET LE BURGER (01/12/2026, Mickael).
+       Elle ne se replie donc plus : l'entête repasse de 131 px à la hauteur
+       d'une seule rangée. */
+    .nav-inner { flex-wrap: nowrap; }
+    /* ⚠ LES BOUTONS SONT À LA FIN DU PANNEAU, posés en bas. `margin-top:
+       auto` les descend au bas du panneau quand la liste est courte ; le
+       `padding-top` garde un écart quand elle est longue et que `auto`
+       retombe à zéro. */
+    :root.nav-ouvert .nav-actions {
+      width: 100%;
+      margin: auto 0 0;
+      padding-top: 22px;
+      flex-direction: column;
+      gap: 10px;
+      animation: nav-entre .34s cubic-bezier(.2,.8,.2,1) both;
+      animation-delay: 192ms;
     }
-    .nav-actions { order: 4; width: 100%; margin-left: 0; }
-    .nav-actions .nav-cta {
-      /* ⚠ `auto`, PAS `0` : avec une base de zéro les deux boutons se
-         partageaient la rangée en parts égales, et « Nous rejoindre » gardait
-         43 px de jeu pendant que « Prendre rendez-vous » débordait de son
-         bouton (1 px de trop à 360, 7 à 345, 16 à 320). Chacun part donc de
-         la largeur de son texte, et le reste se répartit. */
-      flex: 1 1 auto;
-      min-width: 0;
+    :root.nav-ouvert .nav-actions .nav-cta {
+      width: 100%;
       justify-content: center;
-      padding: 12px 10px;
-      font-size: 13.5px;
+      padding: 15px 20px;
+      font-size: 15.5px;
     }
     /* ⚠ LE BURGER EST DÉCLARÉ ICI, ET NULLE PART AILLEURS. Il s'était
        retrouvé dans un bloc « sous 400 px » lors d'une coupe : entre 401 et
@@ -4439,20 +4462,16 @@
        les liens. */
     .burger { display: block; order: 3; }
   }
-  /* ⚠ DIX PIXELS MANQUAIENT À LA RANGÉE DU LOGO SOUS 400 PX. Mesuré à 320 :
-     logo 164 + « Partenariat » 76 + burger 34 + trois intervalles de 8 = 298,
-     pour 288 disponibles. Le burger partait seul sur une rangée à lui et
-     l'entête montait à 182 px. On prend les dix pixels sur l'intervalle et
-     sur le libellé — rien d'autre.
-     ⚠ ET RIEN D'AUTRE N'ENTRE DANS CE BLOC : un bloc « sous 400 px » a déjà
-     englouti la déclaration du burger aujourd'hui, ce qui rendait le menu
-     inatteignable entre 401 et 560 px, sans la moindre erreur. */
-  @media (max-width: 400px) {
-    .nav-inner { gap: 6px; }
-    .nav-inner > .nav-link { font-size: 12.5px; }
+  /* Le bloc « sous 400 px » n'a plus d'objet : il ne servait qu'à faire tenir
+     « Partenariat » dans la barre, et « Partenariat » est passé dans le
+     panneau. */
+  /* ⚠ ET CETTE RÈGLE N'ÉTAIT DANS AUCUNE REQUÊTE DE MEDIA. Ouvrir le menu sur
+     téléphone puis élargir la fenêtre laissait `nav-ouvert` en place et
+     bloquait le défilement sur grand écran, sans burger visible pour le
+     débloquer. */
+  @media (max-width: 640px) {
+    :root.nav-ouvert, :root.nav-ouvert body { overflow: hidden; }
   }
-  /* La page ne défile plus derrière le panneau ouvert. */
-  :root.nav-ouvert, :root.nav-ouvert body { overflow: hidden; }
   @media (max-width: 640px) {
     .services { grid-template-columns: 1fr; }
     .financing { grid-template-columns: 1fr; }
