@@ -231,6 +231,18 @@
     border-left-color: color-mix(in oklab, var(--ink) 24%, transparent);
   }
   .nav-cta {
+    /* ⚠ CONTENEUR FLEX, ET C'EST CE QUI CENTRE LE TEXTE. `justify-content`
+       était déjà écrit plus bas, mais il ne s'applique qu'à un conteneur
+       flex. Dans la source c'est un `<button>`, centré par défaut, donc rien
+       ne se voyait ; generer-site.py le transforme en `<a>` pour que les
+       moteurs le suivent, et un `<a>` blockifié en élément de flex n'est pas
+       un conteneur flex. Mesuré sur la page publiée : 22 px de texte à
+       gauche, 219 à droite. Un défaut qui n'existait QUE sur le site
+       publié — le relire dans la source ne pouvait pas le montrer. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     padding: 11px clamp(12px, 1.1vw, 22px);
     white-space: nowrap;
     background: linear-gradient(135deg, var(--accent-2), var(--accent));
@@ -248,10 +260,13 @@
   /* ⚠ L'AZUR CONTRE L'ORANGE, et en contour plutôt qu'en aplat : le
      rendez-vous reste l'action principale, celui-ci la seconde. Deux aplats
      orange côte à côte se seraient disputé l'œil. */
+  /* ⚠ UN ENCADRÉ FRANCHEMENT BLEU (01/12/2026, Mickael). Le bord était à
+     34 % d'azur : sur le crème du panneau, le bouton se lisait comme une
+     pastille blanche à peine cernée. Il passe à l'azur plein. */
   .nav-cta-2 {
     background: var(--sea-soft);
     color: var(--sea-ink);
-    border: 1.5px solid color-mix(in oklab, var(--sea) 34%, transparent);
+    border: 1.5px solid var(--sea);
   }
   /* ⚠ LE SURVOL SE DOUBLE POUR LE CIEL DU HERO. Mesuré le 01/12 : `:hover`
      était bien actif et RIEN ne changeait sur l'accueil. `:root.nav-over
@@ -263,7 +278,7 @@
     color: var(--sea-ink);
     border-color: var(--sea);
   }
-  :root.nav-over .nav-cta-2:hover {
+  :root.nav-over:not(.nav-ouvert) .nav-cta-2:hover {
     background: color-mix(in oklab, #FFFFFF 88%, transparent);
     border-color: #FFFFFF;
     color: var(--sea-ink);
@@ -282,11 +297,18 @@
     .nav-cta-2 { transition: background .2s, border-color .2s; }
     .nav-cta-2:hover { transform: none; }
   }
-  /* Sur le ciel du hero, le fond doux disparaîtrait : on le pose en blanc
-     translucide pour que le bouton garde sa forme. */
-  :root.nav-over .nav-cta-2 {
-    background: color-mix(in oklab, #FFFFFF 62%, transparent);
-    border-color: color-mix(in oklab, #FFFFFF 70%, transparent);
+  /* ⚠ SUR LE CIEL DU HERO, LE BORD RESTE BLEU — c'est ce qui fait
+     l'« encadré bleu », et il doit se lire partout. Seul le fond passe au
+     blanc translucide : le bleu doux du bouton se confondrait avec le ciel,
+     qui est lui-même un dégradé bleu pâle. */
+  /* ⚠ `:not(.nav-ouvert)` N'EST PAS UNE PRÉCAUTION OISIVE : sur l'accueil,
+     en haut de page, menu ouvert, les deux classes sont vraies ensemble. Le
+     bouton prenait alors le fond pensé pour le ciel du hero alors qu'il est
+     posé sur le crème du panneau — il s'y lisait comme une pastille blanche,
+     pas comme un encadré bleu. */
+  :root.nav-over:not(.nav-ouvert) .nav-cta-2 {
+    background: color-mix(in oklab, #FFFFFF 70%, transparent);
+    border-color: var(--sea);
   }
   .nav-cta:active { transform: translateY(1px); }
   .burger { display: none; background: none; border: none; padding: 6px; color: var(--ink); }
