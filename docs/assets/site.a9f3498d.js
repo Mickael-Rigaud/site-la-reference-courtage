@@ -38,6 +38,13 @@
   }
 
   document.querySelector('.burger').addEventListener('click', function() {
+    /* ⚠ ON REMESURE L'ENTÊTE ICI, ET PAS SEULEMENT AU CHARGEMENT. Relevé sur
+       le site en ligne le 01/12/2026 : l'entête faisait 87,3 px et `--nav-h`
+       en annonçait 77. Le panneau part de `top: 100%` de la barre mais sa
+       hauteur vaut `100dvh - var(--nav-h)` : il dépassait de 9 px sous le bas
+       de l'écran et le dernier bouton s'en allait hors champ.
+       C'est au moment d'ouvrir que la valeur compte, pas avant. */
+    setNavHeight();
     const open = document.getElementById('nav-links').classList.toggle('open');
     /* La page se fige derrière le panneau, et la barre reprend sa hauteur
        pleine pour que le panneau commence juste dessous. */

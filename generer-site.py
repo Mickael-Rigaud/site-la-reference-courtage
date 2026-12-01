@@ -208,7 +208,12 @@ for pid in list(articles):
 debut_routage = js.index("  const pages = [")
 fin_routage = js.index("  document.querySelector('.burger').addEventListener")
 routage = js[debut_routage:fin_routage]
-assert 'hashchange' in routage and len(routage) < 2000, len(routage)
+# ⚠ CE PLAFOND EST UN GARDE-FOU, PAS UN BUDGET : il vérifie qu'on a bien
+#   découpé le routage et pas la moitié du script. Il était à 2000 pour un
+#   bloc qui en faisait 1996 le 01/12/2026 : la liste `pages` grandit à chaque
+#   article de conseils, donc le prochain aurait fait échouer la génération
+#   sans que rien ne soit cassé. On lui rend de la marge.
+assert 'hashchange' in routage and len(routage) < 4000, len(routage)
 
 NOUVEAU_DEBUT = """  // Chaque rubrique est une page à part entière : plus rien à afficher ou
   // masquer au clic. Restent les anciennes adresses en ancre, qui ont circulé
