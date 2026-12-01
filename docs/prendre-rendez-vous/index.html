@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.954b2713.css">
+<link rel="stylesheet" href="/assets/style.c4328b3d.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,9 +79,19 @@
       <a class="nav-link" href="/assurance-emprunteur/" >Assurance</a>
       <a class="nav-link" href="/regroupement-de-credits/" >Regroupement de crédits</a>
       <a class="nav-link" href="/financement-professionnel/" >Financement pro</a>
-      <a class="nav-link" href="/partenariat/" >Partenariat</a>
       <a class="nav-link" href="/conseils/" >Conseils</a>
     </nav>
+    <!-- ⚠ « PARTENARIAT » EST ICI, PAS DANS LA RANGÉE DES TITRES
+         (01/12/2026, Mickael). C'est la troisième façon de travailler avec
+         l'agence, pas un produit qu'on vend : il rejoint donc le groupe de
+         droite. Trois degrés se lisent alors — lien, bouton à contour,
+         bouton plein.
+         ⚠ PAS DE CLASSE EN PLUS SUR CE LIEN : generer-site.py pose l'état
+         « page courante » en remplaçant EXACTEMENT `class="nav-link"`.
+         Écrire `class="nav-link nav-aside"` l'aurait privé de son surlignage,
+         sans la moindre erreur. Son style vient de sa position : il est le
+         seul `.nav-link` enfant direct de `.nav-inner`. -->
+    <a class="nav-link" href="/partenariat/" >Partenariat</a>
     <!-- ⚠ DEUX BOUTONS, DEUX RÔLES, ET HORS DU GROUPE DE LIENS
          (01/12/2026, Mickael : « plus de délimitation »). À gauche la rangée
          de ce qu'on vend, à droite les deux façons de travailler avec

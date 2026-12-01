@@ -152,10 +152,10 @@
      entrées dont une longue, une taille fixe obligerait à choisir entre une
      barre à l'étroit sur grand écran et un repli prématuré. En laissant la
      taille et le rembourrage suivre la largeur, la rangée se resserre d'
-     elle-même et tient sur une seule ligne jusqu'à 1280 px — largeur
+     elle-même et tient sur une seule ligne jusqu'à 1320 px — largeur
      mesurée, pas estimée.
-     ⚠ TROIS ÉTATS, PAS DEUX : une seule ligne au-dessus de 1280, les titres
-     repliés sur leur propre rangée entre 1280 et 560, et le burger seulement
+     ⚠ TROIS ÉTATS, PAS DEUX : une seule ligne au-dessus de 1320, les titres
+     repliés sur leur propre rangée entre 1320 et 560, et le burger seulement
      en dessous de 560. Le mot « seuil » désignait les deux à la fois dans les
      commentaires précédents, et c'est ce qui les a rendus faux. */
   .nav-links {
@@ -205,6 +205,23 @@
     gap: clamp(5px, 0.6vw, 9px);
     margin-left: clamp(4px, 0.6vw, 10px);
   }
+  /* ⚠ LE FILET EST PORTÉ PAR LE LIEN, pas par un élément à part : un
+     séparateur en plus dans le markup serait un élément de flex de plus à
+     gérer à chaque largeur. C'est lui qui donne la délimitation demandée
+     entre ce qu'on vend et les façons de travailler avec l'agence. */
+  .nav-inner > .nav-link {
+    flex: 0 0 auto;
+    margin-left: clamp(6px, 0.9vw, 14px);
+    padding-left: clamp(10px, 1.1vw, 18px);
+    border-left: 1px solid var(--line);
+  }
+  /* ⚠ À L'ENCRE SUR LE CIEL, PAS EN BLANC. Mesuré : blanc à 55 % donnait un
+     rapport de contraste de 1,02 contre le ciel du hero — le filet était
+     invisible précisément là où on demandait la délimitation. Le texte du menu
+     y est déjà à l'encre ; le filet le suit, et passe à 1,55. */
+  :root.nav-over .nav-inner > .nav-link {
+    border-left-color: color-mix(in oklab, var(--ink) 24%, transparent);
+  }
   .nav-cta {
     padding: 11px clamp(12px, 1.1vw, 22px);
     white-space: nowrap;
@@ -228,10 +245,34 @@
     color: var(--sea-ink);
     border: 1.5px solid color-mix(in oklab, var(--sea) 34%, transparent);
   }
+  /* ⚠ LE SURVOL SE DOUBLE POUR LE CIEL DU HERO. Mesuré le 01/12 : `:hover`
+     était bien actif et RIEN ne changeait sur l'accueil. `:root.nav-over
+     .nav-cta-2` compte trois classes, `.nav-cta-2:hover` deux : la variante
+     du ciel recouvrait le survol. Une règle générale ne suffit pas quand un
+     état plus spécifique existe — il faut la décliner DANS cet état. */
   .nav-cta-2:hover {
-    background: color-mix(in oklab, var(--sea) 20%, #FFFFFF);
+    background: color-mix(in oklab, var(--sea) 18%, #FFFFFF);
     color: var(--sea-ink);
     border-color: var(--sea);
+  }
+  :root.nav-over .nav-cta-2:hover {
+    background: color-mix(in oklab, #FFFFFF 88%, transparent);
+    border-color: #FFFFFF;
+    color: var(--sea-ink);
+  }
+  /* Le bouton se soulève d'un pixel : le voisin orange descend au clic, les
+     deux répondent donc au doigt et à l'œil de la même façon. */
+  .nav-cta-2 { transition: background .2s, border-color .2s, transform .12s, box-shadow .2s; }
+  @media (hover: hover) {
+    .nav-cta-2:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--sea) 70%, transparent);
+    }
+  }
+  .nav-cta-2:active { transform: translateY(1px); box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-cta-2 { transition: background .2s, border-color .2s; }
+    .nav-cta-2:hover { transform: none; }
   }
   /* Sur le ciel du hero, le fond doux disparaîtrait : on le pose en blanc
      translucide pour que le bouton garde sa forme. */
@@ -4239,28 +4280,32 @@
     .foot-grid { grid-template-columns: 1fr 1fr; }
     .form-row { grid-template-columns: 1fr; }
   }
-  /* ⚠ 1280 PX, ET C'EST UNE MESURE, PAS UN CALCUL — REFAITE APRÈS L'AJOUT
-     DU SECOND BOUTON. Le seuil valait 1200, mesuré quand la rangée portait un
-     seul bouton. « Nous rejoindre » en ajoute 133 px plus un intervalle : la
-     rangée réclame désormais 1265 px de largeur CSS. Entre 1200 et 1265, la
-     page débordait horizontalement, et ce commentaire affirmait encore
-     « la barre tient à 1210 » — vrai la veille, faux depuis.
-     Relevé du jeu réel (la largeur du séparateur élastique) : 76 px à 1405,
-     59 à 1365, 23 à 1305, ZERO à 1265. D'où 1280.
+  /* ⚠ 1320 PX, ET C'EST UNE MESURE, PAS UN CALCUL — REFAITE À CHAQUE FOIS
+     QU'UN ÉLÉMENT REJOINT LA RANGÉE (trois fois le 01/12/2026). Le seuil valait
+     1200, mesuré quand la rangée portait un seul bouton. « Nous rejoindre »
+     en ajoute 133 px plus un intervalle, puis « Partenariat » 36 de plus : la
+     rangée a réclamé 1265 px, puis 1301 quand « Partenariat » l'a rejointe à
+     son tour. Le seuil a donc valu 1200, puis 1280, puis ceci.
+     Relevé du jeu réel (la largeur du séparateur élastique), après l'arrivée
+     de « Partenariat » : 49 px à 1385, 33 à 1345, 14 à 1315, ZERO à 1295.
+     D'où 1320 — qui se trouve être la valeur d'origine, revenue par un autre
+     chemin : la rangée avait maigri (libellé court, marges reprises), elle a
+     depuis regagné un bouton puis un lien. Même chiffre, autre raison.
      ⚠ UN SEUIL SE REMESURE À CHAQUE FOIS QU'ON AJOUTE QUELQUE CHOSE À LA
      RANGÉE, et ce commentaire est publié tel quel : un chiffre périmé ici est
      un chiffre faux en ligne. */
-  /* ⚠ ENTRE 560 ET 1280 PX, LA BARRE SE REPLIE AU LIEU DE SE CACHER
+  /* ⚠ ENTRE 560 ET 1320 PX, LA BARRE SE REPLIE AU LIEU DE SE CACHER
      (01/12/2026, Mickael : « je veux les titres visibles »). Le logo et les
      deux boutons restent en haut, les six entrées passent dessous, centrées et
      à taille pleine. Elles sont lisibles là où un burger les escamotait.
      Les boutons suivent la même règle de repli : s'ils ne tiennent pas au bout
      de la rangée, ils passent à la ligne et se centrent à leur tour. Rien
      n'est posé en absolu, donc rien ne se chevauche à une largeur imprévue. */
-  @media (max-width: 1280px) and (min-width: 561px) {
+  @media (max-width: 1320px) and (min-width: 561px) {
     .nav-inner { flex-wrap: wrap; row-gap: 6px; padding-top: 12px; padding-bottom: 10px; }
     /* Les boutons restent sur la première rangée, les liens prennent la seconde. */
     .nav-actions { order: 2; }
+    .nav-inner > .nav-link { order: 2; }
     .nav-links {
       order: 3;
       width: 100%;
@@ -4363,6 +4408,17 @@
        rangée du logo en les écrasant à 24 px de large (le texte sortait, la
        page débordait), et `flex: 1 1 calc(50% - 6px)` donnait une rangée à
        chacun, soit 195 px d'entête. */
+    /* ⚠ SUR TÉLÉPHONE, PARTENARIAT REMONTE SUR LA RANGÉE DU LOGO, pas sur
+       celle des boutons : à 390 px, le lien et les deux boutons réclamaient
+       359 px pour 358 disponibles. Le filet disparaît, il n'y a plus de
+       titres à séparer. */
+    .nav-inner > .nav-link {
+      order: 1;
+      border-left: none;
+      padding-left: 0;
+      margin-left: 0;
+      font-size: 13.5px;
+    }
     .nav-actions { order: 4; width: 100%; margin-left: 0; }
     .nav-actions .nav-cta {
       /* ⚠ `auto`, PAS `0` : avec une base de zéro les deux boutons se
@@ -4382,6 +4438,18 @@
        inatteignable. Sans erreur, et invisible à un test qui ne regarde que
        les liens. */
     .burger { display: block; order: 3; }
+  }
+  /* ⚠ DIX PIXELS MANQUAIENT À LA RANGÉE DU LOGO SOUS 400 PX. Mesuré à 320 :
+     logo 164 + « Partenariat » 76 + burger 34 + trois intervalles de 8 = 298,
+     pour 288 disponibles. Le burger partait seul sur une rangée à lui et
+     l'entête montait à 182 px. On prend les dix pixels sur l'intervalle et
+     sur le libellé — rien d'autre.
+     ⚠ ET RIEN D'AUTRE N'ENTRE DANS CE BLOC : un bloc « sous 400 px » a déjà
+     englouti la déclaration du burger aujourd'hui, ce qui rendait le menu
+     inatteignable entre 401 et 560 px, sans la moindre erreur. */
+  @media (max-width: 400px) {
+    .nav-inner { gap: 6px; }
+    .nav-inner > .nav-link { font-size: 12.5px; }
   }
   /* La page ne défile plus derrière le panneau ouvert. */
   :root.nav-ouvert, :root.nav-ouvert body { overflow: hidden; }
