@@ -34,51 +34,44 @@ SITE = 'https://www.lareferencecourtage.fr'
 PAGES = [
     ('accueil', '', 'accueil',
      "La Référence Courtage — Courtier en prêt immobilier à Nice",
-     "Agence de courtage indépendante à Nice, membre du réseau Pretto Galaxie. "
-     "Prêt immobilier, assurance emprunteur, regroupement de crédits, financement "
-     "professionnel. Aucun honoraire avant le déblocage des fonds."),
+     "Prêt immobilier, assurance emprunteur, regroupement de crédits, "
+     "financement pro à Nice. Courtier indépendant Pretto Galaxie, aucun "
+     "honoraire avant déblocage."),
 
     ('pret-immobilier', 'pret-immobilier', 'prestation',
-     "Prêt immobilier à Nice — courtier en crédit | La Référence Courtage",
+     "Courtier en prêt immobilier à Nice | La Référence Courtage",
      "Résidence principale, investissement locatif, construction ou VEFA : nous "
-     "montons votre dossier et négocions auprès de plus de cent banques via le "
-     "réseau Pretto Galaxie. Étude gratuite à Nice et partout en France."),
+     "négocions votre prêt auprès de plus de cent banques. Étude gratuite."),
 
     ('assurance', 'assurance-emprunteur', 'prestation',
-     "Assurance emprunteur à Nice — loi Lemoine | La Référence Courtage",
+     "Assurance emprunteur à Nice — loi Lemoine et substitution",
      "Changez d'assurance de prêt à tout moment grâce à la loi Lemoine. Nous "
-     "comparons coût et garanties, et prenons en charge les démarches de "
-     "substitution auprès de votre banque."),
+     "comparons coût et garanties et prenons les démarches en charge."),
 
     ('regroupement', 'regroupement-de-credits', 'prestation',
      "Regroupement de crédits à Nice | La Référence Courtage",
-     "Réunir vos crédits en une seule mensualité pour retrouver un budget lisible. "
-     "Nous vous présentons la mensualité, la durée et le coût total ensemble, sans "
-     "rien masquer."),
+     "Réunir vos crédits en une seule mensualité pour retrouver un budget "
+     "lisible. Mensualité, durée et coût total présentés ensemble."),
 
     ('pret-pro', 'financement-professionnel', 'prestation',
      "Financement professionnel à Nice — création, reprise, murs",
-     "Création d'entreprise, reprise de fonds de commerce, murs professionnels, "
-     "matériel ou crédit-bail : nous structurons votre dossier et sollicitons les "
-     "partenaires adaptés à votre projet."),
+     "Création d'entreprise, reprise de fonds de commerce, murs, matériel ou "
+     "crédit-bail : nous structurons votre dossier et sollicitons les banques."),
 
     ('simulateur', 'simulateur', 'outil',
-     "Simulateur de faisabilité — votre projet immobilier en 2 minutes",
-     "Vérifiez la faisabilité de votre projet immobilier : capacité d'emprunt, "
-     "taux d'endettement, apport et prêt à taux zéro. Avis de faisabilité "
-     "immédiat, gratuit et sans engagement."),
+     "Simulateur de prêt immobilier — faisabilité en 2 minutes",
+     "Vérifiez la faisabilité de votre projet : capacité d'emprunt, "
+     "endettement, apport et PTZ. Avis immédiat, gratuit et sans engagement."),
 
     ('recrutement', 'nous-rejoindre', 'page',
-     "Devenir courtier Pretto Galaxie à Nice — mentoring | La Référence Courtage",
-     "Courtier confirmé ou en reconversion : rejoignez Pretto Galaxie à Nice avec "
-     "un mentor dès votre premier dossier, 100+ banques et une rémunération "
-     "collective sur 5 niveaux. Sans droit d'entrée ni engagement."),
+     "Devenir courtier à Nice — réseau Pretto Galaxie et mentoring",
+     "Courtier confirmé ou en reconversion : un mentor dès le premier dossier, "
+     "100+ banques, rémunération sur 5 niveaux. Sans droit d'entrée."),
 
     ('partenariat', 'partenariat', 'page',
      "Partenariat apporteur d'affaires — agents immobiliers, CGP",
-     "Agents immobiliers, professionnels du bâtiment, conseils en gestion de "
-     "patrimoine, experts-comptables et notaires : confiez-nous le financement de "
-     "vos clients, nous prenons l'accompagnement en charge."),
+     "Agents immobiliers, professionnels du bâtiment, CGP, experts-comptables, "
+     "notaires : confiez-nous le financement, nous accompagnons vos clients."),
 
     # ⚠ LA PAGE CONSEILS ET SES ARTICLES (27/11/2026). Chaque article est une
     # page à part entière, à l'adresse /conseils/<slug>/ : c'est ce qui permet
@@ -86,7 +79,7 @@ PAGES = [
     # viennent de `poser_conseils.py` (index.html) ; le titre et la
     # description ci-dessous doivent rester ceux de son fichier d'article.
     ('conseils', 'conseils', 'page',
-     "Conseils prêt immobilier et crédit à Nice | La Référence Courtage",
+     "Conseils prêt immobilier à Nice | La Référence Courtage",
      "Taux d'endettement, apport, PTZ, frais de notaire, assurance emprunteur, "
      "regroupement de crédits : nos articles pour préparer votre projet à Nice."),
     ('conseils-taux-endettement-35', 'conseils/taux-endettement-35', 'article',
