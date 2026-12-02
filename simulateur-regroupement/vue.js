@@ -1372,6 +1372,12 @@ function envoyerAuCrm(v) {
   const miseAJour = envoye;
   derniereEmpreinte = e;
   envoye = true;
+  /* Mesure Meta (02/12/2026) : la PREMIÈRE transmission seulement, une
+     correction n'est pas un nouveau lead. Sans consentement, rien ne part. */
+  if (!miseAJour && window.lrcMeta) {
+    lrcMeta('Lead', { content_name: 'Regroupement de crédits' });
+    lrcMeta('SubmitApplication');
+  }
 
   const t = v.totaux;
   const recap = (miseAJour

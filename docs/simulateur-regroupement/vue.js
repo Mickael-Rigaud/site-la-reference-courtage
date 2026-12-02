@@ -14,8 +14,8 @@
    `.lampe`. Renommer l'une d'elles ne casse rien visiblement : la page
    s'affiche, simplement nue. Il faut donc la regarder, pas la supposer.
    ===================================================================== */
-import { questions, TYPES_CREDIT, CREDITS_MAX } from './parcours.js?v=70c94bce';
-import { verdict, totaux, fourchettePrete, seuilsPrets, BAREME, dureesProposees } from './moteur.js?v=70c94bce';
+import { questions, TYPES_CREDIT, CREDITS_MAX } from './parcours.js?v=4b52e479';
+import { verdict, totaux, fourchettePrete, seuilsPrets, BAREME, dureesProposees } from './moteur.js?v=4b52e479';
 
 const $ = (s) => document.querySelector(s);
 const R = {};              // les réponses, au fil du parcours
@@ -1372,6 +1372,12 @@ function envoyerAuCrm(v) {
   const miseAJour = envoye;
   derniereEmpreinte = e;
   envoye = true;
+  /* Mesure Meta (02/12/2026) : la PREMIÈRE transmission seulement, une
+     correction n'est pas un nouveau lead. Sans consentement, rien ne part. */
+  if (!miseAJour && window.lrcMeta) {
+    lrcMeta('Lead', { content_name: 'Regroupement de crédits' });
+    lrcMeta('SubmitApplication');
+  }
 
   const t = v.totaux;
   const recap = (miseAJour

@@ -326,6 +326,7 @@ GABARIT = '''<!doctype html>
 %(pied)s
 
 <script src="%(js)s" defer></script>
+<script src="/mesure-meta.js" defer></script>
 </body>
 </html>
 '''

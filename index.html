@@ -9663,7 +9663,8 @@
 
       <div class="legal-block">
         <h3>6. Cookies</h3>
-        <p>Le site n'utilise aucun cookie de mesure d'audience ni de traceur publicitaire. Seuls des cookies strictement nécessaires au fonctionnement du site peuvent être déposés ; ils ne requièrent pas votre consentement préalable.</p>
+        <p>Le site n'utilise aucun cookie de mesure d'audience. Seuls des cookies strictement nécessaires au fonctionnement du site peuvent être déposés ; ils ne requièrent pas votre consentement préalable.</p>
+        <p>Sur les pages des simulateurs et de prise de rendez-vous, un bandeau vous propose d'accepter ou de refuser la mesure de nos publicités par le pixel de Meta (Facebook, Instagram). Il n'est chargé que si vous l'acceptez : il indique alors à Meta que vous êtes arrivé depuis une de nos publicités et, le cas échéant, qu'une demande a été envoyée, afin d'en mesurer l'efficacité. Refuser ne change rien au fonctionnement du site, et votre demande nous parvient dans tous les cas. Pour revenir sur votre choix, effacez les données du site dans votre navigateur : le bandeau vous sera de nouveau proposé.</p>
         <p>La fréquentation du site est mesurée sans cookie : à chaque page consultée, seuls l'adresse de la page, le site d'où vous venez et le type d'écran (mobile, tablette, ordinateur) sont transmis, puis additionnés par jour. Rien n'est enregistré sur votre appareil, et ni votre adresse IP ni aucun identifiant ne sont conservés : ces chiffres ne permettent pas de vous reconnaître.</p>
       </div>
 
@@ -10874,6 +10875,9 @@
       statusEl.textContent = '';
       document.getElementById('d-slot').textContent =
         dateLongue(etat.jour) + ' à ' + enHeure(etat.heure);
+      /* Mesure Meta (02/12/2026) : un rendez-vous demandé est un lead pour la
+         publicité, qu'il soit confirmé ou à rappeler. Sans consentement, rien ne part. */
+      if (window.lrcMeta) { lrcMeta('Lead', { content_name: 'Prise de rendez-vous' }); lrcMeta('Schedule'); }
       document.querySelector('#rdv-done h3').textContent =
         confirme ? 'Rendez-vous confirmé' : 'Demande envoyée';
       document.getElementById('d-msg').textContent = confirme

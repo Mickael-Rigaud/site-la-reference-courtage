@@ -218,7 +218,14 @@ remplacer('const SUIVI_ACTIF = true;',
 remplacer('function signalerEtape(nom){',
           'function signalerEtape(nom){ return;   /* signalement d’ecran non branche */',
           ou='signalement decran')
-remplacer('META_PIXEL: "1077448224691701"', 'META_PIXEL: ""', ou='pixel')
+# 02/12/2026 : le pixel de La Référence Courtage. UNE seule source, la ligne
+# `var PIXEL = '…'` de extras/mesure-meta.js (pages rendez-vous et
+# regroupement) : deux numéros écrits à deux endroits finiraient par diverger.
+import re as _re
+_mm = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'extras', 'mesure-meta.js'),
+              encoding='utf-8').read()
+PIXEL_LRC = _re.search(r"var PIXEL = '(\d*)'", _mm).group(1)
+remplacer('META_PIXEL: "1077448224691701"', 'META_PIXEL: "%s"' % PIXEL_LRC, ou='pixel')
 
 # ---------------------------------------------------------------------
 # Le message du feu rouge, lui, doit partir.

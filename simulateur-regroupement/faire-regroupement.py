@@ -166,6 +166,7 @@ PAGE = u"""<!doctype html>
 </div>
 <footer id="pied"></footer>
 <script type="module" src="vue.js?v=%(v)s"></script>
+<script src="/mesure-meta.js" defer></script>
 </body>
 </html>
 """ % {'style': STYLE, 'ciel': CIEL, 'entete': ENTETE, 'v': V}

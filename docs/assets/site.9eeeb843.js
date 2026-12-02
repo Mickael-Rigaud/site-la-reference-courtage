@@ -1097,6 +1097,9 @@
       statusEl.textContent = '';
       document.getElementById('d-slot').textContent =
         dateLongue(etat.jour) + ' à ' + enHeure(etat.heure);
+      /* Mesure Meta (02/12/2026) : un rendez-vous demandé est un lead pour la
+         publicité, qu'il soit confirmé ou à rappeler. Sans consentement, rien ne part. */
+      if (window.lrcMeta) { lrcMeta('Lead', { content_name: 'Prise de rendez-vous' }); lrcMeta('Schedule'); }
       document.querySelector('#rdv-done h3').textContent =
         confirme ? 'Rendez-vous confirmé' : 'Demande envoyée';
       document.getElementById('d-msg').textContent = confirme
