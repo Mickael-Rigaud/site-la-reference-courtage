@@ -416,12 +416,34 @@ for pid, slug, genre, titre, desc in PAGES:
     os.makedirs(dossier, exist_ok=True)
     io.open(os.path.join(dossier, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
 
-# la page servie quand l'adresse ne correspond à rien
-shutil.copy(os.path.join(DST, 'index.html'), os.path.join(DST, '200.html'))
-# GitHub Pages sert `404.html` quand l'adresse demandée n'existe pas.
-# Sans ce fichier, le visiteur tombe sur la page noire de GitHub, qui ne
-# ressemble à rien et ne propose aucun chemin de retour.
-shutil.copy(os.path.join(DST, 'index.html'), os.path.join(DST, '404.html'))
+# ⚠ LES DEUX COPIES DE L'ACCUEIL NE DOIVENT PAS ÊTRE INDEXABLES.
+# `404.html` est la page que GitHub Pages sert quand l'adresse n'existe pas :
+# sans elle, le visiteur tombe sur la page noire de GitHub, qui ne ressemble
+# à rien et ne propose aucun chemin de retour. `200.html` est la même copie,
+# pour un hébergement qui en attendrait une.
+# MAIS LES DEUX FICHIERS SONT ATTEIGNABLES EN DIRECT, et mesuré en ligne le
+# 03/12/2026 ils répondaient HTTP 200 avec les 141 Ko de l'accueil et
+# `index, follow`. Pour `404.html` c'est le motif que Google nomme
+# « soft 404 » : une page qui annonce que tout va bien alors que l'adresse
+# demandée n'existe pas.
+# ⚠ UNE BALISE CANONIQUE N'EST QU'UNE INDICATION, PAS UNE INTERDICTION : les
+# deux en portaient une vers l'accueil, et ça n'a pas suffi à les sortir de
+# l'index. `noindex` est l'instruction.
+# ⚠ ON GARDE `follow` : ces pages portent le menu complet, et laisser Google
+# suivre leurs liens aide l'exploration. Seule l'indexation est refusée.
+_accueil = io.open(os.path.join(DST, 'index.html'), encoding='utf-8').read()
+_avant = '<meta name="robots" content="index, follow">'
+_apres = '<meta name="robots" content="noindex, follow">'
+# ⚠ ON COMPTE AVANT DE REMPLACER : une copie muette ne préviendrait jamais
+#   que la balise a changé de forme, et les deux pages repartiraient
+#   indexables sans que rien ne le signale.
+assert _accueil.count(_avant) == 1, (
+    "l'accueil ne porte plus exactement %r : les copies 200/404 "
+    "repartiraient indexables en silence" % _avant)
+_repli = _accueil.replace(_avant, _apres, 1)
+for _nom in ('200.html', '404.html'):
+    io.open(os.path.join(DST, _nom), 'w', encoding='utf-8',
+            newline='\n').write(_repli)
 
 # ---------------------------------------------------------------------
 # Les à-côtés
