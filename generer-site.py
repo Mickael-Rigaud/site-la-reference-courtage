@@ -241,6 +241,149 @@ def poser_ressource(nom, ext, contenu):
     io.open(os.path.join(DST, 'assets', fichier), 'w', encoding='utf-8', newline='\n').write(contenu)
     return '/assets/' + fichier
 
+# ---------------------------------------------------------------------
+# Les commentaires restent dans index.html, pas dans ce qu'on telecharge
+# ---------------------------------------------------------------------
+# ⚠ UNE COUPE NAIVE AVALE UNE CHAINE. Un `/*` dans une chaine, un `//` dans
+# une adresse https://, un gabarit entre accents graves, une expression
+# reguliere : tous contiennent les motifs qu'on cherche a retirer. On suit
+# donc le texte caractere par caractere.
+def sans_commentaires_css(src):
+    """Retire les commentaires CSS, en respectant les chaines."""
+    out, i, n = [], 0, len(src)
+    while i < n:
+        c = src[i]
+        if c in '"\'':
+            j = i + 1
+            while j < n:
+                if src[j] == '\\':
+                    j += 2
+                    continue
+                if src[j] == c:
+                    j += 1
+                    break
+                j += 1
+            out.append(src[i:j]); i = j
+        elif c == '/' and src[i + 1:i + 2] == '*':
+            j = src.find('*/', i + 2)
+            if j < 0:
+                raise SystemExit('ARRET : commentaire CSS non ferme')
+            # ⚠ ON LAISSE UNE ESPACE : deux declarations separees par le seul
+            #   commentaire se colleraient en une seule, invalide.
+            out.append(' '); i = j + 2
+        else:
+            out.append(c); i += 1
+    return ''.join(out)
+
+
+# ⚠ UN `/` COMMENCE SOIT UNE DIVISION, SOIT UNE EXPRESSION REGULIERE, et
+#   seul ce qui precede permet de trancher. On garde donc le dernier caractere
+#   significatif emis.
+_AVANT_REGEX = set('(,=:[!&|?{};+-*%~^<>') | {'\n'}
+_MOTS_REGEX = ('return', 'typeof', 'instanceof', 'in', 'of', 'new', 'delete',
+               'void', 'case', 'do', 'else', 'yield', 'await')
+
+
+def sans_commentaires_js(src):
+    """Retire les commentaires JS, en respectant chaines, gabarits et regex."""
+    out, i, n = [], 0, len(src)
+    pile = []          # imbrication des gabarits `...${ ... }...`
+    dernier = '\n'     # dernier caractere significatif ecrit
+
+    def mot_avant():
+        txt = ''.join(out)
+        k = len(txt)
+        while k and txt[k - 1].isspace():
+            k -= 1
+        d = k
+        while d and (txt[d - 1].isalpha() or txt[d - 1] == '_'):
+            d -= 1
+        return txt[d:k]
+
+    while i < n:
+        c = src[i]
+        if c in '"\'':
+            j = i + 1
+            while j < n:
+                if src[j] == '\\':
+                    j += 2
+                    continue
+                if src[j] == c:
+                    j += 1
+                    break
+                j += 1
+            out.append(src[i:j]); dernier = c; i = j
+        elif c == '`':
+            # gabarit : on le recopie tel quel, en suivant les ${ }
+            j, prof = i + 1, 0
+            while j < n:
+                if src[j] == '\\':
+                    j += 2
+                    continue
+                if src[j] == '$' and src[j + 1:j + 2] == '{':
+                    prof += 1; j += 2; continue
+                if src[j] == '}' and prof:
+                    prof -= 1; j += 1; continue
+                if src[j] == '`' and not prof:
+                    j += 1
+                    break
+                j += 1
+            out.append(src[i:j]); dernier = '`'; i = j
+        elif c == '/' and src[i + 1:i + 2] == '*':
+            j = src.find('*/', i + 2)
+            if j < 0:
+                raise SystemExit('ARRET : commentaire JS non ferme')
+            # un saut de ligne si le commentaire en contenait un : sans lui,
+            # le code d'apres remonterait sur une ligne // precedente.
+            out.append('\n' if '\n' in src[i:j] else ' ')
+            i = j + 2
+        elif c == '/' and src[i + 1:i + 2] == '/':
+            j = src.find('\n', i)
+            i = n if j < 0 else j            # le saut de ligne est conserve
+        elif c == '/' and (dernier in _AVANT_REGEX or mot_avant() in _MOTS_REGEX):
+            # expression reguliere : on la recopie, classes [..] comprises
+            j, classe = i + 1, False
+            while j < n:
+                if src[j] == '\\':
+                    j += 2
+                    continue
+                if src[j] == '[':
+                    classe = True
+                elif src[j] == ']':
+                    classe = False
+                elif src[j] == '/' and not classe:
+                    j += 1
+                    break
+                elif src[j] == '\n':
+                    break
+                j += 1
+            while j < n and src[j].isalpha():
+                j += 1                        # les drapeaux g i m s u y
+            out.append(src[i:j]); dernier = '/'; i = j
+        else:
+            out.append(c)
+            if not c.isspace():
+                dernier = c
+            i += 1
+    return ''.join(out)
+
+
+_css_av, _js_av = len(css.encode('utf-8')), len(js.encode('utf-8'))
+css = sans_commentaires_css(css)
+js = sans_commentaires_js(js)
+# ⚠ DES GARDES, PAS UNE CONFIANCE. Si la coupe emportait du code, le fichier
+#   maigrirait beaucoup trop ; si elle ne mordait pas, pas assez.
+for _nom, _av, _ap in (('la feuille', _css_av, len(css.encode('utf-8'))),
+                       ('le script', _js_av, len(js.encode('utf-8')))):
+    _part = 1 - _ap / float(_av)
+    assert 0.05 < _part < 0.45, (
+        '%s a perdu %.0f %% de son poids : hors de la plage attendue '
+        '(5 a 45 %%), la coupe a emporte autre chose que des commentaires'
+        % (_nom, _part * 100))
+print('commentaires retires : %.1f Ko de la feuille, %.1f Ko du script'
+      % ((_css_av - len(css.encode('utf-8'))) / 1024.0,
+         (_js_av - len(js.encode('utf-8'))) / 1024.0))
+
 URL_CSS = poser_ressource('style', 'css', css)
 URL_JS = poser_ressource('site', 'js', js)
 

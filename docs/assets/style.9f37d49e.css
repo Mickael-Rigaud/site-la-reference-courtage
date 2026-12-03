@@ -1,6 +1,6 @@
 
   :root {
-    /* ---- Côte d'Azur — clair par défaut ---- */
+     
     --ground: #FFFCF6;
     --ground-2: #FFF3E2;
     --ground-3: #FFFFFF;
@@ -57,7 +57,7 @@
   button { font: inherit; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-  /* ---------- NAV ---------- */
+   
   .nav {
     position: sticky;
     top: 0;
@@ -68,23 +68,18 @@
     border-bottom: 1px solid var(--line);
     transition: background .35s ease, border-color .35s ease, backdrop-filter .35s ease;
   }
-  /* en haut de l'accueil, le menu s'efface et laisse voir le ciel du hero */
+   
   :root.nav-over .nav {
     background: transparent;
     border-bottom-color: transparent;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-  /* Sur le ciel du hero, le texte passe à l'encre pleine et le trait au blanc :
-     l'orange de l'accent s'y perdrait. */
+   
   :root.nav-over .nav-link { color: var(--ink); }
   :root.nav-over .nav-link::after { background: #FFFFFF; }
   @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
-  /* ⚠ 220 PX ÉTAIENT PERDUS EN MARGES (110 de chaque côté, mesuré le
-     01/12/2026). C'est là qu'on reprend la place nécessaire pour écrire
-     « Regroupement de crédits » en entier ET garder la rangée sur une seule
-     ligne le plus bas possible. L'entête s'étend désormais vers les bords au
-     lieu de flotter dans une bande étroite. */
+   
   .nav-inner {
     padding: 16px clamp(16px, 3.4vw, 76px);
     display: flex;
@@ -93,9 +88,7 @@
     gap: clamp(8px, 1vw, 14px);
     transition: padding .3s ease;
   }
-  /* ⚠ LA BARRE SE RESSERRE DÈS QU'ON QUITTE LE HAUT DE LA PAGE. Elle ne
-     change que de rembourrage et d'épaisseur visuelle — voir le commentaire
-     de `setNavHeight`, qui mesure la hauteur AU REPOS. */
+   
   :root.nav-compact .nav-inner { padding-top: 9px; padding-bottom: 9px; }
   :root.nav-compact .brand-logo { --logo-h: 33px; }
   :root.nav-compact .nav {
@@ -116,9 +109,7 @@
     letter-spacing: -0.01em;
     color: var(--ink);
   }
-  /* Le lockup respecte les proportions du fichier fourni par Mickaël :
-     le nom fait trois fois la hauteur du symbole, et pose sur une ligne
-     de base située un peu au-dessus du pied des barres. */
+   
   .brand-logo {
     --logo-h: 39px;
     flex: 0 0 auto;
@@ -148,18 +139,7 @@
     min-width: 0;
   }
   .nav-spacer { flex: 1; }
-  /* ⚠ TOUT EST FLUIDE ICI, et ce n'est pas de la coquetterie : avec six
-     entrées dont une longue, une taille fixe obligerait à choisir entre une
-     barre à l'étroit sur grand écran et un repli prématuré. En laissant la
-     taille et le rembourrage suivre la largeur, la rangée se resserre d'
-     elle-même et tient sur une seule ligne jusqu'à 1320 px — largeur
-     mesurée, pas estimée.
-     ⚠ TROIS ÉTATS, PAS DEUX : une seule ligne au-dessus de 1320, les titres
-     repliés sur leur propre rangée entre 1320 et 640, et le burger seulement
-     en dessous de 640. Ce dernier seuil est lui aussi mesuré : sous ~615 px
-     les titres passent à deux rangées et l'entête saute de 120 à 204 px,
-     alors que le panneau tient tout en 77. Le mot « seuil » désignait les deux à la fois dans les
-     commentaires précédents, et c'est ce qui les a rendus faux. */
+   
   .nav-links {
     display: flex;
     flex: 0 0 auto;
@@ -175,11 +155,7 @@
     color: var(--ink-2);
     transition: color .2s;
   }
-  /* ⚠ UN SOULIGNEMENT QUI S'OUVRE DEPUIS LE CENTRE, plus une pastille grise.
-     La pastille ajoutait un bloc coloré derrière chaque mot survolé et
-     alourdissait une barre déjà dense ; le trait ne prend aucune place et se
-     lit instantanément. Il est sous le texte, donc il n'élargit jamais le
-     lien — ce qui compte quand la place est comptée. */
+   
   .nav-link::after {
     content: '';
     position: absolute;
@@ -196,10 +172,7 @@
   .nav-link.is-active { color: var(--ink); font-weight: 650; }
   .nav-link.is-active::after { left: 11%; right: 11%; }
   @media (prefers-reduced-motion: reduce) { .nav-link::after { transition: none; } }
-  /* ⚠ LA PAIRE DE BOUTONS EST UN BLOC. C'est ce bloc qui porte la marge de
-     gauche et l'intervalle entre les deux, et c'est lui qu'on envoie sur une
-     rangée à lui sur téléphone. Sans conteneur, le retour à la ligne se
-     décidait bouton par bouton et la rangée du logo absorbait le premier. */
+   
   .nav-actions {
     display: flex;
     align-items: center;
@@ -207,38 +180,21 @@
     gap: clamp(5px, 0.6vw, 9px);
     margin-left: clamp(4px, 0.6vw, 10px);
   }
-  /* ⚠ `display: contents` NE CHANGE QUE LA MISE EN BOÎTE, PAS L'ARBRE. Les
-     enfants redeviennent des éléments de flex de `.nav-inner`, mais les
-     sélecteurs continuent de voir ce conteneur : tout ce qui visait
-     `.nav-inner > …` doit viser `.nav-drawer > …`. Une règle qui ne mord
-     plus ne produit aucune erreur — la page est simplement fausse. */
+   
   .nav-drawer { display: contents; }
-  /* ⚠ LE FILET EST PORTÉ PAR LE LIEN, pas par un élément à part : un
-     séparateur en plus dans le markup serait un élément de flex de plus à
-     gérer à chaque largeur. C'est lui qui donne la délimitation demandée
-     entre ce qu'on vend et les façons de travailler avec l'agence. */
+   
   .nav-drawer > .nav-link {
     flex: 0 0 auto;
     margin-left: clamp(6px, 0.9vw, 14px);
     padding-left: clamp(10px, 1.1vw, 18px);
     border-left: 1px solid var(--line);
   }
-  /* ⚠ À L'ENCRE SUR LE CIEL, PAS EN BLANC. Mesuré : blanc à 55 % donnait un
-     rapport de contraste de 1,02 contre le ciel du hero — le filet était
-     invisible précisément là où on demandait la délimitation. Le texte du menu
-     y est déjà à l'encre ; le filet le suit, et passe à 1,55. */
+   
   :root.nav-over .nav-drawer > .nav-link {
     border-left-color: color-mix(in oklab, var(--ink) 24%, transparent);
   }
   .nav-cta {
-    /* ⚠ CONTENEUR FLEX, ET C'EST CE QUI CENTRE LE TEXTE. `justify-content`
-       était déjà écrit plus bas, mais il ne s'applique qu'à un conteneur
-       flex. Dans la source c'est un `<button>`, centré par défaut, donc rien
-       ne se voyait ; generer-site.py le transforme en `<a>` pour que les
-       moteurs le suivent, et un `<a>` blockifié en élément de flex n'est pas
-       un conteneur flex. Mesuré sur la page publiée : 22 px de texte à
-       gauche, 219 à droite. Un défaut qui n'existait QUE sur le site
-       publié — le relire dans la source ne pouvait pas le montrer. */
+     
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -249,30 +205,20 @@
     color: #fff;
     font-size: 14px;
     font-weight: 600;
-    /* ⚠ UN BORD TRANSPARENT, PAS « none » : le bouton voisin en porte un de
-       1,5 px, et sans celui-ci les deux boites faisaient 43,70 et 46,70 px.
-       Côte à côte, 3 px d'écart se voient. */
+     
     border: 1.5px solid transparent;
     border-radius: 999px;
     transition: background .18s, transform .1s;
   }
   .nav-cta:hover { background: linear-gradient(135deg, var(--accent-2), var(--mimosa)); color: #15384E; }
-  /* ⚠ L'AZUR CONTRE L'ORANGE, et en contour plutôt qu'en aplat : le
-     rendez-vous reste l'action principale, celui-ci la seconde. Deux aplats
-     orange côte à côte se seraient disputé l'œil. */
-  /* ⚠ UN ENCADRÉ FRANCHEMENT BLEU (01/12/2026, Mickael). Le bord était à
-     34 % d'azur : sur le crème du panneau, le bouton se lisait comme une
-     pastille blanche à peine cernée. Il passe à l'azur plein. */
+   
+   
   .nav-cta-2 {
     background: var(--sea-soft);
     color: var(--sea-ink);
     border: 1.5px solid var(--sea);
   }
-  /* ⚠ LE SURVOL SE DOUBLE POUR LE CIEL DU HERO. Mesuré le 01/12 : `:hover`
-     était bien actif et RIEN ne changeait sur l'accueil. `:root.nav-over
-     .nav-cta-2` compte trois classes, `.nav-cta-2:hover` deux : la variante
-     du ciel recouvrait le survol. Une règle générale ne suffit pas quand un
-     état plus spécifique existe — il faut la décliner DANS cet état. */
+   
   .nav-cta-2:hover {
     background: color-mix(in oklab, var(--sea) 18%, #FFFFFF);
     color: var(--sea-ink);
@@ -283,8 +229,7 @@
     border-color: #FFFFFF;
     color: var(--sea-ink);
   }
-  /* Le bouton se soulève d'un pixel : le voisin orange descend au clic, les
-     deux répondent donc au doigt et à l'œil de la même façon. */
+   
   .nav-cta-2 { transition: background .2s, border-color .2s, transform .12s, box-shadow .2s; }
   @media (hover: hover) {
     .nav-cta-2:hover {
@@ -297,24 +242,15 @@
     .nav-cta-2 { transition: background .2s, border-color .2s; }
     .nav-cta-2:hover { transform: none; }
   }
-  /* ⚠ SUR LE CIEL DU HERO, LE BORD RESTE BLEU — c'est ce qui fait
-     l'« encadré bleu », et il doit se lire partout. Seul le fond passe au
-     blanc translucide : le bleu doux du bouton se confondrait avec le ciel,
-     qui est lui-même un dégradé bleu pâle. */
-  /* ⚠ `:not(.nav-ouvert)` N'EST PAS UNE PRÉCAUTION OISIVE : sur l'accueil,
-     en haut de page, menu ouvert, les deux classes sont vraies ensemble. Le
-     bouton prenait alors le fond pensé pour le ciel du hero alors qu'il est
-     posé sur le crème du panneau — il s'y lisait comme une pastille blanche,
-     pas comme un encadré bleu. */
+   
+   
   :root.nav-over:not(.nav-ouvert) .nav-cta-2 {
     background: color-mix(in oklab, #FFFFFF 70%, transparent);
     border-color: var(--sea);
   }
   .nav-cta:active { transform: translateY(1px); }
   .burger { display: none; background: none; border: none; padding: 6px; color: var(--ink); }
-  /* ⚠ DEUX TRAITS QUI DEVIENNENT UNE CROIX. Le dessin n'en porte que deux, et
-     c'est un avantage : pas de troisième trait à faire disparaître au milieu,
-     qui est ce qui rate le plus souvent dans cette animation. */
+   
   .burger svg line {
     transition: transform .3s cubic-bezier(.2,.8,.2,1);
     transform-origin: 11px 11px;
@@ -323,11 +259,10 @@
   .burger[aria-expanded="true"] svg line:last-child { transform: translateY(-4px) rotate(-45deg); }
   @media (prefers-reduced-motion: reduce) { .burger svg line { transition: none; } }
 
-  /* ---------- PAGES ---------- */
+   
   .page { display: none; }
   .page.is-active { display: block; animation: fade .35s ease both; }
-  /* fondu seul : un transform ici créerait un contexte qui casse le
-     positionnement fixe du décor de fond */
+   
   @keyframes fade {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -340,7 +275,7 @@
     padding: 0 var(--pad);
   }
 
-  /* ---------- HERO ---------- */
+   
   .hero {
     position: relative;
     overflow: hidden;
@@ -353,7 +288,7 @@
       var(--sky-4) 100%);
   }
 
-  /* le soleil, posé haut à droite */
+   
   .hero-sun {
     position: absolute;
     top: clamp(-60px, -2vw, -10px);
@@ -400,7 +335,7 @@
   .hero-text .headline { max-width: 14ch; margin-bottom: 18px; }
   .hero-text .lede { max-width: 50ch; }
 
-  /* les deux chiffres passent en une ligne sous les boutons */
+   
   .hero-facts {
     margin-top: 18px;
     display: flex;
@@ -416,7 +351,7 @@
     font-variant-numeric: lining-nums tabular-nums;
   }
 
-  /* ---------- SIMULATEUR EXPRESS ---------- */
+   
   .hero-sim {
     display: flex;
     flex-direction: column;
@@ -503,12 +438,7 @@
   }
   .hero-sim .btn { justify-content: center; padding: 11px 18px; font-size: 14px; }
 
-  /* ---------- LES DEUX ONGLETS DU SIMULATEUR EXPRESS (25/11/2026) ----------
-     ⚠ LE VOLET REPREND LA MISE EN COLONNE DE LA CARTE. `.hero-sim` est un
-     flex vertical à gap 10px ; en glissant un conteneur entre elle et ses
-     curseurs, celui-ci devient un enfant unique et les curseurs se
-     retrouvent collés les uns aux autres. Il lui faut donc la même
-     disposition, au même écart. */
+   
   .hero-sim-vol { display: flex; flex-direction: column; gap: 10px; }
   .hero-sim-vol[hidden] { display: none; }
 
@@ -531,10 +461,7 @@
   }
   .hero-sim-onglet:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
 
-  /* ⚠ LA FOURCHETTE NE TIENT PAS SUR LA MÊME LIGNE QUE SON INTITULÉ.
-     « 427 € – 489 € » fait plus du double de « 1 405 € » : en ligne, à
-     26 px, ça déborde la carte. Le bloc passe donc en colonne, et le
-     chiffre descend sous son intitulé. */
+   
   .sim-mini-out-large { flex-direction: column; align-items: flex-start; gap: 4px; }
   .sim-mini-out-large .k { max-width: none; }
   .sim-mini-out-large .v { font-size: 23px; white-space: nowrap; }
@@ -545,8 +472,7 @@
 
   .hero-sim-note { font-size: 11px; color: var(--muted); line-height: 1.45; }
 
-  /* ---------- LES DEUX PORTES DU HERO (26/11/2026) ----------
-     Achat en orange, regroupement dans le vert de sa page (#3E7A4E). */
+   
   .hero-portes {
     margin-top: 26px;
     display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
@@ -582,11 +508,10 @@
   .hero-porte-regr .hero-porte-ico { background: #DEF0E3; color: #3E7A4E; }
   .hero-porte-regr .arrow { color: #3E7A4E; }
   .hero-porte-regr.is-on { border-color: #3E7A4E; }
-  /* le rendez-vous garde son vrai bouton, sous les portes (26/11/2026) */
+   
   .hero-actions-rdv { margin-top: 18px; }
 
-  /* le gain du regroupement, affiché sur son onglet pour donner envie
-     de l'ouvrir. Caché quand l'opération n'allège rien (voir le script). */
+   
   .hero-sim-onglet-gain {
     display: inline-block; margin-left: 4px; padding: 1px 6px;
     border-radius: 999px; background: #3E7A4E; color: #FFFFFF;
@@ -595,7 +520,7 @@
   }
   .hero-sim-onglet { white-space: nowrap; padding-inline: 6px; }
   @media (max-width: 400px) { .hero-sim-onglet { white-space: normal; } }
-  /* la carte s'allume brièvement quand une porte change son onglet */
+   
   .hero-sim.is-flash { animation: hero-flash .6s ease; }
   @keyframes hero-flash {
     40% { box-shadow: 0 0 0 6px rgba(62, 122, 78, .25); }
@@ -606,7 +531,7 @@
     .hero-sim.is-flash { animation: none; }
   }
 
-  /* le paysage, bord à bord, posé au bas de l'affiche */
+   
   .hero-scene {
     position: relative;
     line-height: 0;
@@ -629,7 +554,7 @@
     .hero-birds { display: none; }
   }
 
-  /* ---------- ACCROCHE & BOUTONS ---------- */
+   
   .pill {
     display: inline-flex;
     align-items: center;
@@ -713,7 +638,7 @@
   .btn .arrow { transition: transform .2s; }
   .btn:hover .arrow { transform: translateX(3px); }
 
-  /* ---------- TRUST BAR ---------- */
+   
   .trust {
     background: linear-gradient(90deg, var(--ground-2), color-mix(in oklab, var(--sea-soft) 60%, var(--ground-2)));
     padding: 22px 0;
@@ -735,7 +660,7 @@
   }
   .trust-item svg { color: var(--sea); flex-shrink: 0; }
 
-  /* ---------- SECTION ---------- */
+   
   section.slab { padding: clamp(60px, 8vw, 100px) 0; }
   section.slab.alt { background: var(--ground-2); }
   .section-head {
@@ -777,7 +702,7 @@
     line-height: 1.6;
   }
 
-  /* ---------- PRESTATIONS ---------- */
+   
   .services {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -856,7 +781,7 @@
   .service-link .arrow { transition: transform .2s; }
   .service:hover .service-link .arrow { transform: translateX(4px); }
 
-  /* ---------- CE QUE JE FINANCE ---------- */
+   
   .financing {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -902,9 +827,8 @@
     color: var(--ink-2);
   }
 
-  /* ---------- ARRIVÉES ---------- */
-  /* Le contenu n'est masqué que si le script prend la main sur la révélation :
-     sans JS, ou si l'observateur reste muet, tout reste visible. */
+   
+   
   :root.reveal .rise {
     opacity: 0;
     transform: translateY(18px);
@@ -915,7 +839,7 @@
     :root.reveal .rise { opacity: 1; transform: none; transition: none; }
   }
 
-  /* ---------- BROKER BIO ---------- */
+   
   .bio-grid {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
@@ -971,7 +895,7 @@
   .stat .n .u { font-size: 0.5em; color: var(--accent); margin-left: 4px; font-weight: 600; letter-spacing: 0; }
   .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 9px; line-height: 1.4; }
 
-  /* ---------- BANDE PANORAMIQUE NICE ---------- */
+   
   .nice-strip {
     position: relative;
     line-height: 0;
@@ -983,7 +907,7 @@
   .nice-strip svg { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) { .nice-strip svg { height: 230px; } }
 
-  /* une plaque de rue émaillée, posée sur l'illustration */
+   
   .nice-plaque {
     position: absolute;
     left: clamp(18px, 5vw, 72px);
@@ -1028,7 +952,7 @@
     .np-name { font-size: 13px; letter-spacing: 0.07em; }
   }
 
-  /* ---------- COMMENT ÇA MARCHE ---------- */
+   
   .process {
     list-style: none;
     margin: 0;
@@ -1039,7 +963,7 @@
     gap: 20px;
     padding-top: 8px;
   }
-  /* le fil qui relie les cinq étapes */
+   
   .process::before,
   .process::after {
     content: "";
@@ -1156,7 +1080,7 @@
     .step-dot { width: 54px; height: 54px; font-size: 21px; }
   }
 
-  /* ---------- PARTNERS MARQUEE ---------- */
+   
   .partners-marquee {
     position: relative;
     overflow: hidden;
@@ -1196,8 +1120,7 @@
     box-shadow: 0 6px 16px -10px rgba(var(--shade), .35);
     transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s;
   }
-  /* chaque logo tient dans la même boîte : les très allongés (Crédit Mutuel,
-     BNP) sont bornés par la largeur, les carrés (LCL) par la hauteur. */
+   
   .bank img {
     display: block;
     width: auto;
@@ -1224,7 +1147,7 @@
     .bank img { max-height: 42px; max-width: 160px; }
   }
 
-  /* ---------- BLOG ---------- */
+   
   .blog {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1272,7 +1195,7 @@
   .post p { color: var(--ink-2); font-size: 14px; margin: 0; flex: 1; line-height: 1.55; }
   .post-meta { font-size: 12px; color: var(--muted); margin-top: 10px; }
 
-  /* ---------- FINAL CTA ---------- */
+   
   .final-cta {
     background: var(--ink);
     color: var(--ground);
@@ -1313,7 +1236,7 @@
   .final-cta .btn-ghost { color: var(--ground); border-color: color-mix(in oklab, var(--ground) 30%, transparent); }
   .final-cta .btn-ghost:hover { border-color: var(--ground); background: color-mix(in oklab, var(--ground) 8%, transparent); }
 
-  /* ---------- SIMULATOR ---------- */
+   
   .sim-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1413,7 +1336,7 @@
   .sim-row .v { font-family: var(--display); font-weight: 700; font-size: 18px; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.005em; }
   .sim-note { font-size: 12px; color: var(--muted); line-height: 1.5; padding-top: 8px; border-top: 1px solid var(--line); }
 
-  /* ---------- PAGE AGENCE ---------- */
+   
   .agence-chiffres {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1490,8 +1413,7 @@
   }
 
 
-  /* ces pages portent de longs paragraphes : le décor s'y fait plus discret
-     et démarre plus bas que sur la page rendez-vous, qui n'a que des cartes */
+   
   #page-pret-immobilier .page-fond svg,
   #page-assurance .page-fond svg,
   #page-regroupement .page-fond svg,
@@ -1505,7 +1427,7 @@
             mask-image: linear-gradient(180deg, transparent 0%, transparent 24%, #000 68%, #000 100%);
   }
 
-  /* un décor propre à chaque page */
+   
   #page-pret-immobilier { position: relative; }
   #page-pret-immobilier > section { position: relative; z-index: 1; }
   #page-pret-immobilier .page-fond { background: linear-gradient(180deg,#FFF1DC 0%,#FFF7EC 30%,#FFF3E2 58%,#FBE3C6 82%,#F6D4B0 100%); }
@@ -1527,7 +1449,7 @@
   #page-simulateur { position: relative; }
   #page-simulateur > section { position: relative; z-index: 1; }
   #page-simulateur .page-fond { background: linear-gradient(180deg,#BEE4F6 0%,#DDF0FA 24%,#FBF8F0 52%,#FFF1E0 78%,#FFE7CE 100%); }
-  /* les cartes se détachent du décor */
+   
   .page-fond ~ section .presta-liste li,
   .page-fond ~ section .presta-side,
   .page-fond ~ section .agence-chiffre,
@@ -1540,18 +1462,12 @@
     -webkit-backdrop-filter: blur(4px);
   }
 
-  /* ⚠ CE QUI RESTE DE « NOUS REJOINDRE » : `.renvoi`, et elle seule.
-     Les onze classes `.job-*` ont été retirées le 30/11/2026 avec les deux
-     formulaires de candidature — celui des courtiers, remplacé par un bouton
-     de rendez-vous lors de la refonte de la page, et celui des apporteurs le
-     même soir. Plus un seul élément ne les portait.
-     `.renvoi` reste : deux éléments s'en servent encore. C'est pour elle que
-     la coupe s'est faite règle par règle et non d'un bloc. */
+   
 
 
 
 
-  /* l'aiguillage vers l'autre porte d'entrée */
+   
   .renvoi {
     display: flex;
     flex-wrap: wrap;
@@ -1580,11 +1496,8 @@
     .renvoi { flex-direction: column; align-items: flex-start; }
   }
 
-  /* ---------- PAGES PRESTATIONS ---------- */
-  /* UNE GOUTTIERE TUEE PAR UN RACCOURCI. `.wrap` pose `padding: 0 var(--pad)`,
-     et ce raccourci, declare apres, remettait les cotes a zero : le titre de
-     TOUTES les pages prestation touchait le bord gauche. `padding-block` ne
-     touche que le haut et le bas, la gouttiere de `.wrap` survit. */
+   
+   
   .presta-hero { padding-block: clamp(40px, 6vw, 78px) clamp(20px, 2.6vw, 32px); }
   .presta-hero .eyebrow { margin-bottom: 16px; }
   .presta-title {
@@ -1697,14 +1610,10 @@
   }
   .presta-side .lien-simu:hover { text-decoration: underline; }
 
-  /* ⚠ LE BOUTON PRINCIPAL DE LA PAGE « REGROUPEMENT » EST UN LIEN, pas un
-     bouton : il mène à une autre page du site (/simulateur-regroupement/)
-     et non à un écran de l'application. Un `<a>` arrive souligné et le
-     reste, malgré `.btn-primary` qui lui donne sa couleur : sans cette
-     ligne, le bouton orange portait un trait sous son texte. */
+   
   a.btn { text-decoration: none; }
 
-  /* --- l'encart du simulateur de regroupement (24/11/2026) ----------- */
+   
   .simu-encart {
     display: flex;
     align-items: center;
@@ -1714,9 +1623,7 @@
     border: 1px solid var(--line);
     border-left: 3px solid var(--c, var(--accent));
     border-radius: 14px;
-    /* `--ground-3` est le fond de carte du site, celui qu'emploie déjà la
-       colonne de droite juste à côté : l'encart s'y accorde au lieu d'un
-       blanc écrit en dur, qui divergerait au premier changement de charte. */
+     
     background: var(--ground-3);
     text-decoration: none;
     transition: border-color .18s, transform .1s, box-shadow .18s;
@@ -1739,47 +1646,14 @@
     .simu-encart-fleche { align-self: flex-start; margin-top: 2px; }
   }
 
-  /* ---------- LA BANDE « REGROUPEMENT » DE L'ACCUEIL ----------
-     25/11/2026, Mickael : « mettre plus en avant le regroupement de
-     crédits, notamment sur la page d'accueil ».
-
-     ⚠ ELLE S'AJOUTE APRÈS LES QUATRE PRESTATIONS, ELLE N'EN REMPLACE
-     AUCUNE. Sortir le regroupement de la grille aurait laissé trois
-     cartes là où la section promet « un accompagnement pour chaque
-     projet ». La bande s'adresse à quelqu'un qui n'est pas venu pour
-     acheter — et à qui, jusqu'ici, rien ne parlait sur cette page : le
-     simulateur du bandeau d'accueil ne connaît que l'achat immobilier.
-
-     ⚠ ELLE REPREND LE VERT DE LA PAGE REGROUPEMENT (#3E7A4E, déjà posé
-     en `--c` sur `#page-regroupement`). Le visiteur qui clique retrouve
-     la même couleur : le lien entre les deux se voit avant de se lire.
-     Le bouton d'action, lui, reste orange comme partout ailleurs sur le
-     site — un appel à l'action qui changerait de couleur selon la
-     section se lirait comme un autre site. */
-  /* ⚠ LA BANDE A BESOIN DE SA PROPRE ZONE, pas seulement de sa propre
-     carte (25/11/2026, Mickael : « je voudrais que tu le mettes dans une
-     section visuellement différente de Nos prestations »).
-
-     Elle vivait dans un `slab` ordinaire : même crème que la section des
-     quatre prestations juste au-dessus, donc lue comme sa suite. Et la
-     section d'après (« Ce que nous finançons ») est en `slab.alt`, un
-     autre crème — se rabattre dessus aurait seulement déplacé la
-     confusion d'un cran. Il faut un fond qui n'appartienne ni à l'une ni
-     à l'autre.
-
-     Deux traitements ont été proposés le 25/11 : celui-ci, et un lavis
-     vert très pâle. Mickael a retenu le marine — « je prends la A ». Le
-     vert n'est pas laissé en feuille morte : il est dans l'historique. */
+   
+   
   section.regroup-zone { position: relative; overflow: hidden; }
 
-  /* A — LA BANDE MARINE. L'encre du site en fond pleine largeur, la carte
-     blanche posée dessus. C'est la coupure la plus nette possible entre
-     deux sections crème, et elle reste dans la charte : aucune couleur
-     nouvelle, c'est `--ink`. */
+   
   section.regroup-zone.zone-marine { background: linear-gradient(170deg, #1B4460 0%, #15384E 60%, #112E41 100%); }
   .zone-marine .regroup-bande { box-shadow: 0 34px 60px -30px rgba(0,0,0,.45); }
-  /* Un halo de soleil, comme sur les fonds de page : la bande marine
-     serait autrement le seul aplat plat de tout le site. */
+   
   .zone-marine::before {
     content: ""; position: absolute; pointer-events: none;
     width: 520px; height: 520px; right: -140px; top: -220px;
@@ -1800,8 +1674,7 @@
     background: var(--ground-3);
     box-shadow: 0 30px 56px -38px color-mix(in oklab, var(--c) 60%, transparent);
   }
-  /* La pastille reprend le vert : la bulle bleu mer de `.eyebrow`
-     renverrait vers une autre prestation. */
+   
   .regroup-bande .eyebrow { color: #2E5B3B; background: var(--c-soft); }
   .regroup-bande h2 {
     font-family: var(--display);
@@ -1822,13 +1695,7 @@
   }
   .regroup-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 
-  /* --- le schéma : plusieurs lignes, puis une seule ---
-     ⚠ AUCUN MONTANT, ET C'EST DÉLIBÉRÉ. Des barres de longueurs
-     différentes se lisent comme des sommes ; inventer les sommes d'un
-     visiteur qu'on ne connaît pas, sur la page d'accueil, serait
-     exactement ce que la page regroupement s'interdit par écrit. Le
-     schéma ne dit qu'une chose, vraie pour tout le monde : plusieurs
-     échéances deviennent une seule. */
+   
   .regroup-fig {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -1836,23 +1703,9 @@
     gap: 14px;
   }
 
-  /* ---------- UN CAS CHIFFRÉ DANS LA BANDE DE L'ACCUEIL (26/11/2026) ----------
-     Deux encadrés, l'un sous l'autre : la colonne de droite de la bande fait
-     environ 420 px, deux encadrés côte à côte y seraient à l'étroit et les
-     montants perdraient la taille qui les rend lisibles d'un coup d'œil. */
+   
   .regroup-cas { display: grid; gap: 10px; justify-items: stretch; }
-  /* ---------- LES ENCADRÉS « AUJOURD'HUI / APRÈS », PISTE E (26/11/2026) ----------
-     Retenue parmi cinq pistes animées : l'avant reste discret, avec ses trois
-     mensualités en barre colorée à l'échelle ; l'après devient un bloc vert
-     plein, le montant d'après en blanc géant, et une barre blanche qui se réduit à sa
-     vraie proportion — la partie économisée reste en pointillé.
-     ⚠ LES LONGUEURS DES BARRES VIENNENT DE `--m` / `--t` ÉCRITS À CÔTÉ DES
-     MONTANTS DANS LE MARKUP. Depuis le 27/11, `verifier_bareme.py` les
-     confronte aux montants : une barre restée à l'ancienne échelle sous un
-     montant corrigé arrête la construction. Inutile donc de les tenir à jour
-     de tête — mais il faut les changer, sinon rien ne se publie.
-     ⚠ COMPLET AU REPOS : les animations ne jouent que sous `.joue`, posé par
-     le script à l'arrivée à l'écran. Sans script, tout est déjà à sa place. */
+   
   .rcas-boite {
     border-radius: 14px; padding: 16px 18px 14px;
     border: 1px solid var(--line);
@@ -1937,8 +1790,7 @@
     border-radius: 8px; background: #FFFFFF;
     box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .35);
   }
-  /* `.regroup-bande p` recolore les paragraphes de la bande en gris : sur le
-     vert, la phrase devenait illisible. Le sélecteur ci-dessous l'emporte. */
+   
   .rcas-apres p.rcas-detail {
     margin: 10px 0 0; max-width: none;
     font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .9);
@@ -1952,7 +1804,7 @@
 
   @media (max-width: 520px) { .rcas-seg em { display: none; } }
 
-  /* l'arrivée : l'avant se construit, l'après monte, la barre se réduit */
+   
   .joue .rcas-seg { animation: rcas-pousse .5s cubic-bezier(.2,.8,.2,1) both; }
   .joue .rcas-s2 { animation-delay: .18s; }
   .joue .rcas-s3 { animation-delay: .36s; }
@@ -1968,19 +1820,10 @@
   }
 
 
-  /* =====================================================================
-     PAGE ASSURANCE EMPRUNTEUR (30/11/2026)
-     Mickael : « dans le même style que celle du prêt immobilier et du
-     regroupement ». Le rythme repris est celui de la page Regroupement :
-     ouverture claire avec un cas chiffré, bande teintée des situations,
-     frise à chemin dessiné, tuiles, duo savoir/article, sortie marine.
-     ===================================================================== */
+   
 
-  /* ---- 1. l'ouverture : le ciel de l'accueil, et son soleil ---- */
-  /* ⚠ `section.slab` EST PLUS SPÉCIFIQUE QUE `.as-ouverture` SEULE. Sans le
-     sélecteur `section.slab.as-ouverture`, le retrait bas de `.slab` l'emporte
-     et laisse une bande crème sous la scène, qui ne ferme alors plus la
-     section. Même piège que sur la page Regroupement. */
+   
+   
   section.slab.as-ouverture {
     position: relative; overflow: hidden;
     padding-block: clamp(34px, 5vw, 62px) 0;
@@ -1997,17 +1840,10 @@
     margin-top: clamp(20px, 2.6vw, 28px);
   }
 
-  /* La scène ferme l'ouverture, pleine largeur et collée au bord bas. Le
-     `margin-bottom: -1px` évite le liseré d'un pixel que laisse parfois
-     l'arrondi du rendu, comme sur `.hero-scene` et `.rgp-scene`. */
+   
   .as-scene { position: relative; line-height: 0; margin: clamp(26px, 3.4vw, 44px) 0 -1px; }
 
-  /* ---- la scène vit : les barques tanguent, le phare balaie, l'eau frissonne.
-     ⚠ PUREMENT DÉCORATIF, et c'est voulu : aucune de ces animations ne porte
-     une information. Elles se coupent toutes sous `prefers-reduced-motion`,
-     et la scène au repos est exactement celle d'avant. Les amplitudes sont
-     volontairement faibles — un tangage de 1,2° se remarque sans distraire de
-     ce qui est écrit au-dessus. */
+   
   @keyframes as-tangue {
     0%, 100% { transform: translateY(0) rotate(-1.2deg); }
     50%      { transform: translateY(-3px) rotate(1.2deg); }
@@ -2035,10 +1871,7 @@
   .as-scene svg { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) { .as-scene svg { height: 190px; object-fit: cover; } }
 
-  /* ---- le cas chiffré : deux encadrés qui se font face ----
-     Les deux montants sont au même corps et sur la même ligne : c'est ce que
-     Mickael avait demandé sur la page Regroupement, et pour la même raison —
-     à deux tailles différentes, l'œil ne compare pas, il lit deux faits. */
+   
   .as-cas {
     display: grid; grid-template-columns: 1fr auto 1fr;
     gap: clamp(12px, 1.6vw, 20px); align-items: stretch;
@@ -2058,10 +1891,7 @@
     font-family: var(--display); font-weight: 700; font-size: 16px;
   }
   .as-apres .as-coiffe { background: var(--c); }
-  /* Le montant ferme l'encadré, sous un filet, et `margin-top: auto` le colle
-     au fond : côte à côte, les deux encadrés ont la même hauteur mais pas le
-     même contenu, et sans cela les deux chiffres retomberaient à des hauteurs
-     différentes — le défaut même qu'on corrige. */
+   
   .as-chiffre {
     display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px;
     margin-top: auto; padding-top: 12px;
@@ -2077,9 +1907,7 @@
   .as-chiffre small {
     font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 1px;
   }
-  /* ⚠ LA PASTILLE TOMBE À LA FIN DU COMPTE, pas à l'arrivée de l'encadré :
-     la baisse s'annonce une fois les deux montants affichés, sinon elle
-     commente un chiffre qui n'est pas encore là. */
+   
   :root.reveal .as-gain { transform: rotate(-4deg) scale(0); opacity: 0; }
   :root.reveal .as-gain.is-pop {
     transform: rotate(-4deg) scale(1); opacity: 1;
@@ -2112,11 +1940,7 @@
     .as-fleche { transform: rotate(90deg); }
   }
 
-  /* ---- 2. la bande des situations ----
-     Fond bleuté : il coupe le long aplat crème entre l'ouverture et la
-     sortie. Sans lui, trois sections s'enchaînent sur le même fond et la
-     page paraît molle — c'est le reproche fait à la page Regroupement avant
-     qu'elle reçoive le sien. */
+   
   section.slab.as-zone-quand {
     background: linear-gradient(180deg,
       color-mix(in oklab, var(--sea-soft) 70%, var(--ground)) 0%,
@@ -2143,18 +1967,8 @@
   }
   .as-situation p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 
-  /* ---- 3. la frise des cinq étapes, et son chemin ---- */
-  /* ⚠ PAS D'`overflow` ICI, ET C'EST DELIBERE. Le cadre portait
-     `overflow-x: auto`, repris du gabarit de la page Regroupement sans
-     verifier qu'il servait. Deux consequences, toutes deux mauvaises :
-     `overflow-x: auto` fait calculer `overflow-y: auto` au navigateur, donc le
-     cadre DECOUPAIT sur les deux axes ; et le premier numero etant a `left: 0`
-     `top: 0`, son agrandissement au survol et son halo de 7 px tombaient
-     exactement sur les bords qui coupent.
-     Mesure a 1 024 px de fenetre : `scrollWidth` = `clientWidth` = 927. La
-     frise tient, le defilement ne servait a rien. Au-dessus de 960 px les cinq
-     colonnes tiennent toujours (5 x 150 px + 4 ecarts de 24 px = 846 px), en
-     dessous elles s'empilent : aucun cas ne reclame un defilement. */
+   
+   
   .as-frise-cadre { position: relative; }
   .as-frise {
     display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr));
@@ -2176,11 +1990,7 @@
     font-size: 17px; line-height: 1.2; color: var(--ink); margin: 14px 0 7px;
   }
   .as-frise p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
-  /* ⚠ LE TRACÉ S'EFFACE AUX DEUX BOUTS, ET CE N'EST PAS CALCULÉ. Tendu d'un
-     bord à l'autre il dépasserait du dernier numéro et ferait croire à une
-     sixième étape ; le borner en pourcentage serait faux, puisque les numéros
-     sont calés à gauche de leur colonne et que la position dépend du `gap`.
-     Un dégradé de masque ne dépend d'aucune mesure. */
+   
   .as-chemin {
     position: absolute; left: 0; right: 0; top: 2px; height: 40px; width: 100%;
     pointer-events: none;
@@ -2202,12 +2012,7 @@
   :root.reveal .as-frise.is-in li:nth-child(3) .as-num { transition-delay: .38s; }
   :root.reveal .as-frise.is-in li:nth-child(4) .as-num { transition-delay: .52s; }
   :root.reveal .as-frise.is-in li:nth-child(5) .as-num { transition-delay: .66s; }
-  /* ⚠ 960 px ET NON 900 : en dessous de 960, les cinq colonnes ne tiennent
-     plus dans la largeur du texte. A 900 px elles depassaient, ce que l'ancien
-     `overflow-x: auto` masquait en ajoutant une barre de defilement — et c'est
-     ce meme `overflow` qui coupait le halo. Le seuil du chemin dessine suit le
-     meme nombre : laisse a 900, le trace resterait horizontal entre 900 et
-     960 px alors que les numeros seraient deja empiles. */
+   
   @media (max-width: 960px) {
     .as-chemin { display: none; }
     .as-frise { grid-template-columns: minmax(0, 1fr); gap: 22px; }
@@ -2217,7 +2022,7 @@
     .as-chemin path.is-drawn { transition: none; }
   }
 
-  /* ---- 4. les tuiles du périmètre ---- */
+   
   .as-tuiles {
     display: grid; grid-template-columns: minmax(0, 1fr);
     gap: clamp(12px, 1.6vw, 18px); list-style: none; margin: 0; padding: 0;
@@ -2238,17 +2043,7 @@
   .as-tuiles li > span:last-child > span { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
   .as-ico svg { transition: transform .25s cubic-bezier(.2, 1.2, .3, 1); }
 
-  /* =====================================================================
-     LE SURVOL (30/11/2026) — Mickael : « rajoute du dynamisme sur le survol ».
-     ⚠ TOUT EST SOUS `@media (hover: hover)`. Sur un écran tactile, un `:hover`
-     se déclenche au toucher ET Y RESTE jusqu'au prochain appui ailleurs : la
-     carte reste soulevée, la vignette reste colorée, et le visiteur croit
-     avoir sélectionné quelque chose. Ces effets sont donc réservés aux
-     appareils qui ont un vrai pointeur. La tuile avait déjà ce défaut, elle
-     est réparée ici.
-     ⚠ ET AUCUN EFFET NE DÉPLACE DU TEXTE : les élévations portent sur les
-     cartes et les icônes, jamais sur les lignes qu'on est en train de lire.
-     ===================================================================== */
+   
   @media (hover: hover) {
     .as-tuiles li:hover {
       transform: translateY(-3px);
@@ -2257,7 +2052,7 @@
     }
     .as-tuiles li:hover .as-ico svg { transform: scale(1.12) rotate(-4deg); }
 
-    /* les quatre situations : la vignette s'allume et monte d'un cheveu */
+     
     .as-situation .as-vignette {
       transition: transform .25s cubic-bezier(.2, 1.2, .3, 1),
                   background-color .25s ease, box-shadow .25s ease;
@@ -2268,16 +2063,11 @@
       box-shadow: 0 16px 26px -12px color-mix(in oklab, var(--c) 75%, transparent);
     }
 
-    /* les cinq étapes : le numéro grossit et prend un halo */
+     
     .as-frise li .as-num {
       transition: transform .25s cubic-bezier(.2, 1.3, .3, 1), box-shadow .25s ease;
     }
-    /* ⚠ DEUX SÉLECTEURS, ET LE SECOND EST INDISPENSABLE. La cascade d'arrivée
-       pose `:root.reveal .as-frise.is-in .as-num { transform: none }`, qui est
-       plus spécifique que `.as-frise li:hover .as-num` : avec le seul premier
-       sélecteur, le halo s'appliquait et l'agrandissement non — à moitié
-       visible, donc difficile à repérer. Vu en mesurant le `transform` calculé
-       pendant un vrai survol, pas en relisant la règle. */
+     
     .as-frise li:hover .as-num,
     :root.reveal .as-frise.is-in li:hover .as-num {
       transform: scale(1.14);
@@ -2285,8 +2075,7 @@
                   0 10px 20px -8px color-mix(in oklab, var(--c) 80%, transparent);
     }
 
-    /* les deux encadrés du cas : une élévation discrète, sans toucher aux
-       chiffres eux-mêmes — ils doivent rester lisibles pendant le survol */
+     
     .as-boite { transition: transform .25s ease, box-shadow .25s ease; }
     .as-cas:hover .as-boite { transform: translateY(-2px); }
     .as-boite:hover {
@@ -2294,7 +2083,7 @@
       box-shadow: 0 34px 62px -26px rgba(21, 56, 78, 0.46);
     }
 
-    /* la carte de l'article : son liseré s'épaissit et elle se soulève */
+     
     .as-outil {
       transition: transform .25s ease, box-shadow .25s ease, border-left-width .2s ease;
     }
@@ -2312,7 +2101,7 @@
     .as-frise li:hover .as-num { transform: none; }
   }
 
-  /* ---- 5. ce qu'il faut savoir, et l'article à côté ---- */
+   
   .as-duo {
     display: grid; grid-template-columns: 1.15fr .85fr;
     gap: clamp(26px, 4vw, 52px); align-items: start;
@@ -2339,14 +2128,7 @@
   .as-outil-note { font-size: 12px; color: var(--muted); margin: 14px 0 0; }
   @media (max-width: 860px) { .as-duo { grid-template-columns: minmax(0, 1fr); } }
 
-  /* ---- 6. la sortie ----
-     ⚠ LE FOND MARINE EXIGE DEUX CLASSES. Il est posé par
-     `section.regroup-zone.zone-marine` : avec une seule des deux, le sélecteur
-     ne mord pas et la section reste crème, sans la moindre erreur. Le halo de
-     soleil, lui, s'applique — il est keyé sur `.zone-marine` seul, ce qui rend
-     le défaut encore plus discret.
-     On reprend les mêmes valeurs ici plutôt que de modifier la règle partagée :
-     y toucher ferait bouger la page Regroupement et la bande de l'accueil. */
+   
   section.as-zone { position: relative; overflow: hidden; }
   section.as-zone.zone-marine {
     background: linear-gradient(170deg, #1B4460 0%, #15384E 60%, #112E41 100%);
@@ -2369,38 +2151,17 @@
   .as-sortie-actions { display: flex; flex-direction: column; gap: 10px; }
   @media (max-width: 860px) { .as-sortie { grid-template-columns: minmax(0, 1fr); } }
 
-  /* =====================================================================
-     PAGE FINANCEMENT PROFESSIONNEL (30/11/2026)
-     Mickael : « dans le même style que les autres pages modifiées ». Le
-     rythme repris est celui des pages Regroupement et Assurance : ouverture
-     au ciel de l'accueil avec sa scène, bande teintée, bande `alt`, frise à
-     chemin dessiné, encart outil, sortie marine.
+   
 
-     ⚠ AUCUN CHIFFRE DANS CETTE PAGE, ET C'EST VOULU. Les deux autres portent
-     un cas chiffré surveillé par `verifier_bareme.py`. Le barème du
-     simulateur professionnel a changé deux fois en trois jours et s'annonce
-     indicatif : un montant recopié ici serait un second endroit à tenir à
-     jour, qui divergerait au premier arbitrage.
-     ===================================================================== */
-
-  /* ---- 1. l'ouverture : le ciel de l'accueil, et son soleil ---- */
-  /* ⚠ `section.slab` EST PLUS SPÉCIFIQUE QUE `.fp-ouverture` SEULE : sans le
-     sélecteur `section.slab.fp-ouverture`, le `padding` de `.slab` gagne et
-     la scène se décolle du bas de la section. Troisième fois que ce piège
-     se présente — voir `section.slab.as-ouverture`. */
+   
+   
   section.slab.fp-ouverture {
     position: relative; overflow: hidden;
     padding-block: clamp(34px, 5vw, 62px) 0;
     background: linear-gradient(176deg,
       var(--sky-1) 0%, var(--sky-2) 26%, var(--sky-3) 64%, var(--sky-4) 100%);
   }
-  /* ⚠ `position: relative; z-index: 1` N'EST PAS DECORATIF. `.hero-sun` est
-     en `position: absolute` dans une section dont le contenu est statique :
-     sans contexte d'empilement ici, le halo se PEINT PAR-DESSUS la carte des
-     reperes, dont tout le haut vire au jaune. Mesure a 1 024 px : le soleil
-     occupe x 722-968, la carte x 636-968 — ils se recouvrent sur toute la
-     largeur de la carte. Les pages Regroupement et Assurance n'ont pas le
-     probleme : leur colonne de droite commence plus bas que le halo. */
+   
   .fp-tete {
     position: relative; z-index: 1;
     display: grid; grid-template-columns: 1.25fr .75fr;
@@ -2441,13 +2202,11 @@
     font-size: 12px; line-height: 1.5; color: var(--muted);
   }
 
-  /* la scène du cours Saleya. ⚠ `line-height: 0` et la marge basse négative :
-     sans elles, la ligne de base du SVG inline laisse un filet du fond de la
-     section sous la rue. */
+   
   .fp-scene { position: relative; line-height: 0; margin: clamp(26px, 3.4vw, 44px) 0 -1px; }
   .fp-scene svg { display: block; width: 100%; height: auto; }
 
-  /* ---- 2. ce que nous finançons ---- */
+   
   section.slab.fp-zone-types {
     background: linear-gradient(180deg,
       color-mix(in oklab, var(--sea-soft) 70%, var(--ground)) 0%,
@@ -2459,8 +2218,7 @@
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(12px, 1.6vw, 18px); list-style: none; margin: 0; padding: 0;
   }
-  /* le septième financement occupe la rangée entière : sinon il reste seul
-     dans la colonne de gauche et la grille a l'air inachevée */
+   
   .fp-tuiles li:last-child { grid-column: 1 / -1; }
   .fp-tuiles li {
     display: grid; grid-template-columns: auto 1fr; gap: 13px; align-items: start;
@@ -2489,11 +2247,7 @@
     .fp-tuiles li:last-child { grid-column: auto; }
   }
 
-  /* ---- les tuiles se déplient (30/11/2026) ----
-     ⚠ LA GRILLE DESCEND D'UN CRAN. Elle était portée par le `li` lui-même ;
-     maintenant qu'un `li` contient soit un `div`, soit un `details`, c'est la
-     tête (`.fp-tuile-tete`) qui porte la grille et le `li` qui porte la carte.
-     Sans ce déplacement, l'icône et le texte se retrouvent empilés. */
+   
   .fp-tuiles li { display: block; }
   .fp-tuile-tete {
     display: grid; grid-template-columns: auto 1fr; gap: 13px; align-items: start;
@@ -2503,7 +2257,7 @@
     grid-template-columns: auto 1fr auto;
     cursor: pointer; list-style: none;
   }
-  /* le triangle natif de `summary`, retiré sur les deux moteurs */
+   
   details.fp-tuile > summary::-webkit-details-marker { display: none; }
   details.fp-tuile > summary::marker { content: ""; }
   details.fp-tuile > summary:focus-visible {
@@ -2537,9 +2291,7 @@
   .fp-detail-lien .arrow { transition: transform .2s ease; }
   .fp-detail-lien:hover .arrow { transform: translateX(3px); }
 
-  /* ⚠ UNE ANIMATION QUI NE FINIT QUE SUR L'ÉTAT VISIBLE. Si elle ne joue pas,
-     le texte est là quand même : `<details>` ouvre la hauteur tout seul, et
-     cette animation n'ajoute que le fondu. */
+   
   details.fp-tuile[open] .fp-detail { animation: fp-deplie .32s ease-out; }
   @keyframes fp-deplie {
     from { opacity: 0; transform: translateY(-6px); }
@@ -2547,7 +2299,7 @@
   }
 
 
-  /* ---- 3. ce qu'une banque regarde ---- */
+   
   .fp-criteres {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(20px, 2.6vw, 34px);
@@ -2563,9 +2315,7 @@
   }
   .fp-vignette svg { width: 25px; height: 25px; }
   .fp-critere { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
-  /* ⚠ LE TRAIT EST EN POSITION ABSOLUE, PAS DANS LE FLUX. Dans le flux, sa
-     hauteur de 2 px décalerait le paragraphe de chaque critère au survol :
-     quatre blocs qui sautent quand la souris passe. */
+   
   .fp-critere b {
     display: block; position: relative; padding-bottom: 9px;
     font-family: var(--display); font-weight: 600;
@@ -2581,11 +2331,8 @@
   @media (max-width: 900px) { .fp-criteres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .fp-criteres { grid-template-columns: minmax(0, 1fr); } }
 
-  /* ---- 4. la frise des six étapes ---- */
-  /* ⚠ PAS D'`overflow` SUR LE CADRE. Sur la page Assurance, `overflow-x: auto`
-     faisait calculer `overflow-y: auto` au navigateur : le halo du premier
-     numéro au survol se faisait couper sur les deux bords, le numéro étant à
-     `left: 0` `top: 0`. Les colonnes s'empilent au lieu de défiler. */
+   
+   
   .fp-frise-cadre { position: relative; }
   .fp-chemin {
     position: absolute; left: 0; right: 0; top: 2px; height: 40px; width: 100%;
@@ -2621,11 +2368,7 @@
     margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-2);
     transition: color .2s ease;
   }
-  /* ⚠ LE SEUIL DU CHEMIN SUIT CELUI DE LA GRILLE. Laissé plus bas, le tracé
-     resterait horizontal alors que les numéros seraient déjà sur deux
-     rangées — un trait qui traverse des colonnes empilées. Mesure : à
-     1 100 px de fenêtre la colonne de texte fait 1 012 px, les six colonnes
-     en demandent 6 x 126 + 5 x 14 = 826. Elles tiennent. */
+   
   @media (max-width: 1100px) {
     .fp-chemin { display: none; }
     .fp-frise { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -2633,7 +2376,7 @@
   @media (max-width: 760px) { .fp-frise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .fp-frise { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 
-  /* ---- 5. l'encart simulateur ---- */
+   
   section.slab.fp-zone-outil { background: var(--ground-2); }
   .fp-outil {
     display: grid; grid-template-columns: 1.4fr .6fr;
@@ -2655,13 +2398,7 @@
   .fp-outil-actions { display: flex; flex-direction: column; gap: 10px; }
   @media (max-width: 860px) { .fp-outil { grid-template-columns: minmax(0, 1fr); } }
 
-  /* ---- 6. la sortie ----
-     ⚠ LE FOND MARINE EXIGE LES DEUX CLASSES. `section.fp-zone.zone-marine` :
-     avec une seule des deux, le sélecteur ne mord pas et la section reste
-     crème, sans la moindre erreur. Le halo de soleil, lui, s'applique — il
-     est keyé sur `.zone-marine` seul, ce qui rend le défaut encore plus
-     discret. On reprend les valeurs ici plutôt que de toucher à la règle
-     partagée : y toucher ferait bouger Regroupement, Assurance et l'accueil. */
+   
   section.fp-zone { position: relative; overflow: hidden; }
   section.fp-zone.zone-marine {
     background: linear-gradient(170deg, #1B4460 0%, #15384E 60%, #112E41 100%);
@@ -2686,26 +2423,7 @@
 
   @media (max-width: 900px) { .fp-tete { grid-template-columns: minmax(0, 1fr); } }
 
-  /* ---- l'arrivée, en détail ----
-     Mickael, 30/11 : « un peu plus de dynamisme sur la page financement
-     professionnel ». Les blocs arrivaient d'un seul tenant parce que `rise`
-     est posé sur les conteneurs ; leurs enfants s'échelonnent ici.
-
-     ⚠ L'OBSERVATEUR N'Y EST POUR RIEN. Il n'échelonne que les frères porteurs
-     de `rise` (70 ms, par style en ligne). Les enfants ci-dessous ne sont pas
-     des `.rise` : leur retard est écrit en CSS et déclenché par la classe
-     `is-in` que le CONTENEUR reçoit. C'est voulu — ils dépendent donc du même
-     signal, et le filet de révélation à 2 500 ms les couvre comme lui.
-
-     ⚠ ET C'EST LE SEUL ENDROIT DE LA PAGE QUI POURRAIT RENDRE DU CONTENU
-     INVISIBLE. Cacher un élément qui n'est pas `.rise`, c'est créer un chemin
-     où il ne réapparaît jamais si la révélation échoue. Trois verrous :
-     l'état caché n'existe que sous `:root.reveal`, que le script ne pose que
-     si l'animation est autorisée ET `IntersectionObserver` présent ; l'état
-     visible dépend de `.is-in`, que le filet finit toujours par poser ; et le
-     bloc `prefers-reduced-motion` plus bas remet tout à visible sans
-     transition. Le pire cas est « pas d'animation », jamais « pas de
-     contenu ». */
+   
   :root.reveal .fp-tuiles li,
   :root.reveal .fp-frise li,
   :root.reveal .fp-reperes li {
@@ -2723,8 +2441,7 @@
   :root.reveal .fp-tuiles.is-in li:nth-child(6) { transition-delay: 300ms; }
   :root.reveal .fp-tuiles.is-in li:nth-child(7) { transition-delay: 360ms; }
 
-  /* les étapes suivent le chemin qui se dessine (1,1 s) : 80 ms de pas, la
-     sixième arrive à 400 ms, bien avant la fin du tracé */
+   
   :root.reveal .fp-frise.is-in li:nth-child(2) { transition-delay: 80ms; }
   :root.reveal .fp-frise.is-in li:nth-child(3) { transition-delay: 160ms; }
   :root.reveal .fp-frise.is-in li:nth-child(4) { transition-delay: 240ms; }
@@ -2734,28 +2451,17 @@
   :root.reveal .fp-reperes.is-in li:nth-child(2) { transition-delay: 90ms; }
   :root.reveal .fp-reperes.is-in li:nth-child(3) { transition-delay: 180ms; }
 
-  /* le chemin de la frise, tracé par `tracerChemin` comme sur les deux autres
-     pages. ⚠ SANS CETTE RÈGLE, LE TRAIT APPARAÎT D'UN COUP : le script pose
-     `stroke-dashoffset` et la classe, c'est la transition qui fait le dessin. */
+   
   .fp-chemin path.is-drawn { transition: stroke-dashoffset 1.1s ease-out; }
 
-  /* ---- la rue vit (30/11/2026, deuxième demande de dynamisme) ----
-     ⚠ `transform-box: fill-box` SUR CHAQUE GROUPE ANIMÉ. Sans lui, l'origine
-     d'un `transform` SVG se calcule sur le repère entier du dessin, et le
-     volet pivote dans le ciel au lieu de tourner sur son gond. */
-  /* ⚠ PLUS DE PASSANTS NI DE SCOOTER (30/11/2026). Mickael : « enlève les
-     bonhommes qui bougent, ça va ralentir le site pour rien ». C'étaient
-     quatre animations infinies qui traversaient en permanence les 1 600
-     unités du dessin. Les pigeons sont partis à leur tour le même jour
-     (« enlève les pigeons stp »). Il ne reste que les deux volets, qui
-     pivotent sur place : tout le reste du mouvement passe par le SURVOL. */
+   
+   
   .fp-volet { transform-box: fill-box; will-change: transform; }
 
 
 
 
-  /* les volets s'ouvrent et se referment : le battant pivote sur son gond,
-     donc l'origine est au bord extérieur, pas au centre */
+   
   .fp-volet { transform-origin: 0% 50%; animation: fp-ouvre 19s ease-in-out infinite; }
   .fp-volet-b { transform-origin: 100% 50%; animation-duration: 24s; animation-delay: -9s; }
   @keyframes fp-ouvre {
@@ -2763,20 +2469,7 @@
     46%, 78%      { transform: scaleX(0.3); }
   }
 
-  /* ---- la frise, parcours vivant ----
-     Le repère avance seul d'étape en étape, en boucle, et le visiteur prend la
-     main en cliquant : la boucle s'arrête sur son choix.
-
-     ⚠ LA BOUCLE EST POSÉE PAR LE SCRIPT, PAS PAR UNE `@keyframes`, ET C'EST
-     DÉLIBÉRÉ. Une animation CSS bat TOUTES les déclarations, y compris celles
-     du survol : un `transform` animé sur `.fp-num` aurait rendu muet le
-     `scale(1.14)` au survol, réparé il y a deux heures sur la page Assurance.
-     Une classe reste dans la cascade normale, donc le survol continue de
-     mordre.
-
-     ⚠ ET AUCUNE ÉTAPE N'EST CACHÉE EN ATTENDANT SON TOUR. `is-actif` n'ajoute
-     que de l'emphase sur du contenu déjà lisible : si le script ne tourne pas,
-     la frise est exactement celle d'avant. */
+   
   button.fp-num {
     border: 0; padding: 0; font: inherit; cursor: pointer;
     font-family: var(--display); font-weight: 700; font-size: 14px;
@@ -2795,36 +2488,16 @@
   }
   .fp-frise li.is-actif b { color: var(--c); }
   .fp-frise li.is-actif p { color: var(--ink); }
-  /* le survol doit continuer de gagner sur le repère automatique */
+   
   .fp-frise.est-fige li.is-actif .fp-num { box-shadow: 0 0 0 8px color-mix(in oklab, var(--c) 22%, transparent),
                 0 12px 22px -8px color-mix(in oklab, var(--c) 80%, transparent); }
 
 
 
-  /* ---- LE SURVOL (réécrit le 30/11/2026) ----
-     Mickael : « j'attendais plus de dynamisme au niveau des survols ».
-
-     ⚠ ET IL AVAIT UNE RAISON DE NE PAS EN VOIR : LE PRÉCÉDENT NE MORDAIT PLUS.
-     Mesuré au survol réel, `transform` lu au repos : `none`, alors que la
-     règle demandait `translateY(-3px)`. L'icône, elle, tournait encore — donc
-     un demi-effet, presque impossible à repérer à l'œil. La cause est
-     l'échelonnement d'arrivée posé quelques heures plus tôt :
-     `:root.reveal .fp-tuiles.is-in li { transform: none }` pèse (0,4,1),
-     `.fp-tuiles li:hover` (0,2,1). La cascade d'arrivée gagnait.
-
-     ⚠ D'OÙ LES SÉLECTEURS DOUBLÉS CI-DESSOUS. Chaque règle qui porte un
-     `transform` est écrite deux fois : une fois simplement, une fois avec la
-     même ascendance que la cascade d'arrivée. Ce n'est pas une maladresse,
-     c'est le seul moyen de gagner sans poser un `!important` qui rendrait la
-     suite impossible à corriger. Quatrième fois dans la journée qu'une règle
-     juste reste sans effet par spécificité.
-
-     ⚠ TOUT RESTE SOUS `@media (hover: hover)`. Sur un écran tactile un
-     `:hover` se déclenche au toucher ET Y RESTE : la carte resterait soulevée
-     et le visiteur croirait avoir sélectionné quelque chose. */
+   
   @media (hover: hover) {
 
-    /* --- les sept financements --- */
+     
     .fp-tuiles li:hover,
     :root.reveal .fp-tuiles.is-in li:hover {
       transform: translateY(-5px);
@@ -2838,11 +2511,11 @@
     .fp-tuiles li:hover .fp-ico svg { transform: rotate(-7deg) scale(1.12); }
     .fp-tuiles li:hover .fp-tuile-texte b { color: var(--c); }
     .fp-tuiles li:hover .fp-chevron { transform: translateY(3px); }
-    /* le chevron ouvert reste retourné, survol ou pas */
+     
     details.fp-tuile[open] .fp-chevron,
     .fp-tuiles li:hover details.fp-tuile[open] .fp-chevron { transform: rotate(180deg); }
 
-    /* --- les quatre critères --- */
+     
     .fp-critere:hover,
     :root.reveal .rise.fp-critere.is-in:hover { transform: translateY(-5px); }
     .fp-critere:hover .fp-vignette {
@@ -2853,7 +2526,7 @@
     .fp-critere:hover b { color: var(--c); }
     .fp-critere:hover b::after { width: 38px; }
 
-    /* --- les six étapes --- */
+     
     .fp-frise li:hover,
     :root.reveal .fp-frise.is-in li:hover { transform: translateY(-6px); }
     .fp-frise li:hover .fp-num,
@@ -2865,15 +2538,13 @@
     .fp-frise li:hover b { color: var(--c); }
     .fp-frise li:hover p { color: var(--ink); }
 
-    /* --- les trois repères de l'ouverture --- */
+     
     .fp-reperes li:hover,
     :root.reveal .fp-reperes.is-in li:hover { transform: translateX(4px); }
     .fp-reperes li:hover i { background: var(--c); transform: scale(1.14); }
     .fp-reperes li:hover i::after { border-color: #FFFFFF; }
 
-    /* --- les deux grandes cartes ---
-       pas de `transform` ici : ce sont de grands blocs, et les soulever ferait
-       bouger le texte qu'on est en train de lire */
+     
     .fp-outil:hover {
       border-color: color-mix(in oklab, var(--c) 45%, var(--line));
       box-shadow: 0 34px 60px -28px color-mix(in oklab, var(--ink) 60%, transparent);
@@ -2883,9 +2554,7 @@
       box-shadow: 0 42px 70px -26px rgba(0, 0, 0, .5);
     }
 
-    /* --- les boutons, sur cette page seulement ---
-       ⚠ PORTÉE À `#page-pret-pro` ET PAS À `.btn`. La règle partagée sert les
-       onze pages du site : y ajouter un soulèvement les changerait toutes. */
+     
     #page-pret-pro .btn { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
     #page-pret-pro .btn:hover { transform: translateY(-2px); }
     #page-pret-pro .btn-primary:hover {
@@ -2895,13 +2564,7 @@
     #page-pret-pro .fp-detail-lien:hover .arrow { transform: translateX(5px); }
   }
 
-  /* ---- la scène qui respire ----
-     Trois mouvements seulement, et tous très lents : les stores qui se
-     gonflent, les parasols qui s'inclinent, l'enseigne qui balance. Au-delà,
-     une rue animée devient une vitrine clignotante.
-     ⚠ `transform-box: fill-box` SUR CHAQUE GROUPE ANIMÉ : sans lui, l'origine
-     d'un `transform` SVG se calcule sur le repère entier du dessin et le
-     store part à l'autre bout de la rue. */
+   
   .fp-store, .fp-parasol, .fp-enseigne-plaque {
     transform-box: fill-box; will-change: transform;
   }
@@ -2929,11 +2592,7 @@
     50%      { transform: rotate(2.2deg); }
   }
 
-  /* ⚠ CE BLOC EST UN VERROU, PAS UN CONFORT. Les enfants échelonnés plus haut
-     partent de `opacity: 0` ; sans la première règle ci-dessous, un visiteur
-     qui demande moins d'animation verrait une page AMPUTÉE de ses tuiles, de
-     ses étapes et de ses repères. Les y remettre explicitement est la seule
-     chose qui garantit que le pire cas reste « pas d'animation ». */
+   
   @media (prefers-reduced-motion: reduce) {
     :root.reveal .fp-tuiles li, :root.reveal .fp-frise li,
     :root.reveal .fp-reperes li {
@@ -2953,48 +2612,22 @@
   }
 
 
-  /* =====================================================================
-     LA PAGE REGROUPEMENT, RÉÉCRITE (26/11/2026)
-     Mickael : « trop brouillon […] très mal organisée […] plus attractif,
-     moderne et dynamique ».
+   
 
-     LA DIRECTION : des fonds qui alternent crème et marine, de grands
-     titres, des chiffres traités comme des objets graphiques, et beaucoup
-     moins d'encadrés. Les trois cartes blanches arrondies alignées que
-     Mickael a refusées étaient le réflexe le plus banal qui soit ; la
-     bande marine, qu'il a validée deux fois, est l'élément le plus fort du
-     site — la page s'articule donc autour d'une section marine.
-     ===================================================================== */
-
-  /* ---------- L'OUVERTURE SUR FOND MARINE (26/11/2026) ----------
-     Mickael : « le hero je ne l'aime pas, il est fade pour moi ». C'était du
-     texte sur un crème uni, sans relief. Le fond marine, le halo de soleil et
-     les deux encadrés clairs posent l'ouverture d'emblée, et le cas concret y
-     tient la promesse avant que le bouton ne la propose. */
-  /* ⚠ CLAIR N'EST PAS FADE. Première version : du texte sur un crème uni,
-     jugée fade. Deuxième : un fond marine, jugé trop foncé. La troisième
-     reprend le traitement du hero de l'accueil — celui que Mickael a appelé
-     « super » — c'est-à-dire un dégradé ciel vers sable et un soleil en halo.
-     Le même décor, pas une invention de plus. */
-  /* ⚠ `section.slab` EST PLUS SPÉCIFIQUE QUE `.rgp-ouverture` (un élément +
-     une classe contre une classe seule) : son raccourci `padding` l'emportait
-     sur le `padding-block` posé ici, et laissait 93 px de dégradé SOUS la
-     scène, qui est censée fermer la section. D'où le sélecteur plus fort. */
+   
+   
+   
   section.slab.rgp-ouverture {
     position: relative; overflow: hidden;
     padding-block: clamp(34px, 5vw, 62px) 0;
     background: linear-gradient(176deg,
       var(--sky-1) 0%, var(--sky-2) 26%, var(--sky-3) 64%, var(--sky-4) 100%);
   }
-  /* Le soleil est celui du hero de l'accueil, repris tel quel : même classe,
-     donc aucune règle en double. On le décale un peu pour qu'il ne passe pas
-     derrière le titre. */
+   
   .rgp-ouverture .hero-sun { top: clamp(-90px, -4vw, -30px); }
   .rgp-ouverture .wrap { position: relative; }
 
-  /* La scène ferme l'ouverture, pleine largeur et collée au bord bas. Le
-     `margin-bottom: -1px` évite le liseré d'un pixel que laisse parfois
-     l'arrondi du rendu, comme sur `.hero-scene` de l'accueil. */
+   
   .rgp-scene { position: relative; line-height: 0; margin: clamp(26px, 3.4vw, 44px) 0 -1px; }
   .rgp-scene svg { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) { .rgp-scene svg { height: 190px; object-fit: cover; } }
@@ -3007,10 +2640,7 @@
   }
   .rgp-ouverture .rgp-actions { margin-top: clamp(20px, 2.6vw, 28px); }
 
-  /* ⚠ LES ENCADRÉS GAGNENT UN CONTOUR BLANC. Sur le marine, le blanc se
-     détachait tout seul ; sur un ciel clair, une carte blanche sans liseré se
-     fond dans le fond — c'est précisément ce qui rendait la première version
-     plate. Le hero de l'accueil fait de même pour sa carte de simulateur. */
+   
   .rgp-ouverture .rcas-boite {
     border-color: rgba(255, 255, 255, 0.9);
     box-shadow: 0 26px 54px -26px rgba(21, 56, 78, 0.38);
@@ -3018,18 +2648,12 @@
 
   .rgp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 3vw, 32px); }
 
-  /* ---- « Est-ce fait pour vous ? » : du texte, pas des boîtes ----
-     ⚠ PAS DE CARTES ICI. Quatre encadrés de plus auraient reproduit
-     exactement ce qui a été refusé. Un filet en haut, un titre, une
-     phrase : la hiérarchie vient du type et de l'espace. */
+   
   .rgp-situations {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: clamp(22px, 3vw, 40px);
   }
-  /* ⚠ LE FOND DE CETTE SECTION EST PLUS SOUTENU QUE LE `slab.alt` DU SITE.
-     Un crème légèrement plus chaud n'aurait rien coupé du tout : c'est
-     précisément ce qui rendait le milieu mou. Le bleuté tranche assez pour
-     qu'on voie trois sections au lieu d'une seule longue. */
+   
   section.slab.rgp-zone-situations {
     background: linear-gradient(180deg,
       color-mix(in oklab, var(--sea-soft) 70%, var(--ground)) 0%,
@@ -3046,7 +2670,7 @@
   }
   .rgp-situation p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
 
-  /* ---- la section marine : titre en clair ---- */
+   
   .rgp-tete-claire { max-width: 640px; }
   .rgp-tete-claire h2 { color: #FFFFFF; }
   .rgp-tete-claire p { color: rgba(255, 255, 255, 0.78); }
@@ -3054,34 +2678,18 @@
     background: rgba(255, 255, 255, 0.14); color: #FFFFFF;
   }
 
-  /* Les deux encadrés côte à côte : ici la section est pleine largeur,
-     contrairement à la bande de l'accueil où la colonne faisait 420 px. */
-  /* ⚠ `--c-soft` EST DEFINI ICI, ET C'EST INDISPENSABLE. Les encadres
-     viennent de la bande de l'accueil, ou `.regroup-bande` le definit. Sur
-     cette page il n'existait pas : `linear-gradient(..., var(--c-soft) ...)`
-     devenait invalide et TOUTE la declaration `background` etait jetee —
-     l'encadre « apres » se retrouvait sans fond, en vert sur du marine.
-     Une variable absente ne previent pas, elle annule la regle entiere. */
+   
+   
   .rgp-cas {
     --c-soft: #E3F1E6;
     display: grid; grid-template-columns: 1fr auto 1fr;
-    /* ⚠ MÊME HAUTEUR, PAS CENTRÉS L'UN SUR L'AUTRE. En `center`, l'encadré
-       le plus court flottait au milieu du plus grand et les deux intitulés
-       n'étaient pas sur la même ligne : la comparaison se lit mal quand
-       « Aujourd'hui » et « Après regroupement » sont à des hauteurs
-       différentes. La flèche, elle, reste centrée. */
+     
     align-items: stretch; gap: clamp(14px, 2vw, 26px);
   }
   .rgp-cas .rcas-boite { display: flex; flex-direction: column; }
   .rgp-cas .rcas-boite, .rgp-cas .rcas-apres { display: flex; flex-direction: column; justify-content: center; }
-  /* ⚠ LES DEUX LIGNES DU BAS SE COLLENT AU FOND. Cote a cote, les deux
-     encadres ont la meme hauteur (la rangee les etire), mais leur contenu non :
-     sans cela les deux montants retombaient a deux hauteurs differentes,
-     ce qui etait justement le defaut signale. */
-  /* ⚠ PAS DE `margin-top: auto` ICI. Il collait le détail en bas de
-     l'encadré, ce qui creusait un trou entre le montant et sa précision —
-     visible dès que les deux encadrés n'ont pas le même contenu. Le vide,
-     s'il y en a, tombe en bas de la carte, pas au milieu. */
+   
+   
   .rgp-cas .rcas-fleche { align-self: center; }
   .rgp-cas .rcas-boite { min-width: 0; }
   .rgp-fleche-large { width: 38px; height: 38px; }
@@ -3090,18 +2698,9 @@
     .rgp-cas .rcas-fleche svg { transform: rotate(90deg); }
   }
 
-  /* ---- la frise des cinq étapes ----
-     ⚠ LE TRAIT PASSE DERRIÈRE LES NUMÉROS, ET S'ARRÊTE AU DERNIER. Un
-     trait qui dépasse ferait croire à une sixième étape. */
+   
   .rgp-frise-cadre { overflow-x: auto; position: relative; }
-  /* ⚠ LES EXTRÉMITÉS DU CHEMIN SE FONDENT, ELLES NE SONT PAS CALCULÉES.
-     Tendu d'un bord à l'autre, le tracé dépassait du « 05 » et suggérait une
-     sixième étape. J'ai d'abord essayé de le borner à 10 % et 90 % : faux,
-     les numéros ne sont pas centrés dans leurs colonnes mais calés à gauche,
-     et la position exacte dépendrait du `gap`, qui varie avec la largeur. Un
-     dégradé de masque ne dépend d'aucune mesure et ne peut pas se dérégler.
-     Si le navigateur ignore `mask-image`, le tracé s'affiche entier : c'est
-     l'état précédent, pas une page cassée. */
+   
   .rgp-chemin {
     position: absolute; left: 0; right: 0; top: 2px; height: 40px; width: 100%;
     pointer-events: none;
@@ -3112,16 +2711,11 @@
     fill: none; stroke: color-mix(in oklab, var(--c) 34%, transparent);
     stroke-width: 2.5; stroke-linecap: round;
   }
-  /* Le trace se dessine a l'arrivee de la frise. Sa longueur est mesuree en JS
-     (`getTotalLength`) : aucune valeur en dur a tenir a jour si la courbe
-     change. Sans JS, aucun `stroke-dasharray` n'est pose et le trace est
-     entier — l'etat precedent, pas une page cassee. */
+   
   .rgp-chemin path.is-drawn { transition: stroke-dashoffset 1.1s ease-out; }
   @media (max-width: 900px) { .rgp-chemin { display: none; } }
 
-  /* Les cinq numeros tombent l'un apres l'autre, derriere le trace. Tout est
-     sous `:root.reveal`, la classe que le script pose seulement s'il prend la
-     main sur la revelation : sans script, les numeros restent visibles. */
+   
   :root.reveal .rgp-frise .rgp-num {
     opacity: 0; transform: scale(.55);
     transition: opacity .3s ease, transform .5s cubic-bezier(.2, 1.4, .4, 1);
@@ -3141,9 +2735,7 @@
     gap: clamp(14px, 2vw, 24px);
     list-style: none; margin: 0; padding: 0; position: relative; min-width: 0;
   }
-  /* Le filet droit a laissé la place au chemin dessiné ci-dessus. En colonne
-     étroite, le chemin disparaît et c'est ce trait vertical qui relie les
-     étapes. */
+   
   .rgp-frise::before { content: none; }
   .rgp-frise li { position: relative; min-width: 0; }
   .rgp-num {
@@ -3175,11 +2767,8 @@
     .rgp-frise b { margin-top: 7px; }
   }
 
-  /* ---- les tuiles du périmètre ---- */
-  /* CINQ TUILES, DONC TROIS COLONNES. En `auto-fit` la grille en donnait
-     quatre : la cinquieme restait seule sur sa rangee, comme la troisieme
-     carte des cas tout a l'heure. Trois colonnes font 3 + 2, deux tuiles
-     cote a cote se lisent comme un choix, une tuile isolee comme un oubli. */
+   
+   
   .rgp-tuiles {
     display: grid; grid-template-columns: minmax(0, 1fr);
     gap: clamp(12px, 1.6vw, 18px);
@@ -3204,10 +2793,7 @@
     .rgp-tuiles li { transition: none; }
     .rgp-tuiles li:hover { transform: none; }
   }
-  /* ⚠ DES DESSINS, PLUS DES GLYPHES GRIS. Les icônes étaient des traits
-     gris dans un carré gris : c'est une bonne part de ce que Mickael a
-     appelé « fade ». Elles sont maintenant dessinées comme les scènes du
-     site, en aplats et en couleur. */
+   
   .rgp-ico {
     display: block; width: 44px; height: 44px; flex: none;
   }
@@ -3215,7 +2801,7 @@
   .rgp-tuiles b { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 3px; }
   .rgp-tuiles span { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 
-  /* ---- l'avertissement et l'outil, côte à côte ---- */
+   
   .rgp-duo {
     display: grid; grid-template-columns: 1.15fr .85fr;
     gap: clamp(26px, 4vw, 52px); align-items: start;
@@ -3247,7 +2833,7 @@
   .rgp-outil-note { margin: 11px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
   @media (max-width: 860px) { .rgp-duo { grid-template-columns: minmax(0, 1fr); } }
 
-  /* ---- la sortie ---- */
+   
   .rgp-sortie {
     display: grid; grid-template-columns: 1.3fr .7fr;
     gap: clamp(24px, 3.4vw, 46px); align-items: center;
@@ -3313,40 +2899,18 @@
     background: var(--c);
   }
 
-  /* ⚠ LE SCHÉMA PASSE SOUS LE TEXTE, PAS AU-DESSUS. En colonne, une
-     rangée de quatre libellés avant le titre oblige à deviner de quoi
-     on parle avant de l'avoir lu. */
+   
   @media (max-width: 900px) {
     .regroup-bande { grid-template-columns: 1fr; }
   }
-  /* Sous 420 px, la flèche horizontale coince les libellés : le schéma
-     se replie verticalement et la flèche pivote. */
+   
   @media (max-width: 420px) {
     .regroup-fig { grid-template-columns: 1fr; justify-items: stretch; }
     .regroup-fig-fleche { transform: rotate(90deg); justify-self: center; }
     .regroup-ligne { white-space: normal; }
   }
 
-  /* ---------- LE SIMULATEUR EN TÊTE DE LA PAGE REGROUPEMENT ----------
-     25/11/2026, Mickael : « mettre plus en avant le regroupement […]
-     aussi sur la page regroupement ».
-
-     CE QUE ÇA REMPLACE : jusqu'ici le simulateur était un encart discret
-     (`.simu-encart`) au milieu du bloc « Ce qu'il faut savoir ». Le
-     raisonnement de l'époque tenait — il suivait la phrase qui promet
-     « tous les chiffres sous les yeux », et c'est exactement ce que
-     l'outil fait. Mais il fallait lire deux paragraphes pour le voir, et
-     quelqu'un qui scanne la page ne le voyait jamais. Il passe donc
-     au-dessus du corps de page, pleine largeur.
-
-     ⚠ IL RESTE SOUS L'INTRODUCTION, PAS AU-DESSUS. Le titre et le
-     chapeau disent de quoi parle la page ; un bouton posé avant eux
-     demanderait de cliquer sans savoir sur quoi.
-
-     ⚠ LES TROIS POINTS DÉCRIVENT CE QUE L'OUTIL REND, PAS CE QU'IL FAIT
-     GAGNER. « Jusqu'à 60 % de mensualité en moins » serait plus
-     vendeur et contredirait par écrit le paragraphe qui suit, où
-     l'agence s'engage à montrer le coût total à côté du gain. */
+   
   .presta-simu {
     --c: #3E7A4E;
     --c-soft: #E3F1E6;
@@ -3354,10 +2918,7 @@
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: clamp(22px, 3.6vw, 44px);
-    /* ⚠ UNE MARGE BASSE, ET PAS SEULEMENT HAUTE. Mesuré le 25/11 :
-       l'écart entre le bas de la bande et le titre « Ce qu'il faut
-       savoir » valait exactement 0 px. Rien ne cassait — le titre se
-       lisait simplement collé sous l'ombre portée. */
+     
     margin: clamp(26px, 3.6vw, 44px) 0 clamp(24px, 3vw, 38px);
     padding: clamp(24px, 3vw, 38px);
     border-radius: var(--radius);
@@ -3387,16 +2948,14 @@
   .presta-simu-note { font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 22ch; margin: 0 auto; }
 
 
-  /* ⚠ LE BOUTON PASSE SOUS LE TEXTE, ET SUR TOUTE LA LARGEUR. En
-     colonne étroite, une colonne d'action de 200 px à côté d'un titre
-     qui se replie sur trois lignes laisse un trou à sa droite. */
+   
   @media (max-width: 860px) {
     .presta-simu { grid-template-columns: 1fr; }
     .presta-simu-act { justify-items: start; text-align: left; }
     .presta-simu-note { margin: 0; max-width: 46ch; }
   }
 
-  /* le sommaire des prestations */
+   
   .presta-grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; padding-bottom: clamp(50px, 7vw, 90px); }
   .presta-carte {
     --c: var(--accent);
@@ -3453,7 +3012,7 @@
     .presta-grille { grid-template-columns: 1fr; }
   }
 
-  /* images partagées, déclarées une seule fois dans :root */
+   
   .img-pg {
     display: block;
     background: var(--logo-pg) center / contain no-repeat;
@@ -3464,7 +3023,7 @@
     background: var(--photo-mr) center 45% / cover no-repeat;
   }
 
-  /* ---------- PRETTO GALAXIE ---------- */
+   
   .propulse {
     display: inline-flex;
     align-items: center;
@@ -3511,8 +3070,7 @@
   .galaxie-note .img-pg { height: 30px; width: 105px; flex-shrink: 0; }
   .galaxie-note p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
 
-  /* le bloc réseau de la page « Nous rejoindre » : l'argument principal,
-     donc traité comme une pièce à part et non comme une carte de plus */
+   
   .pg-bloc {
     --pg: #016759;
     display: grid;
@@ -3576,8 +3134,8 @@
     .pg-points { grid-template-columns: 1fr; }
   }
 
-  /* ---------- DÉCOR DE FOND ---------- */
-  /* le décor reste au fond de la fenêtre pendant que la page défile */
+   
+   
   .page-fond {
     position: fixed;
     inset: 0;
@@ -3597,15 +3155,14 @@
     width: 100%;
     height: clamp(210px, 30vh, 350px);
     display: block;
-    /* décor discret : atténué, et fondu par le haut pour que la ligne
-       d'horizon ne vienne pas couper le texte */
+     
     opacity: 0.62;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 12%, #000 52%, #000 100%);
             mask-image: linear-gradient(180deg, transparent 0%, transparent 12%, #000 52%, #000 100%);
   }
   #page-rdv { position: relative; }
   #page-rdv > section { position: relative; z-index: 1; }
-  /* le contenu se pose sur le décor sans se perdre dedans */
+   
   #page-rdv .rdv-mode,
   #page-rdv .rdv-day,
   #page-rdv .rdv-slot {
@@ -3618,26 +3175,16 @@
   #page-rdv .rdv-mode[aria-pressed="true"] { background: var(--sea-soft); }
   #page-rdv .rdv-carte { background: #FFFFFF; }
   #page-rdv .rdv-arrow { background: color-mix(in oklab, #FFFFFF 92%, transparent); }
-  /* le mois passe parfois sur la mer du décor : on renforce son contraste */
+   
   #page-rdv .rdv-step-hint { color: var(--ink-2); font-weight: 600; }
 
-  /* ---------- PRISE DE RENDEZ-VOUS ---------- */
-  /* ⚠ `padding-block`, PAS LE RACCOURCI `padding`. La section porte aussi
-     `.wrap`, qui lui donne sa marge latérale (`padding: 0 var(--pad)`) ; un
-     raccourci `padding: X 0 Y` l'écrase et la ramène à zéro. Mesuré à
-     390 px : le texte du titre démarrait à x = 0, contre le bord de l'écran,
-     alors que la carte en dessous se tient à 20 px — les deux ne
-     s'alignaient pas. Le défaut valait à toutes les largeurs ; il ne se
-     voyait qu'au téléphone. */
+   
+   
   .rdv-hero { padding-block: clamp(40px, 6vw, 76px) clamp(20px, 2.6vw, 32px); }
-  /* ⚠ `.rdv-grid`, `.rdv-step`, `.rdv-step-head` et `.rdv-step-num` ont été
-     RETIRÉS le 30/11/2026 avec les deux colonnes : plus aucun élément ne les
-     portait. Du style qu'aucun sélecteur ne peut plus atteindre se lit comme
-     du style vivant par le prochain qui passe.
-     `.rdv-step-hint` reste : le nom du mois, au-dessus de la semaine. */
+   
   .rdv-step-hint { font-size: 13px; color: var(--muted); margin: 6px 0 12px; }
 
-  /* type de rendez-vous */
+   
   .rdv-modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .rdv-mode {
     text-align: left;
@@ -3661,26 +3208,10 @@
   }
   .rdv-mode[aria-pressed="true"] .m-time { color: var(--sea-ink); }
 
-  /* ===== LES CINQ PROJETS (30/11/2026) =====
-     Même grammaire que `.rdv-mode` juste au-dessus : même fond, même
-     épaisseur de trait, même état choisi. Une seule différence, et elle est
-     volontaire : la tuile de projet glisse vers la DROITE au survol là où
-     celle du mode se soulève. Cinq lignes empilées qui se soulèveraient
-     chacune à son tour donneraient une colonne qui tressaute ; le glissement
-     latéral se lit comme un curseur qui descend la liste.
-     ⚠ LE SURVOL EST SOUS `@media (hover: hover)` : au doigt, `:hover` reste
-     collé sur la dernière tuile touchée après le clic, et deux lignes
-     paraissent choisies. */
-  /* ⚠ DEUX COLONNES, ET LA CINQUIÈME TUILE PREND TOUTE LA LARGEUR
-     (30/11/2026, Mickael : « pour le type de projet mets les sur 2 colonnes »).
-     Les quatre premières sont des projets de client ; « Rejoindre l'équipe »
-     n'en est pas un, et la ligne entière le dit sans qu'on ait à l'écrire. */
+   
+   
   .rdv-projets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  /* ⚠ PLUS DE TUILE EN PLEINE LARGEUR depuis qu'il y en a six (30/11/2026) :
-     les quatre projets de client occupent deux rangées, et « Rejoindre
-     l'équipe » et « Devenir partenaire » se retrouvent côte à côte sur la
-     troisième — les deux façons de travailler AVEC l'agence plutôt que de lui
-     demander un financement. La grille le dit sans qu'on ait à l'écrire. */
+   
   .rdv-projet {
     text-align: left;
     display: flex;
@@ -3693,10 +3224,7 @@
     transition: border-color .2s, transform .2s cubic-bezier(.2,.8,.2,1),
                 box-shadow .2s, background .2s;
   }
-  /* Les icônes sont à l'orange de la charte, pas à l'azur (30/11/2026,
-     Mickael : « mets les icônes de votre projet en orange »). Le cadre, lui,
-     reste azur comme les autres tuiles du formulaire : c'est l'icône qui
-     distingue la ligne, pas la boîte. */
+   
   .rdv-projet .p-ico { color: var(--accent); display: flex; flex-shrink: 0;
     transition: transform .25s cubic-bezier(.2,.8,.2,1); }
   .rdv-projet .p-nom { font-weight: 650; font-size: 14px; color: var(--ink); line-height: 1.25; }
@@ -3706,12 +3234,8 @@
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--sea) 16%, transparent);
   }
   .rdv-projet[aria-pressed="true"] .p-ico { transform: scale(1.1); }
-  /* ⚠ 46 PX AU DOIGT, PAS 42. Sur téléphone la tuile EST la commande : en
-     dessous de 44 px, on vise entre deux lignes et on en choisit une autre.
-     Le reste du formulaire garde ses marges. */
-  /* ⚠ 48 PX DE HAUT, PAS 46 : c'est le minimum tenu par Apple comme par
-     Google pour une cible au doigt. À 12 px de rembourrage vertical la tuile
-     en faisait 46. Un pixel de rembourrage de plus de chaque côté suffit. */
+   
+   
   @media (max-width: 760px) { .rdv-projet { padding: 13px; } }
   @media (hover: hover) {
     .rdv-projet:hover { transform: translateX(3px);
@@ -3719,12 +3243,11 @@
     .rdv-projet:hover .p-ico { transform: scale(1.12); }
     .rdv-projet[aria-pressed="true"]:hover .p-ico { transform: scale(1.18); }
   }
-  /* Le libellé du groupe n'est pas un `<label>` : un `<div>` ne se laisse pas
-     étiqueter. Il en garde l'apparence exacte. */
+   
   .form-pseudo-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink); }
   .rdv-form .form-pseudo-label { font-size: 11.5px; letter-spacing: 0.05em; }
 
-  /* bandeau des jours */
+   
   .rdv-week {
     display: flex;
     align-items: center;
@@ -3774,7 +3297,7 @@
   .rdv-day[aria-pressed="true"] .d-mon { color: rgba(255,255,255,.85); }
   .rdv-day[aria-pressed="true"] .d-num { color: #FFFFFF; }
 
-  /* créneaux */
+   
   .rdv-slots {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
@@ -3804,10 +3327,7 @@
   .rdv-slot:disabled:hover { border-color: var(--line); transform: none; }
   .rdv-loading { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); }
 
-  /* ===== LE PARCOURS EN TROIS ÉTAPES (30/11/2026) =====
-     Une seule carte, centrée, posée sur le décor de la promenade. Le
-     formulaire n'est plus une colonne de dix champs : il n'y en a jamais plus
-     de cinq à l'écran. */
+   
   .rdv-carte {
     max-width: 780px;
     margin: 0 auto clamp(60px, 8vw, 100px);
@@ -3818,7 +3338,7 @@
     box-shadow: 0 30px 70px -34px rgba(var(--shade), .5);
   }
 
-  /* --- la barre de progression --- */
+   
   .rdv-jalons {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -3828,9 +3348,7 @@
     padding: 0;
     list-style: none;
   }
-  /* ⚠ LES TROIS TRAITS DOIVENT S'ALIGNER. « Vos coordonnées » passe sur deux
-     lignes au téléphone : sans `stretch` + `height: 100%`, son trait descend
-     sous les deux autres et la barre cesse de se lire comme une barre. */
+   
   .rdv-jalon { display: flex; }
   .rdv-jalon button {
     width: 100%;
@@ -3855,8 +3373,7 @@
   .rdv-jalon .j-nom { font-size: 13px; font-weight: 650; line-height: 1.2; }
   .rdv-jalon.est-vue button { color: var(--ink); border-bottom-color: var(--sea); }
   .rdv-jalon.est-vue .j-num { background: var(--sea); color: #FFFFFF; transform: scale(1.08); }
-  /* ⚠ SEULE UNE ÉTAPE DÉJÀ FAITE SE RECLIQUE. Revenir en arrière est sûr ;
-     sauter en avant permettrait d'arriver à l'envoi sans avoir choisi. */
+   
   .rdv-jalon.est-faite button {
     color: var(--ink-2); cursor: pointer;
     border-bottom-color: color-mix(in oklab, var(--sea) 45%, var(--line));
@@ -3867,7 +3384,7 @@
     .rdv-jalon.est-faite button:hover .j-num { transform: scale(1.14); }
   }
 
-  /* --- le récapitulatif, visible à chaque étape --- */
+   
   .rdv-resume {
     display: flex; flex-wrap: wrap; gap: 10px 26px;
     padding: 12px 16px; margin-bottom: 24px;
@@ -3876,28 +3393,21 @@
     border-radius: 12px;
   }
   .rs-item { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  /* ⚠ LE FORMAT NE S'AFFICHE QU'UNE FOIS L'ÉTAPE 2 ATTEINTE (30/11/2026,
-     Mickael : « vu qu'on est à l'étape 1 enlève le format »). Avant cela,
-     « Par téléphone · 20 min » est un défaut que personne n'a choisi — la
-     même chose que le projet pré-coché retiré le 25/11. Il ne se recache plus
-     ensuite : une valeur déjà choisie qui s'efface donne l'impression de
-     l'avoir perdue. */
+   
   .rdv-resume.avant-le-format #rs-format { display: none; }
   .rs-lab { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
             color: var(--muted); font-weight: 700; }
   .rs-val { font-size: 14px; font-weight: 650; color: var(--ink); padding: 0 3px;
             border-radius: 5px; }
   .rs-val.todo-val { color: var(--muted); font-style: italic; font-weight: 500; }
-  /* ⚠ UN CHANGEMENT SE VOIT. Le récapitulatif remplace le fait de « tout voir
-     d'un coup d'œil » : il faut donc que l'œil soit appelé quand il bouge,
-     sinon on ne sait pas que son choix a été pris. */
+   
   @keyframes rdv-allume {
     0%   { background: color-mix(in oklab, var(--sea) 30%, transparent); }
     100% { background: transparent; }
   }
   .rs-val.vient-de-changer { animation: rdv-allume .9s ease-out; }
 
-  /* --- une étape à la fois --- */
+   
   .rdv-etape { display: none; }
   .rdv-etape.est-vue { display: grid; gap: 14px; animation: rdv-entre .34s cubic-bezier(.2,.8,.2,1); }
   @keyframes rdv-entre { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
@@ -3915,7 +3425,7 @@
   .rdv-nav .btn { justify-content: center; }
   .rdv-nav .rdv-suivant, .rdv-nav button[type="submit"] { flex: 1; }
 
-  /* --- les pastilles : on sélectionne, on n'écrit pas --- */
+   
   .rdv-aide { font-size: 12.5px; color: var(--muted); margin: -4px 0 2px; line-height: 1.45; }
   .rdv-choix { display: flex; flex-wrap: wrap; gap: 8px; }
   .rdv-pastille {
@@ -3940,9 +3450,7 @@
   .rdv-form .form-field label { font-size: 11.5px; letter-spacing: 0.05em; }
   .rdv-form input, .rdv-form select, .rdv-form textarea { padding: 11px 14px; font-size: 14.5px; }
   .rdv-form textarea { min-height: 84px; }
-  /* ⚠ CACHÉ PAR DÉFAUT, ET C'EST LE FORMULAIRE QUI DÉCIDE. `display: none`
-     retire aussi du parcours au clavier, ce qu'un `opacity: 0` ne ferait pas :
-     un champ invisible mais tabulable est pire qu'un champ absent. */
+   
   .rdv-form .pour-candidat, .rdv-form .pour-partenaire { display: none; }
   .rdv-form.est-candidature .pour-candidat { display: flex; }
   .rdv-form.est-partenariat .pour-partenaire { display: flex; }
@@ -3981,9 +3489,7 @@
   }
   .rdv-done h3 { margin: 0; }
   .rdv-done p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
-  /* La proposition de questionnaire : lisible, mais clairement seconde — le
-     rendez-vous est déjà pris, on ne doit pas donner l'impression qu'il reste
-     une étape obligatoire. D'où un cadre à contour et non un bouton plein. */
+   
   .rdv-prepa { display: flex; flex-direction: column; gap: 5px; width: 100%;
     margin-top: 4px; padding: 14px 16px; border: 1.5px solid var(--or, #F4801C);
     border-radius: 14px; background: #fff; text-decoration: none; text-align: left;
@@ -4005,45 +3511,23 @@
     .rdv-modes { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    /* Trois jalons sur la largeur d'un téléphone : le nom passe sous le
-       numéro plutôt que de disparaître. Savoir où l'on en est vaut plus que
-       deux lignes gagnées. */
+     
     .rdv-jalon button { flex-direction: column; align-items: flex-start; gap: 5px; }
-    /* ⚠ 10,5 PX, ET C'EST UNE MESURE : à 11,5 px « Vos coordonnées »
-       réclamait 95 px pour une colonne de 99 et passait sur deux lignes,
-       pendant que les deux autres tenaient sur une. La barre de progression
-       montait à 78 px et se lisait de travers. */
+     
     .rdv-jalon .j-nom { font-size: 10.5px; }
-    /* ⚠ LA CARTE REND 4 PX DE CHAQUE CÔTÉ : 20 de page + 20 de carte, cela
-       faisait 40 px de cadre pour 308 px de contenu utile. */
+     
     .rdv-carte { padding: 16px; }
-    /* ⚠ LE NOMBRE D'ÉLÉMENTS CHANGE EN COURS DE ROUTE : trois à l'étape 1,
-       QUATRE dès l'étape 2 (le format apparaît alors). Avec deux colonnes,
-       « Heure » restait seul sur une rangée ; passer bêtement à trois
-       colonnes aurait déplacé l'orphelin au lieu de le supprimer. On suit
-       donc l'état réel, par la classe `avant-le-format` qui existe déjà. */
+     
     .rdv-resume { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
     .rdv-resume.avant-le-format { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 10px; }
-    /* Deux tuiles de projet côte à côte sur un téléphone couperaient les
-       libellés les plus longs en deux lignes : on repasse à une colonne. */
+     
     .rdv-projets { grid-template-columns: minmax(0, 1fr); }
-    /* Le bouton qui fait avancer passe en premier au doigt. */
+     
     .rdv-nav { flex-direction: column-reverse; }
     .rdv-nav .btn { width: 100%; }
   }
   @media (max-width: 560px) {
-    /* Sept pastilles serrees entre deux fleches sur la largeur d'un telephone,
-       cela faisait 30 px chacune : moins que la pulpe d'un doigt, et le clic
-       tombe a cote (44 px est le minimum tenu par Apple comme par Google).
-       Deux de ces sept jours etaient le samedi et le dimanche, affiches grises
-       et non cliquables. On les retire ici et on resserre les fleches. C'est
-       le JS qui pose rdv-day-we.
-       ⚠ LES INTERVALLES SONT CALCULES, PAS CHOISIS. Ce commentaire annoncait
-       « cinq jours de 45 px » ; mesure le 01/12/2026 a 390 px, ils faisaient
-       40,8 — sous le minimum que ce commentaire cite lui-meme. Le chiffre
-       etait vrai quand il a ete ecrit et ne l'etait plus.
-       La rangee fait 316 px : 316 - 68 (deux fleches) - 12 (deux intervalles
-       exterieurs) = 236 pour les jours ; (236 - 4*4) / 5 = 44,0. */
+     
     .rdv-day-we { display: none; }
     .rdv-week { gap: 6px; }
     .rdv-arrow { width: 34px; height: 34px; }
@@ -4053,7 +3537,7 @@
     .rdv-slots { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); }
   }
 
-  /* ---------- ABOUT ---------- */
+   
   .about-hero { padding-top: clamp(50px, 7vw, 90px); padding-bottom: clamp(30px, 4vw, 50px); }
   .about-lede {
     font-family: var(--display);
@@ -4099,7 +3583,7 @@
   .value h4 { font-family: var(--display); font-weight: 700; font-size: 19px; margin: 0 0 8px; letter-spacing: -0.01em; }
   .value p { color: var(--ink-2); font-size: 14.5px; margin: 0; line-height: 1.55; }
 
-  /* ---------- CONTACT ---------- */
+   
   .contact-hero { padding: clamp(50px, 7vw, 90px) 0 clamp(30px, 4vw, 50px); }
   .contact-grid {
     display: grid;
@@ -4109,10 +3593,7 @@
   }
   .form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 
-  /* ⚠ LA RANGÉE SE REFERME SUR UNE SEULE COLONNE quand le montant
-     disparaît (projet = regroupement de crédits, 25/11/2026). Masquer le
-     champ sans toucher à la grille laisserait la ville sur la moitié
-     gauche et un vide de la largeur d’un champ à sa droite. */
+   
   .form-row.sans-montant { grid-template-columns: minmax(0, 1fr); }
   .form-row.sans-montant > #r-champ-montant { display: none; }
   .form-field { display: flex; flex-direction: column; gap: 8px; }
@@ -4145,27 +3626,17 @@
   }
   .form-field textarea { resize: vertical; min-height: 130px; }
 
-  /* 16 px SUR TELEPHONE, PAS MOINS -- et ce n'est pas un choix de taille.
-     Sous 16 px, Safari sur iPhone agrandit la page des qu'un champ prend le
-     focus, puis la laisse decalee : le visiteur dezoome a la main entre
-     chaque ligne du formulaire. La regle couvre tous les champs du site,
-     pas seulement ceux en .form-field, pour qu'un formulaire ajoute plus
-     tard ne retombe pas dans le piege. */
+   
   @media (max-width: 760px) {
     input[type="text"], input[type="tel"], input[type="email"],
     input[type="number"], input[type="search"], input[type="date"],
     select, textarea,
-    /* ATTENTION : `select` et `textarea` nus pesent moins qu'un
-       `.form-field select` et se font battre sans bruit -- le champ reste a
-       15 px et le telephone rezoome. D'ou les deux conteneurs nommes ici.
-       Un nouveau conteneur de formulaire devra etre ajoute a cette liste. */
+     
     .form-field select, .form-field textarea,
     .rdv-form select, .rdv-form textarea { font-size: 16px; }
   }
 
-  /* Case de consentement. Volontairement HORS de .form-field : celui-ci
-     empile le libelle au-dessus du champ, alors qu'ici la case doit se tenir
-     a gauche du texte, et le texte rester lisible comme une phrase. */
+   
   .form-consent {
     display: flex;
     align-items: flex-start;
@@ -4194,8 +3665,7 @@
     cursor: pointer;
   }
   .form-consent a { color: var(--sea-ink); font-weight: 600; }
-  /* Quand l'envoi est refuse faute de case cochee : on la designe, au lieu de
-     laisser le visiteur chercher ce qui manque dans un message sous le bouton. */
+   
   .form-consent.manque {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -4222,7 +3692,7 @@
 
   .form-note { font-size: 12px; color: var(--muted); line-height: 1.6; }
 
-  /* ---------- LEGAL ---------- */
+   
   .legal { display: grid; grid-template-columns: 1fr; gap: 44px; max-width: 820px; }
   .legal-block h3 {
     font-family: var(--display);
@@ -4272,7 +3742,7 @@
     font-weight: 600;
   }
 
-  /* ---------- FOOTER ---------- */
+   
   footer.foot {
     position: relative;
     z-index: 2;
@@ -4324,7 +3794,7 @@
     flex-wrap: wrap;
   }
 
-  /* ---------- RESPONSIVE ---------- */
+   
   @media (max-width: 980px) {
     .services { grid-template-columns: repeat(2, 1fr); }
     .financing { grid-template-columns: repeat(2, 1fr); }
@@ -4339,30 +3809,11 @@
     .foot-grid { grid-template-columns: 1fr 1fr; }
     .form-row { grid-template-columns: 1fr; }
   }
-  /* ⚠ 1320 PX, ET C'EST UNE MESURE, PAS UN CALCUL — REFAITE À CHAQUE FOIS
-     QU'UN ÉLÉMENT REJOINT LA RANGÉE (trois fois le 01/12/2026). Le seuil valait
-     1200, mesuré quand la rangée portait un seul bouton. « Nous rejoindre »
-     en ajoute 133 px plus un intervalle, puis « Partenariat » 36 de plus : la
-     rangée a réclamé 1265 px, puis 1301 quand « Partenariat » l'a rejointe à
-     son tour. Le seuil a donc valu 1200, puis 1280, puis ceci.
-     Relevé du jeu réel (la largeur du séparateur élastique), après l'arrivée
-     de « Partenariat » : 49 px à 1385, 33 à 1345, 14 à 1315, ZERO à 1295.
-     D'où 1320 — qui se trouve être la valeur d'origine, revenue par un autre
-     chemin : la rangée avait maigri (libellé court, marges reprises), elle a
-     depuis regagné un bouton puis un lien. Même chiffre, autre raison.
-     ⚠ UN SEUIL SE REMESURE À CHAQUE FOIS QU'ON AJOUTE QUELQUE CHOSE À LA
-     RANGÉE, et ce commentaire est publié tel quel : un chiffre périmé ici est
-     un chiffre faux en ligne. */
-  /* ⚠ ENTRE 640 ET 1320 PX, LA BARRE SE REPLIE AU LIEU DE SE CACHER
-     (01/12/2026, Mickael : « je veux les titres visibles »). Le logo et les
-     deux boutons restent en haut, les six entrées passent dessous, centrées et
-     à taille pleine. Elles sont lisibles là où un burger les escamotait.
-     Les boutons suivent la même règle de repli : s'ils ne tiennent pas au bout
-     de la rangée, ils passent à la ligne et se centrent à leur tour. Rien
-     n'est posé en absolu, donc rien ne se chevauche à une largeur imprévue. */
+   
+   
   @media (max-width: 1320px) and (min-width: 641px) {
     .nav-inner { flex-wrap: wrap; row-gap: 6px; padding-top: 12px; padding-bottom: 10px; }
-    /* Les boutons restent sur la première rangée, les liens prennent la seconde. */
+     
     .nav-actions { order: 2; }
     .nav-drawer > .nav-link { order: 2; }
     .nav-links {
@@ -4372,35 +3823,19 @@
       justify-content: center;
       gap: clamp(2px, 0.9vw, 10px);
     }
-    /* ⚠ RESSERRE POUR TENIR SUR UNE SEULE RANGÉE le plus bas possible : à
-       14,5 px ils débordaient sur deux lignes dès 1000 px et l'entête montait
-       à 173 px. À 13 px ils tiennent sur une rangée jusque vers 800 px. */
+     
     .nav-link { font-size: 13px; padding: 7px 8px; }
     .nav-actions { margin-left: 0; }
     .burger { display: none; }
   }
 
   @media (max-width: 640px) {
-    /* ⚠ C'EST LE CONTENEUR QUI EST LE PANNEAU, et il est piloté par
-       `:root.nav-ouvert`, plus par `.nav-links.open` : la classe `open` vit
-       sur le groupe des titres, qui n'est qu'une partie du panneau. */
+     
     .nav-drawer { display: none; }
-    /* ⚠ LE PANNEAU COUVRE LA PAGE. Il n'en couvrait que 465 px sur 812, et
-       le contenu restait visible dessous : ça faisait inachevé, et la page
-       continuait de défiler derrière le menu. */
+     
     :root.nav-ouvert .nav-drawer {
       display: flex;
-      /* ⚠ CALÉ SUR LA FENÊTRE, PAS SUR LA BARRE. En absolu sous une barre
-         `sticky`, le panneau suivait l'entête — y compris quand l'entête
-         cessait d'être collante et retombait 1800 px plus haut (voir la règle
-         du défilement plus bas). `bottom: 0` supprime aussi l'arithmétique
-         `100dvh - var(--nav-h)`, qui avait déjà produit un dépassement de
-         9 px sous le bas de l'écran.
-         ⚠ POUR QUE `fixed` SE CALE SUR LA FENÊTRE, le `backdrop-filter` de la
-         barre doit disparaître le temps de l'ouverture : un backdrop-filter
-         crée un bloc conteneur pour les descendants fixes. C'est le piège qui
-         avait fait renoncer à `fixed` la première fois — il est désamorcé
-         juste en dessous, pas contourné. */
+       
       position: fixed;
       top: var(--nav-h); left: 0; right: 0; bottom: 0;
       background: var(--ground);
@@ -4414,25 +3849,17 @@
       animation: nav-voile .26s ease both;
       z-index: 1;
     }
-    /* ⚠ SANS CECI, `position: fixed` CI-DESSUS SE CALERAIT SUR LA BARRE :
-       un `backdrop-filter` crée un bloc conteneur pour les descendants fixes.
-       La barre garde son fond opaque, donc la disparition du flou ne se voit
-       pas — et il n'y a de toute façon plus rien à flouter derrière, le
-       panneau couvre tout. */
+     
     :root.nav-ouvert .nav {
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      /* ⚠ ET SANS TRANSITION : la barre anime son flou sur 350 ms, et
-         pendant ce temps la valeur calculée n'est pas encore `none`, donc le
-         bloc conteneur existe toujours. Le panneau s'affichait rétréci (29 px
-         mesurés) avant de sauter à sa taille. */
+       
       transition: none;
       background: var(--ground);
-      /* La barre est la seule surface tactile hors du panneau : sans ceci, un
-         glissement dessus ferait défiler la page derrière. */
+       
       touch-action: none;
     }
-    /* Les titres s'empilent ; le conteneur fait le reste. */
+     
     :root.nav-ouvert .nav-links {
       display: flex;
       flex-direction: column;
@@ -4445,8 +3872,7 @@
       to   { opacity: 1; transform: none; }
     }
     .brand-logo { --logo-h: 34px; }
-    /* la mention ne tient plus à côté du logo : on la met dessous,
-       sans jamais la supprimer — c'est l'appartenance au réseau */
+     
     .brand-bloc { flex-direction: column; align-items: flex-start; gap: 4px; }
     .nav .propulse {
       display: inline-flex;
@@ -4457,10 +3883,7 @@
       gap: 7px;
     }
     .nav .propulse .img-pg { height: 16px; width: 56px; }
-    /* ⚠ TOUTES LES ENTRÉES DU PANNEAU, titres ET « Partenariat » : il est
-       enfant direct du conteneur, les autres sont dans le groupe. Les viser
-       par `.nav-links .nav-link` seul en aurait laissé un de côté, resté au
-       style de la barre au milieu de la liste. */
+     
     :root.nav-ouvert .nav-drawer .nav-link {
       padding: 16px 14px;
       border-radius: 12px;
@@ -4470,8 +3893,7 @@
       border-bottom: 1px solid var(--line);
       animation: nav-entre .34s cubic-bezier(.2,.8,.2,1) both;
     }
-    /* « Partenariat » ferme la liste : c'est lui qui perd le filet du bas, et
-       il abandonne le filet vertical qu'il porte dans la barre. */
+     
     :root.nav-ouvert .nav-drawer > .nav-link {
       border-bottom: none;
       border-left: none;
@@ -4479,18 +3901,13 @@
       margin-left: 0;
       font-size: 16px;
     }
-    /* ⚠ LE SOULIGNEMENT N'A PAS DE SENS EMPILÉ : sept traits alignés sous
-       sept lignes se liraient comme des séparateurs. La page courante se
-       marque par un fond et un filet à gauche. */
+     
     :root.nav-ouvert .nav-drawer .nav-link::after { display: none; }
     :root.nav-ouvert .nav-drawer .nav-link.is-active {
       background: var(--sea-soft);
       box-shadow: inset 3px 0 0 var(--sea);
     }
-    /* ⚠ LA CASCADE NE PEUT PLUS TENIR SUR `nth-child` SEUL : les six entrées
-       sont réparties dans DEUX parents, et un compteur repart à un dans
-       chacun. Les cinq titres se comptent dans leur groupe, « Partenariat »
-       et les boutons reçoivent leur retard à part. */
+     
     :root.nav-ouvert .nav-links .nav-link:nth-child(1) { animation-delay: 0ms; }
     :root.nav-ouvert .nav-links .nav-link:nth-child(2) { animation-delay: 32ms; }
     :root.nav-ouvert .nav-links .nav-link:nth-child(3) { animation-delay: 64ms; }
@@ -4502,14 +3919,9 @@
       :root.nav-ouvert .nav-drawer .nav-link,
       :root.nav-ouvert .nav-actions { animation: none; }
     }
-    /* ⚠ LA BARRE NE GARDE QUE LE LOGO ET LE BURGER (01/12/2026, Mickael).
-       Elle ne se replie donc plus : l'entête repasse de 131 px à la hauteur
-       d'une seule rangée. */
+     
     .nav-inner { flex-wrap: nowrap; }
-    /* ⚠ LES BOUTONS SONT À LA FIN DU PANNEAU, posés en bas. `margin-top:
-       auto` les descend au bas du panneau quand la liste est courte ; le
-       `padding-top` garde un écart quand elle est longue et que `auto`
-       retombe à zéro. */
+     
     :root.nav-ouvert .nav-actions {
       width: 100%;
       margin: auto 0 0;
@@ -4525,29 +3937,11 @@
       padding: 15px 20px;
       font-size: 15.5px;
     }
-    /* ⚠ LE BURGER EST DÉCLARÉ ICI, ET NULLE PART AILLEURS. Il s'était
-       retrouvé dans un bloc « sous 400 px » lors d'une coupe : entre 401 et
-       560, les liens étaient cachés et le burger aussi, donc le menu devenait
-       inatteignable. Sans erreur, et invisible à un test qui ne regarde que
-       les liens. */
+     
     .burger { display: block; order: 3; }
   }
-  /* Le bloc « sous 400 px » n'a plus d'objet : il ne servait qu'à faire tenir
-     « Partenariat » dans la barre, et « Partenariat » est passé dans le
-     panneau. */
-  /* ⚠ ICI SE TROUVAIT `:root.nav-ouvert { overflow: hidden }`, ET C'ÉTAIT LA
-     CAUSE DU FIGEMENT SIGNALÉ LE 01/12/2026 : « quand je défile la page et que
-     j'appuie sur le hamburger, le site se fige ».
-     `overflow: hidden` sur `html` DÉSACTIVE `position: sticky` — le collant a
-     besoin d'un ancêtre qui défile. Mesuré à 1800 px de défilement : la barre
-     retombait à sa position statique, 1800 px au-dessus de la fenêtre, et le
-     panneau, posé en absolu par rapport à elle, partait avec (de -1724 à
-     -957). Plus de barre, plus de menu, et la page ne défilait plus.
-     ⚠ AUCUN ESSAI NE POUVAIT LE VOIR : ils ouvraient tous le menu EN HAUT de
-     page, où la position statique de la barre vaut zéro.
-     La page n'est plus figée du tout : le panneau est `fixed` et couvre la
-     fenêtre, il retient son propre défilement (`overscroll-behavior`), et la
-     barre ne répond plus au toucher pendant l'ouverture. */
+   
+   
   @media (max-width: 640px) {
     .services { grid-template-columns: 1fr; }
     .financing { grid-template-columns: 1fr; }
@@ -4556,23 +3950,10 @@
     .foot-grid { grid-template-columns: 1fr; }
   }
 
-  /* =====================================================================
-     PAGE PRÊT IMMOBILIER, REFAITE (27/11/2026)
-     Élodie : « plus moderne, dynamique, et la mise en avant des banques ».
-     ⚠ COMPLÈTE AU REPOS. Tout ce qui s'anime ne part de son état caché que
-     sous `:root.reveal` (posé par le script seulement s'il prend la main,
-     et jamais quand l'utilisateur demande moins de mouvement) ET tant que
-     la section n'a pas reçu `.vu`. Sans script, la page est entière.
-     ===================================================================== */
+   
   #page-pret-immobilier > section { z-index: auto; }
 
-  /* --- 1. ouverture : la mise en concurrence en direct (27/11/2026) ---
-     Élodie : le premier haut de page « faisait penser à la page d'accueil »
-     (même ciel, même baie, même simulateur). À droite, quatre offres fictives
-     qui se trient : le métier, montré plutôt que dit.
-     ⚠ FOND CRÈME, PAS ORANGE : le fond orange plein a été refusé (« j'aime
-     pas du tout le orange en fond ») et le crème choisi parmi quatre fonds.
-     L'orange ne reste que dans l'accent du titre et le bouton. */
+   
   .pi-hc {
     position: relative; overflow: hidden; color: var(--ink);
     padding-block: clamp(48px, 6vw, 92px);
@@ -4630,7 +4011,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .pi-hc-carte, .pi-hc-carte em { transition: none; } }
 
-  /* --- 2. les banques --- */
+   
   .pi-banques { padding-block: clamp(56px, 7vw, 96px); background: var(--ground-3); overflow: hidden; }
   .pi-banques-tete {
     display: grid; grid-template-columns: auto minmax(0, 1fr);
@@ -4651,12 +4032,12 @@
   }
   .pi-banques p { margin: 0; color: var(--ink-2); max-width: 58ch; line-height: 1.6; }
   .pi-rangs { margin-top: clamp(30px, 4vw, 48px); display: grid; gap: 16px; }
-  /* sans script : une seule rangée qui passe à la ligne */
+   
   .pi-rang {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
     list-style: none; margin: 0; padding: 0 var(--pad);
   }
-  /* avec script : deux rangées qui défilent en sens inverse */
+   
   .pi-rangs.defile {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
             mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -4681,14 +4062,14 @@
     .pi-logo { width: 150px; height: 76px; }
   }
 
-  /* --- titres de section communs --- */
+   
   .pi-titre {
     font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3vw, 42px);
     line-height: 1.1; margin: 10px 0 0; letter-spacing: -0.02em; text-wrap: balance;
   }
   .pi-titre em { font-style: italic; color: var(--accent); }
 
-  /* --- 3. le chemin en cinq étapes --- */
+   
   .pi-etapes { padding-block: clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--ground) 0%, var(--ground-2) 100%); }
   .pi-chemin { position: relative; margin-top: 40px; }
   .pi-chemin svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -4724,7 +4105,7 @@
     .pi-chemin li > span:last-child { flex-basis: 100%; padding-left: 60px; }
   }
 
-  /* --- 4. courtier ou banque en direct --- */
+   
   .pi-compare { padding-block: clamp(56px, 7vw, 96px); }
   .pi-table {
     margin-top: 30px; overflow-x: auto; border-radius: 18px; border: 1px solid var(--line);
@@ -4755,7 +4136,7 @@
   .pi-table tbody tr:nth-child(4) { transition-delay: .3s; }
   .pi-table tbody tr:nth-child(5) { transition-delay: .4s; }
 
-  /* --- 5. en chiffres : le tableau de bord interactif (27/11/2026) --- */
+   
   .pi-c1 { padding-block: clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--ground-2), #FBE9D2); }
   .pi-c1-bento { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 30px; }
   .pi-c1-tuile {
@@ -4797,7 +4178,7 @@
   .pi-c1 p.pi-c1-hyp { margin: 18px 0 0; font-size: 12.5px; color: var(--muted); max-width: none; }
   @media (max-width: 860px) { .pi-c1-bento { grid-template-columns: 1fr; } .pi-c1-grande { grid-row: auto; } }
 
-  /* --- 6. les projets --- */
+   
   .pi-projets { padding-block: clamp(56px, 7vw, 96px); }
   .pi-tuiles { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .pi-tuiles li {
@@ -4813,7 +4194,7 @@
   @media (max-width: 900px) { .pi-tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .pi-tuiles { grid-template-columns: 1fr; } .pi-tuiles li:first-child { grid-column: auto; } }
 
-  /* --- 8. appel final --- */
+   
   .pi-final { padding-block: clamp(56px, 7vw, 90px); text-align: center; background: radial-gradient(ellipse at 50% 120%, var(--sky-4), var(--ground) 70%); }
   .pi-final .pi-titre { max-width: 22ch; margin-inline: auto; }
   .pi-final p { color: var(--ink-2); margin: 14px auto 0; max-width: 56ch; }
@@ -4823,9 +4204,7 @@
     .pi-rangs.defile .pi-rang { animation: none; }
   }
 
-  /* =====================================================================
-     PAGE CONSEILS ET ARTICLES (27/11/2026)
-     ===================================================================== */
+   
   .pc-tete { padding-block: clamp(40px, 5vw, 70px) clamp(26px, 3vw, 40px); background: linear-gradient(176deg, var(--sky-2) 0%, var(--sky-3) 70%, var(--ground) 100%); }
   .pc-tete h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 4vw, 54px); line-height: 1.05; letter-spacing: -0.025em; margin: 12px 0 12px; }
   .pc-tete p { color: var(--ink-2); max-width: 60ch; margin: 0; font-size: 16.5px; line-height: 1.6; }
@@ -4918,10 +4297,7 @@
   .pa-suite h2 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0 0 14px; }
   .pa-suite .pc-grille { margin-top: 0; }
   @media (max-width: 900px) { .pa-grille { grid-template-columns: 1fr; } .pa-cote { position: static; } .pa-calcul { grid-template-columns: 1fr; } }
-  /* --- les photos des articles Conseils (27/11/2026, Unsplash, licence gratuite) ---
-     ⚠ LES FICHIERS VIVENT DANS extras/img-conseils/, publiés à /img-conseils/.
-     Recadrés en 16:9 (1600 × 900) ; les cartes et la une les recadrent encore
-     avec object-fit, le sujet est au centre de chaque photo. */
+   
   .pc-vignette { height: 150px; overflow: hidden; }
   .pc-vignette img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .pc-carte:hover .pc-vignette img { transform: scale(1.05); }
@@ -4936,18 +4312,12 @@
   .pa-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; }
   .pa-photo figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .pc-vignette img { transition: none; } }
-  /* =====================================================================
-     PAGE NOUS REJOINDRE, VERSION 2 (30/11/2026) : arborescence, parrainage,
-     mentoring en conversation, pourquoi nous rejoindre + le cadre.
-     Styles préfixés .nr-* ; les sections animées portent `.nr-vu` (ou
-     `.nr-bento`) et reçoivent `.vu` à l'arrivée, sous `:root.reveal`.
-     Le haut de page s'anime seul (CSS + SVG), sans dépendre du script.
-     ===================================================================== */
+   
   .nr-titre { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 10px 0 0; text-wrap: balance; }
   .nr-titre em { font-style: italic; color: var(--accent); }
   .nr-intro { color: var(--ink-2); max-width: 62ch; margin: 14px 0 0; font-size: 16.5px; line-height: 1.65; }
 
-  /* ===== 1. haut de page : l'arborescence ===== */
+   
   .nr-hero { position: relative; overflow: hidden; color: #fff; padding-block: clamp(44px, 5.5vw, 84px); background: radial-gradient(ellipse at 75% 35%, #24597A 0%, #15384E 45%, #0B2333 100%); }
   .nr-hero-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 48px); align-items: center; }
   .nr-hero .eyebrow { background: rgba(255,255,255,.12); color: #fff; }
@@ -4979,7 +4349,7 @@
   .nr-vous text { fill: #fff; font: 700 17px var(--display); text-anchor: middle; }
   @media (max-width: 900px) { .nr-hero-grille { grid-template-columns: 1fr; } .nr-ciel { max-width: 560px; margin: 0 auto; display: block; } }
 
-  /* ===== 2. le parrainage ===== */
+   
   .nr-remu { padding-block: clamp(56px, 7vw, 96px); background: var(--ground-3); }
   .nr-remu-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 32px; align-items: stretch; }
   .nr-col { display: grid; gap: 18px; min-width: 0; }
@@ -5001,16 +4371,13 @@
   .nr-res { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
   .nr-res b { font-family: var(--display); font-size: clamp(40px, 4.6vw, 58px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
   .nr-res span { font-size: 14px; color: var(--ink-2); }
-  /* le lecteur sur 5 ans */
+   
   .nr-lecteur { grid-column: 1 / -1; border-radius: 22px; padding: clamp(24px, 3vw, 36px); background: radial-gradient(ellipse at 80% 0%, #24597A, #15384E 55%, #0B2333); color: #fff; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 22px 44px; min-width: 0; }
   .nr-lect-g { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .nr-lect-g .nr-total { margin-top: auto; }
   .nr-lecteur h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0; color: #fff; }
   .nr-lect-g > p { margin: 0; color: rgba(255,255,255,.7); font-size: 14px; }
-  /* ⚠ LE LECTEUR, REVU LE 30/11 (Élodie : « on a du mal à comprendre dans un
-     premier temps », et du vide en haut et en bas). Années en toutes
-     lettres, une rangée par niveau AVEC SON MONTANT, et des rangées qui
-     remplissent toute la hauteur du cadre. */
+   
   .nr-annees { display: flex; gap: 6px; flex-wrap: wrap; }
   .nr-annees button { appearance: none; cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; transition: background .2s, color .2s; }
   .nr-annees button.on { background: var(--accent); border-color: var(--accent); }
@@ -5033,7 +4400,7 @@
   .nr-total span { font-size: 14px; color: rgba(255,255,255,.75); }
   .nr-avert { margin: 0; font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.5; }
   @media (max-width: 900px) { .nr-remu-grille, .nr-lecteur { grid-template-columns: 1fr; } }
-  /* --- le calculateur par niveau --- */
+   
   .nr-calc-aide { margin: -6px 0 12px; font-size: 14px; color: var(--ink-2); }
   .nr-prod { margin-top: 14px; padding: 4px 14px 12px; border-radius: 14px; border: 1px dashed var(--line-strong); }
   .nr-prod label { margin-top: 10px; }
@@ -5056,7 +4423,7 @@
   .nr-pas.parrain { grid-template-columns: minmax(0, 1fr) auto 84px; }
   .nr-cpt { display: grid; justify-items: center; gap: 1px; }
   .nr-cpt > span { font-size: 11px; line-height: 1.2; color: var(--ink-2); text-align: center; }
-  /* colonne étroite : le nom et le montant sur une ligne, les deux compteurs dessous */
+   
   @media (max-width: 1080px) and (min-width: 901px), (max-width: 520px) {
     .nr-pas, .nr-pas.parrain { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "n m" "c d"; row-gap: 6px; }
     .nr-pas.parrain { grid-template-areas: "n m" "c c"; }
@@ -5067,7 +4434,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .nr-pas.bump > b { animation: none; } }
 
-  /* ===== 3. mentoring A : la conversation ===== */
+   
   .nr-mA { padding-block: clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--ground-2), #FBE9D2); }
   .nr-mA-grille { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 70px); align-items: center; }
   .nr-tel { border-radius: 30px; padding: 22px 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 40px 70px -40px rgba(var(--shade),.6); display: grid; gap: 12px; max-width: 520px; justify-self: center; width: 100%; }
@@ -5091,7 +4458,7 @@
   .nr-mini b { font-family: var(--display); color: var(--accent); min-width: 2ch; }
   @media (max-width: 900px) { .nr-mA-grille { grid-template-columns: 1fr; } }
 
-  /* ===== 4. pourquoi nous rejoindre + le cadre ===== */
+   
   .nr-pq { padding-block: clamp(56px, 7vw, 96px); }
   .nr-trio2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
   .nr-carte2 { border-radius: 22px; padding: 26px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, box-shadow .2s; }
@@ -5113,7 +4480,7 @@
   .nr-source { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) { .nr-etoile, .nr-lien, .nr-n, .nr-etq, .nr-vous .nr-halo, .nr-points i, .nr-tape i { animation: none; } }
-  /* --- la phrase de l'année, dans le lecteur --- */
+   
   .nr-recit { margin: 0; min-height: 3em; font-size: 15.5px; line-height: 1.45; color: #fff; transition: opacity .35s; }
   .nr-recit b { display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: var(--accent); font-size: 13px; vertical-align: 1px; }
   .nr-recit.change { opacity: 0; }
@@ -5122,14 +4489,9 @@
   .nr-annees button { position: relative; overflow: hidden; }
   .nr-lecteur.joue .nr-annees button.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #fff; transform-origin: left; animation: nr-duree var(--duree, 3s) linear both; }
   @keyframes nr-duree { from { transform: scaleX(0); } }
-  /* =====================================================================
-     PAGE PARTENARIAT, REFAITE (30/11/2026) : haut de page « le pont »,
-     sélecteur de métiers, apports, frise (celle de Nous rejoindre).
-     Styles préfixés .pt-*. Tout est complet au repos ; les animations du
-     haut de page sont en CSS + SVG et s'arrêtent en mouvement réduit.
-     ===================================================================== */
+   
   #page-partenariat > section.pt-hero { position: relative; z-index: 1; }
-  /* fond bleu ciel vers crème (30/11/2026, Élodie, piste 1 parmi trois) */
+   
   .pt-hero { color: var(--ink); overflow: hidden; padding-block: clamp(44px, 5.5vw, 84px); background: linear-gradient(180deg, #C2E6F7 0%, #DEF1FA 45%, #FBF7EF 100%); }
   .pt-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 36px; align-items: center; max-width: 1320px; }
   .pt-hero .eyebrow { background: rgba(255,255,255,.7); color: var(--sea-ink); }
@@ -5157,7 +4519,7 @@
   .pt-pont .pt-metier { stroke: var(--line-strong); }
   .pt-pont .pt-ic-s path { fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .pt-pont .pt-petit { font-size: 12.5px; fill: var(--ink-2); font-weight: 500; }
-  .pt-pont .pt-grand { font-family: var(--display); font-size: 17px; font-weight: 700; fill: #fff; } /* rond de 74 : le titre y tient avec de la marge */
+  .pt-pont .pt-grand { font-family: var(--display); font-size: 17px; font-weight: 700; fill: #fff; }  
   .pt-pont .pt-sous { font-size: 11.5px; letter-spacing: .14em; fill: #fff; }
   .pt-ic-s { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .pt-banque { fill: #fff; stroke: #9FD9F0; }
@@ -5169,7 +4531,7 @@
   .pt-apports { padding-block: clamp(56px, 7vw, 96px); background: var(--ground); }
   .pt-tete { display: grid; gap: 12px; margin-bottom: 30px; max-width: 760px; }
   .pt-tete .nr-titre { margin: 0; }
-  .pt-tete > .eyebrow { justify-self: start; }  /* la grille étirait l'étiquette sur toute la largeur */
+  .pt-tete > .eyebrow { justify-self: start; }   
   .pt-tete p { margin: 0; color: var(--ink-2); font-size: 17px; }
   .pt-metiers-g { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 22px; align-items: stretch; }
   .pt-choix { display: grid; gap: 10px; align-content: start; }
@@ -5204,7 +4566,7 @@
   @media (max-width: 900px) { .pt-grille, .pt-metiers-g { grid-template-columns: 1fr; } .pt-av-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-pont { max-width: 640px; margin: 0 auto; } }
   @media (max-width: 520px) { .pt-av-g { grid-template-columns: 1fr; } .pt-panneau { min-height: 0; } }
   @media (prefers-reduced-motion: reduce) { .pt-defile { animation: none; } .pt-defile:not([style*="--k:0"]) { opacity: 0; } .pt-defile[style*="--k:0"] { opacity: 1; } .pt-statut, .pt-halo, .pt-panneau.change > * { animation: none; } .pt-tourne { animation: none; opacity: 0; } .pt-tourne:first-of-type { opacity: 1; } }
-  /* --- comment ça se passe : la frise --- */
+   
   .nr-etapes-s { --nr-et-fond: #E4F4F9; padding-block: clamp(56px, 7vw, 96px); scroll-margin-top: 90px; background: var(--nr-et-fond); }
   .nr-ex-tete { grid-column: 1 / -1; margin-top: clamp(28px, 4vw, 48px); }
   .nr-ex-tete .nr-titre { margin: 8px 0 0; }
@@ -5240,9 +4602,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .nr-etapes .nr-et-n::after, .nr-rang.neuf, .nr-lecteur.joue .nr-annees button.on::after { animation: none; } }
   .nr-renvoi { padding-block: 24px clamp(56px, 7vw, 90px); }
-  /* --- « À la une » : le dernier article publié (01/12/2026). Voile bleu nuit
-     en bas de la photo au lieu du voile orange pleine image : la photo se voit,
-     le texte blanc reste lisible. --- */
+   
   .pc-une-visuel::before { background: linear-gradient(180deg, rgba(21, 56, 78, .05) 30%, rgba(21, 56, 78, .72) 100%) !important; }
   .pc-une-visuel .tag { background: var(--accent); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .5); }
   .pc-une-cat { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }

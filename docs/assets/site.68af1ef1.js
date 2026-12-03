@@ -1,9 +1,6 @@
 
-/* Mesure d'audience sans cookie (12/10/2026).
-   Envoie au CRM du groupe la page, la provenance et le type d'écran, et rien
-   d'autre : aucun cookie, rien d'enregistré sur l'appareil, aucun identifiant.
-   Une « visite » est une arrivée depuis l'extérieur du site. Posé en tête du
-   script pour qu'une erreur plus bas ne l'empêche jamais de partir. */
+
+
 (function () {
   try {
     var hote = location.hostname.replace(/^www\./, "");
@@ -19,12 +16,12 @@
         s: hote, p: location.pathname, r: interne ? "" : ref, u: utm, e: !interne,
         a: l < 768 ? "mobile" : (l < 1100 ? "tablette" : "ordinateur")
       })], { type: "text/plain" }));
-  } catch (e) { /* une mesure perdue ne doit jamais gêner la page */ }
+  } catch (e) {   }
 })();
 
-  // Chaque rubrique est une page à part entière : plus rien à afficher ou
-  // masquer au clic. Restent les anciennes adresses en ancre, qui ont circulé
-  // pendant que le site n'était qu'une page — on les renvoie au bon endroit.
+  
+  
+  
   const ANCIENNES = {
     accueil: '/', apropos: '/nous-rejoindre/', recrutement: '/nous-rejoindre/',
     partenariat: '/partenariat/', rdv: '/prendre-rendez-vous/',
@@ -38,25 +35,21 @@
   }
 
   document.querySelector('.burger').addEventListener('click', function() {
-    /* ⚠ ON REMESURE L'ENTÊTE ICI, ET PAS SEULEMENT AU CHARGEMENT. Relevé sur
-       le site en ligne le 01/12/2026 : l'entête faisait 87,3 px et `--nav-h`
-       en annonçait 77. Le panneau part de `top: 100%` de la barre mais sa
-       hauteur vaut `100dvh - var(--nav-h)` : il dépassait de 9 px sous le bas
-       de l'écran et le dernier bouton s'en allait hors champ.
-       C'est au moment d'ouvrir que la valeur compte, pas avant. */
+    
+
     setNavHeight();
     const open = document.getElementById('nav-links').classList.toggle('open');
-    /* La page se fige derrière le panneau, et la barre reprend sa hauteur
-       pleine pour que le panneau commence juste dessous. */
+    
+
     document.documentElement.classList.toggle('nav-ouvert', open);
     if (open) document.documentElement.classList.remove('nav-compact');
     else syncNav();
     this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
-  // Le site n'a qu'une seule tenue : celle du plein soleil.
-  // On neutralise le thème sombre que l'hôte ou l'OS pourrait imposer
-  // aux champs de formulaire et aux barres de défilement.
+  
+  
+  
   const root = document.documentElement;
   const forceLight = () => {
     if (root.style.colorScheme !== 'light') root.style.colorScheme = 'light';
@@ -64,21 +57,14 @@
   forceLight();
   new MutationObserver(forceLight).observe(root, { attributes: true, attributeFilter: ['style', 'data-theme'] });
 
-  // ---------- Le menu s'efface au-dessus du hero ----------
+  
   const navEl = document.querySelector('.nav');
-  /* ⚠ ON MESURE LA HAUTEUR AU REPOS, pas celle du moment. `--nav-h` sert au
-     décalage négatif du hero et au point de départ du panneau du menu : mesurée
-     pendant que la barre est resserrée (ce qui arrive dès qu'on redimensionne
-     en ayant défilé), elle vaudrait 20 px de moins et le hero remonterait
-     d'autant. */
+  
+
   const setNavHeight = () => {
     const resserre = root.classList.contains('nav-compact');
-    /* ⚠ COUPER LA TRANSITION AVANT DE LIRE. Retirer `nav-compact` lance une
-       transition du rembourrage de 9 vers 16 px (`.nav-inner`), et la lecture
-       synchrone qui suit rend la valeur de DÉPART — donc la hauteur compacte.
-       Mesuré le 01/12/2026 : `--nav-h` valait 73 px pour une barre de 87, et
-       le panneau du menu, calé dessus, commençait 14 px trop haut et glissait
-       derrière la barre. */
+    
+
     const inner = navEl.querySelector('.nav-inner');
     const gardee = inner ? inner.style.transition : '';
     if (inner) inner.style.transition = 'none';
@@ -92,11 +78,8 @@
     const surAccueil = !!document.getElementById('page-accueil');
     const enHaut = window.scrollY < 40;
     document.documentElement.classList.toggle('nav-over', surAccueil && enHaut);
-    /* ⚠ MÊME SEUIL QUE `nav-over`, pour qu'il n'existe aucune fenêtre où la
-       barre serait à la fois transparente et resserrée.
-       ⚠ ET JAMAIS QUAND LE MENU EST OUVERT : le panneau part de `--nav-h`,
-       la hauteur au repos ; une barre resserrée le ferait commencer 20 px
-       trop bas et laisserait une bande de page visible au-dessus. */
+    
+
     const menuOuvert = document.getElementById('nav-links').classList.contains('open');
     document.documentElement.classList.toggle('nav-compact', !enHaut && !menuOuvert);
   };
@@ -104,18 +87,15 @@
   syncNav();
   window.addEventListener('resize', () => { setNavHeight(); syncNav(); });
   window.addEventListener('scroll', syncNav, { passive: true });
-  /* ⚠ CHANGER DE PAGE REND LA PAGE AU DÉFILEMENT. Le verrou est posé à
-     l'ouverture du panneau ; sans cette ligne, naviguer depuis le panneau le
-     laisserait en place et la page resterait figée. Elle est ici et pas dans
-     la fonction de routage, parce que `generer-site.py` remplace ce bloc-là
-     en entier : elle n'y serait jamais partie en production. */
+  
+
   document.addEventListener('claude:page', () => {
     document.documentElement.classList.remove('nav-ouvert');
     syncNav();
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNavHeight);
 
-  // ---------- Le fil de la frise se dessine ----------
+  
   const frise = document.querySelector('.process');
   if (frise) {
     if ('IntersectionObserver' in window) {
@@ -133,10 +113,10 @@
     }
   }
 
-  // ---------- Les encadrés « Aujourd'hui / Après » (piste E, 26/11/2026) ----------
-  // ⚠ LE MONTANT RESTE ÉCRIT D'UN SEUL TENANT DANS LE HTML (« 795&nbsp;€ ») :
-  // `verifier_bareme.py` le cherche tel quel. Le compteur le réécrit pendant
-  // l'animation et remet exactement le texte d'origine à la fin.
+  
+  
+  
+  
   (() => {
     const cas = document.querySelectorAll('.regroup-cas, .rgp-cas');
     if (!cas.length || !('IntersectionObserver' in window)) return;
@@ -160,9 +140,9 @@
         }
       };
       requestAnimationFrame(pas);
-      // ⚠ FILET : si l'onglet passe en arrière-plan, requestAnimationFrame
-      // s'arrête et le compte resterait figé sur un montant intermédiaire —
-      // une mensualité fausse. La minuterie repose le texte d'origine.
+      
+      
+      
       setTimeout(() => { el.innerHTML = origine; }, 1200 + duree + 400);
     };
     const io = new IntersectionObserver((entries, obs) => {
@@ -176,12 +156,12 @@
     cas.forEach((el) => io.observe(el));
   })();
 
-  // ---------- Le cas chiffré de l'assurance : les montants se comptent ----------
-  // ⚠ 21 DESCEND DEPUIS 38, IL NE MONTE PAS DEPUIS ZÉRO : c'est la
-  //   substitution elle-même qui se joue à l'écran. Un compte depuis zéro
-  //   n'aurait rien montré d'autre qu'un chiffre qui défile.
-  // ⚠ ET LA LARGEUR NE BOUGE PAS : les deux valeurs ont deux chiffres, et le
-  //   montant d'après part de 38 — donc rien ne se déplace à côté.
+  
+  
+  
+  
+  
+  
   const animerAssurance = (cas) => {
     const champs = [...cas.querySelectorAll('b[data-vers]')];
     if (!champs.length) return;
@@ -191,7 +171,7 @@
       const nb = champ.querySelector('.as-nb');
       const vers = parseInt(champ.dataset.vers, 10);
       const depuis = champ.dataset.depuis ? parseInt(champ.dataset.depuis, 10) : 0;
-      const arrivee = nb.textContent;        // « 21 € », espace insécable comprise
+      const arrivee = nb.textContent;        
       const duree = 650, attente = rang * 480;
       const ecrire = (v) => { nb.textContent = v + '\u00A0\u20AC'; };
       ecrire(depuis);
@@ -208,11 +188,11 @@
         };
         requestAnimationFrame(pas);
       }), attente);
-      // ⚠ LE FILET. Les minuteries tournent quand `requestAnimationFrame` ne
-      //   tourne pas. Sans lui, un rendu suspendu laisse un montant
-      //   intermédiaire affiché — vu le 26/11 sur la page regroupement, où
-      //   « 459 € » est resté à la place de 723. Sur un montant d'assurance,
-      //   ce serait un chiffre faux.
+      
+      
+      
+      
+      
       setTimeout(() => {
         if (nb.textContent === arrivee) return;
         nb.textContent = arrivee;
@@ -221,7 +201,7 @@
     });
   };
 
-  // ---------- Le chemin de la frise se dessine ----------
+  
   const tracerChemin = (svg) => {
     const trace = svg.querySelector('path');
     if (!trace || !trace.getTotalLength) return;
@@ -233,17 +213,17 @@
   };
 
 
-  // ---------- Page Financement professionnel : la frise se parcourt ----------
-  // Mickael, 30/11 : « la page vit en permanence » et « de l'interaction ».
-  // Le repère avance seul d'étape en étape ; un clic prend la main et arrête
-  // la boucle sur l'étape choisie.
-  //
-  // ⚠ POSER UNE CLASSE, PAS UNE ANIMATION CSS. Une `@keyframes` sur `.fp-num`
-  //   battrait le `transform` du survol — le défaut réparé ce matin sur la
-  //   page Assurance. Une classe reste dans la cascade normale.
-  //
-  // ⚠ ET RIEN N'EST CACHÉ EN ATTENDANT SON TOUR : si ce bloc ne s'exécute pas,
-  //   la frise reste lisible et complète, simplement sans repère mobile.
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   (() => {
     const frise = document.querySelector('.fp-frise');
     if (!frise) return;
@@ -263,7 +243,7 @@
     };
     const arreter = () => { clearInterval(minuteur); minuteur = null; };
 
-    // le visiteur prend la main : la boucle ne repart pas
+    
     const choisir = (k) => { fige = true; arreter(); frise.classList.add('est-fige'); poser(k); };
     etapes.forEach((li, k) => {
       li.addEventListener('click', () => choisir(k));
@@ -271,27 +251,27 @@
       if (b) b.addEventListener('focus', () => choisir(k));
     });
 
-    // la boucle s'interrompt sous la souris, pour laisser lire
+    
     frise.addEventListener('mouseenter', arreter);
     frise.addEventListener('mouseleave', demarrer);
 
     if (reduit || !('IntersectionObserver' in window)) return;
-    // elle ne tourne que quand la frise est à l'écran : inutile d'animer
-    // une section que personne ne regarde
+    
+    
     new IntersectionObserver((entrees) => {
       entrees.forEach(e => { if (e.isIntersecting) { poser(0); demarrer(); } else arreter(); });
     }, { threshold: 0.3 }).observe(frise);
   })();
 
-  // ---------- Page Prêt immobilier et page Conseils (27/11/2026) ----------
+  
   (() => {
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fmt = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
 
-    // l'ouverture : les quatre offres arrivent dans le désordre, puis se trient
+    
     const scene = document.querySelector('.pi-hc-scene');
     if (scene && !reduit && 'IntersectionObserver' in window) {
-      // repartir du désordre SANS animer ce retour en arrière
+      
       const cartes = scene.querySelectorAll('.pi-hc-carte, .pi-hc-carte em');
       cartes.forEach((c) => { c.style.transition = 'none'; });
       scene.classList.remove('trie');
@@ -303,11 +283,11 @@
         obs.disconnect();
       }), { threshold: 0.3 });
       vu.observe(scene);
-      // filet : trié quoi qu'il arrive au bout de trois secondes
+      
       setTimeout(() => scene.classList.add('trie'), 3000);
     }
 
-    // le simulateur de l'ouverture : même formule que celui de l'accueil
+    
     const piM = document.getElementById('pi-montant');
     if (piM) {
       const $ = (id) => document.getElementById(id);
@@ -323,7 +303,7 @@
       calc();
     }
 
-    // les logos : écrits une fois dans le HTML, dupliqués ici pour défiler
+    
     const rangs = document.querySelector('.pi-rangs');
     if (rangs && !reduit) {
       const rang = rangs.querySelector('.pi-rang');
@@ -339,9 +319,9 @@
       rangs.classList.add('defile');
     }
 
-    // ⚠ LE COMPTEUR REPOSE SA VALEUR PAR MINUTERIE : si l'onglet passe en
-    // arrière-plan, requestAnimationFrame s'arrête et « 100+ » resterait
-    // figé sur un nombre intermédiaire.
+    
+    
+    
     const compter = (el) => {
       const fin = +el.dataset.compte, t0 = performance.now();
       const pas = (t) => {
@@ -365,13 +345,13 @@
         });
       }, { threshold: 0.2 });
       vus.forEach((el) => io.observe(el));
-      // filet : si l'observateur reste muet (onglet ouvert en arrière-plan,
-      // rendu suspendu), tout est montré. S'il a répondu, on le laisse faire :
-      // les sections plus bas garderont leur animation pour le défilement.
+      
+      
+      
       setTimeout(() => { if (!repondu) vus.forEach((el) => el.classList.add('vu')); }, 3000);
     }
 
-    // « En chiffres » : les deux curseurs recalculent avec la formule du simulateur
+    
     const c1e = document.getElementById('pi-c1-ei');
     if (c1e) {
       const $c = (id) => document.getElementById(id);
@@ -390,7 +370,7 @@
       ['pi-c1-ei', 'pi-c1-vi'].forEach((k) => $c(k).addEventListener('input', recalc));
     }
 
-    // les filtres de la page Conseils
+    
     const filtres = document.querySelectorAll('.pc-filtre');
     filtres.forEach((b) => b.addEventListener('click', () => {
       filtres.forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
@@ -401,7 +381,7 @@
     }));
   })();
 
-  // ---------- Page Nous rejoindre, version 2 (30/11/2026) ----------
+  
   (() => {
     const racine = document.getElementById('nr-lecteur');
     if (!racine) return;
@@ -409,9 +389,9 @@
     const $ = (id) => document.getElementById(id);
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduit) document.querySelectorAll('#page-recrutement svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
-    // ⚠ CHAQUE COMPTEUR REPOSE SA VALEUR FINALE PAR MINUTERIE : si l'onglet
-    // passe en arrière-plan, requestAnimationFrame s'arrête et le montant
-    // resterait figé sur un chiffre intermédiaire.
+    
+    
+    
     const compte = (el, de, a, ms, suffixe) => {
       if (reduit) { el.textContent = fmt.format(a) + suffixe; return; }
       const t0 = performance.now();
@@ -423,11 +403,11 @@
       requestAnimationFrame(pas);
       setTimeout(() => { el.textContent = fmt.format(a) + suffixe; }, ms + 300);
     };
-    // le calculateur (piste A, 30/11/2026) : à chaque niveau, un nombre de
-    // filleuls et un nombre MOYEN de dossiers par an pour chacun, × une
-    // rémunération moyenne par dossier commune × le taux du niveau (barème
-    // Pretto Galaxie 5 / 4 / 2 / 1 / 0,5 %). Sans le parrainage (+ 1 %),
-    // retiré du calculateur le 30/11/2026 : il prêtait à confusion.
+    
+    
+    
+    
+    
     const NB = [2, 2, 0, 0, 0], DOS = [24, 24, 24, 24, 24], MAXI = [12, 60, 60, 60, 60], TX = [0.05, 0.04, 0.02, 0.01, 0.005];
     let dernier = 10800;
     const euros = (v) => fmt.format(v) + ' €';
@@ -456,20 +436,20 @@
       const l = b.closest('.nr-pas'); l.classList.remove('bump'); void l.offsetWidth; l.classList.add('bump');
     }));
     $('nr-e').addEventListener('input', calc);
-    // le lecteur sur 5 ans : le scénario publié par Pretto Galaxie, à la lettre
+    
     const ANS = [[1], [2, 2], [3, 4, 3], [3, 6, 6, 3], [3, 6, 9, 6, 3]];
     const TOT = [3600, 12000, 24000, 34200, 40500];
-    // ⚠ LE DÉTAIL PAR NIVEAU EST RECALCULÉ, PAS RECOPIÉ : nombre de courtiers
-    // × 60 000 € × taux du niveau, plus 1 % de parrainage sur les filleuls
-    // directs (dans ce scénario, tous venus par vous). La somme retombe sur
-    // les totaux publiés par Pretto Galaxie, et on le vérifie à l'ouverture.
+    
+    
+    
+    
     const PROD = 60000, TAUX = [0.05, 0.04, 0.02, 0.01, 0.005], PCT = ['5 %', '4 %', '2 %', '1 %', '0,5 %'];
     const detail = (k) => ANS[k].map((nb, i) => nb * PROD * TAUX[i]);
     ANS.forEach((_, k) => { const s = detail(k).reduce((x, y) => x + y, 0) + ANS[k][0] * PROD * 0.01; if (Math.round(s) !== TOT[k]) console.error('Nous rejoindre : le détail de l’année ' + (k + 1) + ' ne retombe pas sur le total publié'); });
     const org = $('nr-org'); let totPrec = 0, minuterie = null, anPrec = -1;
-    // ⚠ LENT EXPRÈS (30/11/2026, Élodie : « on voit les chiffres défiler mais
-    // on ne comprend pas de quoi il s'agit ») : une phrase raconte l'année,
-    // les nouveaux niveaux s'allument, et chaque année reste 3,6 s à l'écran.
+    
+    
+    
     const DUREE = 3600;
     const RECIT = [
       'Vous faites venir votre premier filleul et vous l’accompagnez.',
@@ -511,7 +491,7 @@
     $('nr-play').addEventListener('click', jouer);
     montrer(4);
     calc();
-    // la conversation : les bulles arrivent l'une après l'autre
+    
     const tel = document.querySelector('.nr-tel');
     const tape = tel.querySelector('.nr-tape');
     const bulles = () => {
@@ -521,7 +501,7 @@
       tape.style.display = '';
       setTimeout(() => { tape.style.display = 'none'; }, 400 + b.length * 1300);
     };
-    // les arrivées
+    
     const vus = document.querySelectorAll('#page-recrutement .nr-vu, #page-recrutement .nr-bento');
     const allumer = (el) => {
       el.classList.add('vu');
@@ -536,20 +516,20 @@
       es.forEach((e) => { if (e.isIntersecting) { allumer(e.target); obs.unobserve(e.target); } });
     }, { threshold: 0.3 });
     vus.forEach((el) => io.observe(el));
-    // filet : si l'observateur reste muet, tout est montré, bulles comprises
+    
     setTimeout(() => { if (!repondu) { vus.forEach((el) => el.classList.add('vu')); tape.style.display = 'none'; } }, 3000);
   })();
 
-  // ---------- Page Partenariat, refaite le 30/11/2026 ----------
+  
   (() => {
     const page = document.getElementById('page-partenariat');
     const pan = document.getElementById('pt-panneau');
     if (!page || !pan) return;
     const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduit) page.querySelectorAll('svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
-    // le sélecteur de métiers : le panneau du métier 1 est écrit dans la page,
-    // le script ne fait que le remplacer au clic (et défiler seul tant qu'on
-    // n'a rien touché, une fois la section à l'écran)
+    
+    
+    
     let M = [];
     try { M = JSON.parse(pan.dataset.metiers || '[]'); } catch (e) { M = []; }
     const bts = [...page.querySelectorAll('.pt-choix [data-m]')];
@@ -562,7 +542,7 @@
     };
     let auto = null, k = 0;
     bts.forEach((b) => b.addEventListener('click', () => { clearInterval(auto); auto = null; montrer(+b.dataset.m); }));
-    // le compteur des banques : 100+ dans la page, compté une fois à l'arrivée
+    
     const cent = document.getElementById('pt-cent');
     const compter = () => {
       if (reduit) return;
@@ -585,15 +565,15 @@
       });
     }, { threshold: 0.3 });
     [...vus, pan, cent].forEach((el) => io.observe(el));
-    // filet : si l'observateur reste muet, la frise est montrée entière
+    
     setTimeout(() => { if (!repondu) vus.forEach((el) => el.classList.add('vu')); }, 3000);
   })();
 
-  // ---------- Arrivées au défilement ----------
+  
   const risers = document.querySelectorAll('.rise');
-  // ⚠ LE FILET DE RÉVÉLATION POSE AUSSI LES ÉTATS FINAUX. Sans cela, un
-  //   onglet laissé en arrière-plan afficherait les deux montants mais
-  //   garderait la pastille à `scale(0)`, donc invisible.
+  
+  
+  
   const revealAll = () => {
     risers.forEach(el => el.classList.add('is-in'));
     document.querySelectorAll('.as-gain').forEach(p => p.classList.add('is-pop'));
@@ -606,14 +586,14 @@
         const siblings = [...entry.target.parentElement.children].filter(el => el.classList.contains('rise'));
         entry.target.style.transitionDelay = Math.min(siblings.indexOf(entry.target), 6) * 70 + 'ms';
         entry.target.classList.add('is-in');
-        // le cas chiffré de l'assurance compte ses montants
+        
         if (entry.target.classList.contains('as-cas')) animerAssurance(entry.target);
-        // les frises dessinent leur chemin en arrivant. On ne le trace pas
-        // quand le chemin est masqué (colonne étroite) : il n'y a rien à voir.
-        // ⚠ TROIS PAGES ONT UNE FRISE, avec leur propre préfixe : regroupement
-        //   (.rgp-frise), assurance (.as-frise) et financement professionnel
-        //   (.fp-frise, ajoutée le 30/11/2026). Le jour où une quatrième
-        //   arrive, une ligne de plus dans ce tableau suffit.
+        
+        
+        
+        
+        
+        
         for (const [cf, cc] of [['rgp-frise', '.rgp-chemin'], ['as-frise', '.as-chemin'],
                                 ['fp-frise', '.fp-chemin']]) {
           if (!entry.target.classList.contains(cf)) continue;
@@ -624,33 +604,31 @@
       });
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
     risers.forEach(el => io.observe(el));
-    // filet de sécurité : si l'observateur reste muet (onglet ouvert en arrière-plan,
-    // rendu suspendu), on montre tout au bout de deux secondes et demie.
+    
+    
     setTimeout(revealAll, 2500);
   }
 
-  // Adresse du worker Cloudflare : agenda Google et envoi des e-mails.
-  // Chaîne vide : les formulaires fonctionnent seuls, sans vérifier les
-  // disponibilités, sans créer d’événement et sans rien envoyer.
+  
+  
+  
   const RDV_API = 'https://rdv-la-reference-courtage.lareferencecourtage.workers.dev';
 
-  // une adresse est demandée dans les deux formulaires : c’est par là que
-  // partent la confirmation du rendez-vous et l’accusé de candidature
+  
+  
   const estEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
   const MSG_EMAIL_RDV = 'Merci d’indiquer une adresse e-mail valide : c’est là que part votre confirmation.';
   const MSG_RGPD = 'Merci de cocher la case : sans votre accord, '
     + 'nous ne pouvons pas traiter votre demande.';
 
-  /* ⚠ LES TROIS FORMULAIRES SONT EN `novalidate` : le navigateur ne vérifie
-     aucun `required`. C'est donc ici — et nulle part ailleurs — que l'envoi
-     est retenu tant que la case n'est pas cochée. */
+  
+
   function consentementDonne(form) {
     const boite = form.querySelector('.form-consent');
     const coche = form.querySelector('input[id$="-rgpd"]');
     if (!coche || coche.checked) { if (boite) boite.classList.remove('manque'); return true; }
-    /* On désigne la case elle-même : un message sous le bouton laisse le
-       visiteur chercher ce qui manque, surtout sur un téléphone où la case
-       est hors de l'écran. */
+    
+
     if (boite) {
       boite.classList.add('manque');
       boite.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -658,10 +636,8 @@
     coche.focus({ preventScroll: true });
     return false;
   }
-  /* Ce qui part au serveur avec la demande. Un consentement réduit à `true`
-     ne prouve rien : il faut savoir à QUOI la personne a consenti, et QUAND.
-     Le libellé est relu dans la page — pas recopié ici — pour qu'il ne
-     puisse pas diverger de ce qu'elle avait sous les yeux. */
+  
+
   function traceConsentement(form) {
     const etiquette = form.querySelector('.form-consent label');
     return {
@@ -671,8 +647,8 @@
     };
   }
 
-  /* La mise en avant s'efface dès que le visiteur coche, sans attendre un
-     deuxième envoi. */
+  
+
   document.addEventListener('change', (e) => {
     const c = e.target;
     if (c && c.matches && c.matches('input[id$="-rgpd"]') && c.checked) {
@@ -681,7 +657,7 @@
     }
   });
 
-  // ---------- Prise de rendez-vous ----------
+  
   (() => {
 
     const modesEl = document.getElementById('rdv-modes');
@@ -713,12 +689,12 @@
     let offset = 0;
 
     const etat = { mode: 'Téléphone', duree: '20 min', minutes: 20, jour: null, heure: null };
-    let occupes = [];          // périodes prises, renvoyées par l'agenda
-    let agendaBranche = false; // le worker a-t-il répondu au moins une fois ?
+    let occupes = [];          
+    let agendaBranche = false; 
     let chargement = false;
 
-    // les rendez-vous se prennent du lundi au vendredi, à six horaires fixes
-    const HORAIRES = [750, 810, 870, 930, 990, 1050];   // 12 h 30 → 17 h 30
+    
+    const HORAIRES = [750, 810, 870, 930, 990, 1050];   
     function creneaux(d) {
       const jour = d.getDay();
       return (jour === 0 || jour === 6) ? [] : HORAIRES.slice();
@@ -726,7 +702,7 @@
     const enHeure = m => String(Math.floor(m / 60)).padStart(2, '0') + ' h' +
                           (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
 
-    /** Le créneau chevauche-t-il une période déjà occupée ? */
+     
     function estPris(jour, minutes) {
       if (!agendaBranche) return false;
       const d = new Date(jour); d.setHours(0, minutes, 0, 0);
@@ -746,14 +722,14 @@
         const data = await rep.json();
         occupes = data.occupes || [];
         agendaBranche = true;
-        // l'agenda répond : le créneau choisi est réservé pour de bon
+        
         const lib = document.getElementById('rdv-libelle');
         const note = document.getElementById('rdv-note');
         if (lib) lib.textContent = 'Confirmer mon rendez-vous';
         if (note) note.textContent = 'Le rendez-vous est enregistré dans notre agenda dès la validation. '
           + 'Aucun engagement, aucun frais.';
       } catch (e) {
-        // agenda injoignable : on garde le mode « demande à confirmer »
+        
         occupes = [];
         agendaBranche = false;
       } finally {
@@ -772,8 +748,8 @@
         const b = document.createElement('button');
         b.type = 'button';
         const weekend = d.getDay() === 0 || d.getDay() === 6;
-        /* La classe ne sert qu'a l'ecran du telephone, ou ces deux pastilles
-           grises mangeaient un tiers de la largeur sans rien offrir. */
+        
+
         b.className = weekend ? 'rdv-day rdv-day-we' : 'rdv-day';
         b.disabled = weekend;
         b.setAttribute('aria-pressed', memeJour(d, etat.jour) ? 'true' : 'false');
@@ -831,11 +807,8 @@
     const dateLongue = d =>
       d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 
-    /* ⚠ `ICONES` A ÉTÉ RETIRÉ LE 30/11/2026 avec le bandeau en trois
-       lignes. Le récapitulatif dit maintenant « Format » en toutes lettres
-       au-dessus de la valeur : l'icône ne distinguait plus rien, et son
-       `innerHTML` visait un élément disparu — ce qui arrêtait `majRecap()`
-       avant le jour et l'heure. */
+    
+
     function majRecap() {
       document.getElementById('r-mode').textContent =
         (etat.mode === 'Visio' ? 'En visio' : 'Par téléphone') + ' · ' + etat.duree;
@@ -855,34 +828,8 @@
         : '';
     });
 
-    /* ⚠ L’ÉTIQUETTE DU MONTANT SUIT LE PROJET, ET LE CHAMP N’EXISTE PAS
-       TANT QU’AUCUN PROJET N’EST CHOISI (25/11/2026, Mickael : « adapte
-       l’étiquette du montant au projet », et « si c’est un regroupement de
-       crédits on ne demande pas le montant »).
-       Un seul champ posait en réalité sept questions différentes : 250 000 €
-       sont un prix de bien pour un achat, un capital restant dû pour une
-       rénégociation, un capital assuré pour une assurance emprunteur. Le
-       visiteur devait deviner lequel on attendait de lui. Maintenant que le
-       projet est demandé avant, on peut le lui dire.
-       ⚠ POUR UN REGROUPEMENT, IL N’Y A PAS D’ÉTIQUETTE QUI MARCHE : le
-       chiffre utile n’est pas une somme globale mais la liste des crédits,
-       que le simulateur recueille ligne par ligne juste après. Le champ
-       disparaît, au lieu de réclamer un total que personne ne sait de tête
-       avant d’avoir obtenu son créneau.
-       ⚠ ON TESTE LE MOT, PAS LE LIBELLÉ EXACT, comme pour le choix du
-       simulateur plus bas : la liste des projets peut être reformulée un
-       jour. Une table indexée sur le libellé exact rendrait alors la
-       mauvaise étiquette sans qu’aucune erreur ne le signale — ici, au
-       pire, on retombe sur le mot neutre « Montant ».
-       ⚠ L’ORDRE DE CETTE LISTE COMPTE : le premier motif qui reconnaît le
-       projet gagne. Aucun des cinq libellés actuels n’en satisfait deux à la
-       fois, mais la règle reste : un libellé reformulé demain pourrait le
-       faire, et c’est le premier motif qui trancherait.
-       ⚠ DEUX MOTIFS SONT PARTIS AVEC LES LIBELLÉS (30/11/2026) :
-       « Renégociation de prêt » et « Construction / VEFA » ne figurent plus
-       dans la liste des projets. Les laisser ici aurait été du code que rien
-       ne peut plus atteindre — et un commentaire qui l’explique est publié
-       tel quel dans le source de la page. */
+    
+
     const MONTANT_SELON_PROJET = [
       [/partena/i,                null,                  null],
       [/rejoindre/i,               null,                  null],
@@ -891,24 +838,16 @@
       [/professionnel/i,           'Montant recherché',    '120 000 €'],
       [/achat|immobilier/i,        'Prix du bien',        '250 000 €'],
     ];
-    /* ⚠ LE PROJET N'EST PLUS UN CHAMP, C'EST UN GROUPE DE BOUTONS
-       (30/11/2026). La valeur vit donc ici, dans `projetChoisi`, et plus dans
-       un `.value`. Trois endroits la lisent : cette fonction, l'envoi du
-       formulaire et l'aiguillage vers le simulateur. */
+    
+
     const projetEl = document.getElementById('r-projet');
     const tuilesProjet = Array.from(projetEl.querySelectorAll('.rdv-projet'));
     let projetChoisi = '';
-    /* ⚠ LE MÊME TEST EST ÉCRIT À TROIS ENDROITS, et les trois doivent rester
-       d'accord : ici, dans `rdv-worker/src/emails.js` (`estCandidature`, qui
-       décide du vert et du sujet « CANDIDATURE »), et dans la fonction Supabase
-       `rdv-courtage` (qui range la demande dans `courtage_candidatures` au lieu
-       d'ouvrir une affaire). Tous testent LE MOT, jamais l'égalité avec le
-       libellé : la liste des projets peut être reformulée un jour, et une
-       égalité stricte ferait silencieusement retomber les candidatures dans la
-       file des emprunteurs. */
+    
+
     const estCandidature = (p) => /rejoindre/i.test(String(p || ''));
-    /* ⚠ MÊME RADICAL QUE DANS LA TABLE D'AIGUILLAGE, et pour la même raison :
-       « Partenariat » ne contient pas « partenaire ». */
+    
+
     const estPartenaire = (p) => /partena/i.test(String(p || ''));
     const vuProjet = document.querySelector('#rs-projet .rs-val');
 
@@ -917,17 +856,16 @@
       if (!tuile) return;
       projetChoisi = tuile.dataset.projet || '';
       tuilesProjet.forEach((t) => t.setAttribute('aria-pressed', t === tuile ? 'true' : 'false'));
-      /* Le formulaire change de visage : les deux rangées de pastilles du
-         candidat paraissent. Voir `.pour-candidat`. */
+      
+
       form.classList.toggle('est-candidature', estCandidature(projetChoisi));
       form.classList.toggle('est-partenariat', estPartenaire(projetChoisi));
       if (vuProjet) {
         vuProjet.textContent = projetChoisi;
         vuProjet.classList.remove('todo-val');
       }
-      /* ⚠ LE LIBELLÉ DU MOT LIBRE SUIT LE PROJET. « Un mot sur votre
-         situation » juste sous « Votre situation aujourd'hui » demanderait
-         deux fois la même chose au candidat. */
+      
+
       const etiqMot = document.getElementById('r-mot-label');
       if (etiqMot) {
         etiqMot.textContent = (estCandidature(projetChoisi) || estPartenaire(projetChoisi))
@@ -937,11 +875,8 @@
       montantSelonProjet();
     });
 
-    /* ⚠ ON SÉLECTIONNE, ON N'ÉCRIT PAS (30/11/2026, Mickael : « pour votre
-       situation aujourd'hui et votre expérience je voudrais un système où l'on
-       sélectionne plutôt qu'écrire »). Deux rangées de pastilles remplaçent la
-       zone de texte. Elles remplissent aussi ce que le CRM ne pouvait pas
-       deviner d'un texte libre : confirmé ou reconversion. */
+    
+
     const groupesChoix = ['r-situation', 'r-experience', 'r-activite'].map((id) => {
       const groupe = document.getElementById(id);
       const etat = { groupe, valeur: '' };
@@ -964,30 +899,23 @@
     function montantSelonProjet() {
       const choix = projetChoisi;
       const regle = choix ? MONTANT_SELON_PROJET.find((r) => r[0].test(choix)) : null;
-      /* Pas encore de projet choisi, ou un projet qui n’appelle pas de
-         montant : dans les deux cas le champ n’a rien à demander. */
-      /* ⚠ LE BOOLÉEN DOIT EN ÊTRE UN. « Autre projet » ne figure dans
-         aucun motif : `regle` vaut alors `undefined`, et
-         `classList.toggle(nom, undefined)` IGNORE le second argument et
-         bascule la classe au lieu de la poser. Le champ disparaissait
-         donc une fois sur deux, selon le projet précédemment choisi.
-         Vu en essayant les neuf projets un par un, pas à la lecture. */
+      
+
+      
+
       const sansMontant = !choix || !!(regle && regle[1] === null);
       ligneMontant.classList.toggle('sans-montant', sansMontant);
       if (!sansMontant) {
         etiquetteMontant.textContent = regle ? regle[1] : 'Montant';
         montantEl.placeholder = regle ? regle[2] : '250 000 €';
       }
-      /* ⚠ ON VIDE LE CHAMP, ON NE FAIT PAS QUE LE CACHER. Un montant tapé
-         avant de changer de projet partirait quand même au serveur, et la
-         fiche porterait un chiffre que le visiteur a cessé de vouloir
-         donner — sans que rien ne le signale, puisque le champ n’est plus
-         à l’écran pour le démentir. */
+      
+
       if (sansMontant && montantEl.value) montantEl.value = '';
-      /* Hors du parcours au clavier tant qu’il est masqué. */
+       
       montantEl.disabled = sansMontant;
     }
-    montantSelonProjet();   /* au chargement : aucune tuile choisie, donc pas de montant */
+    montantSelonProjet();    
 
     modesEl.addEventListener('click', e => {
       const b = e.target.closest('.rdv-mode');
@@ -1014,23 +942,11 @@
       const projet = projetChoisi;
       const montant = document.getElementById('r-montant').value.trim();
       const ville = document.getElementById('r-ville').value.trim();
-      /* ⚠ POUR UN CANDIDAT, LES DEUX CHOIX PARTENT EN TÊTE DU MESSAGE.
-         `message` est la seule clé qui voyage jusqu'à `courtage_candidatures`,
-         où elle s'affiche en tête de la fiche : y mettre la situation et
-         l'expérience, c'est les mettre sous les yeux de Mickael sans ajouter
-         de plomberie. Le mot libre suit, s'il y en a un. */
+      
+
       const motLibre = document.getElementById('r-mot').value.trim();
-      /* ⚠ L'ACTIVITÉ ET LE CABINET PARTENT EN CHAMPS, PAS DANS LA PHRASE.
-         Les composer dans `message` aurait obligé le serveur à les en
-         extraire, et le jour où l'étiquette change d'un mot l'extraction
-         rend vide : le partenaire serait enregistré sans métier, sans
-         erreur, avec une fiche d'apparence complète. `partenaire-courtage`
-         attend `activite` et `cabinet` tels quels.
-         ⚠ LA SITUATION ET L'EXPÉRIENCE D'UN CANDIDAT RESTENT DANS `message`,
-         et c'est voulu : la branche du CRM ne les relit pas, elle range la
-         chaîne entière dans un champ d'affichage. Le risque ci-dessus
-         n'existe pas là, et toucher à une branche déjà déployée pour un
-         gain nul serait un déploiement de plus sans raison. */
+      
+
       const activite = estPartenaire(projetChoisi) ? choixActivite() : '';
       const cabinet = estPartenaire(projetChoisi)
         ? ((document.getElementById('r-cabinet') || {}).value || '').trim() : '';
@@ -1047,13 +963,10 @@
         statusEl.textContent = MSG_EMAIL_RDV;
         return;
       }
-      /* ⚠ LE PROJET EST OBLIGATOIRE DEPUIS QU’IL N’EST PLUS PRÉ-COCHÉ
-         (25/11/2026). Sans ce contrôle, retirer le pré-rempli aurait
-         seulement remplacé un projet faux par un projet vide — et le
-         visiteur serait reparti vers le simulateur d’achat par défaut,
-         quel que soit son besoin. */
-      /* `projetEl` est un `<div>` : c'est la première tuile qu'on met sous
-         le doigt du clavier, pas le groupe. */
+      
+
+      
+
       if (!projet) {
         statusEl.textContent = 'Merci de choisir votre projet.';
         if (tuilesProjet[0]) tuilesProjet[0].focus();
@@ -1089,7 +1002,7 @@
           }
           confirme = rep.ok && data.ok === true;
         } catch (err) {
-          confirme = false;   // on bascule sur la demande à confirmer
+          confirme = false;   
         }
         bouton.disabled = false;
       }
@@ -1097,9 +1010,9 @@
       statusEl.textContent = '';
       document.getElementById('d-slot').textContent =
         dateLongue(etat.jour) + ' à ' + enHeure(etat.heure);
-      /* Mesure Meta (02/12/2026) : un rendez-vous demandé est un lead pour la
-         publicité, qu'il soit confirmé ou à rappeler. Sans consentement, rien ne part. */
-      /* Recrutement et partenariat ne sont pas des clients : ils ne comptent pas. */
+      
+
+       
       if (window.lrcMeta && !/rejoindre|partenaire/i.test(projet || '')) {
         lrcMeta('Lead', { content_name: 'Prise de rendez-vous', projet: projet || '' }); lrcMeta('Schedule');
       }
@@ -1110,75 +1023,32 @@
           + tel + ' à cet horaire. Un e-mail de confirmation vient de partir vers ' + email + '.'
         : 'Merci ' + nom.split(' ')[0] + '. Nous vous rappelons au ' + tel
           + ' sous 24 h ouvrées pour confirmer ce créneau.';
-      /* ⚠ PLUS RIEN DANS L'ADRESSE (19/11/2026, Mickael : « oui fais le
-         jeton »). Les coordonnées partaient jusqu'ici en paramètres
-         (?prenom=&nom=&email=). Une adresse se retrouve dans l'historique du
-         navigateur et dans les journaux de l'hébergeur, et un lien se
-         transfère. Ici le navigateur a DÉJÀ les réponses sous la main — il
-         vient de les recueillir : il les range dans `sessionStorage`, qui ne
-         quitte ni l'onglet ni l'appareil, et l'adresse ne porte plus que
-         `?prepa=1`.
-         ⚠ C'EST LE MÊME RANGEMENT QUE CELUI DE LA PAGE /preparer/, qui fait
-         ce travail pour qui revient plus tard par le lien du mail. Le
-         simulateur n'a ainsi qu'une seule façon de retrouver ces réponses —
-         la même clé, la même forme — au lieu de deux chemins qui dérivent.
-         ⚠ ET TOUJOURS PAS L'IDENTIFIANT DU DOSSIER : les coordonnées
-         suffisent, le serveur retrouve le dossier ouvert par le même
-         rapprochement qu'ailleurs — moyen de contact ET nom — et complète
-         celui-là au lieu d'en créer un second. */
+      
+
       const morceaux = nom.trim().split(/\s+/);
       const prepa = document.getElementById('d-prepa');
       const reponses = {};
       if (morceaux.length > 1) { reponses.prenom = morceaux[0]; reponses.nom = morceaux.slice(1).join(' '); }
       else if (morceaux[0]) { reponses.nom = morceaux[0]; }
       if (email) reponses.email = email;
-      /* ⚠ PAS LE TÉLÉPHONE. Retiré le 19/11/2026 : il ne sert à rien ici —
-         c'est l'adresse e-mail qui fait sauter l'écran des coordonnées, et
-         c'est elle, avec le nom, qui permet au serveur de rattacher les
-         réponses au bon dossier. Le numéro est déjà sur la fiche, saisi à la
-         réservation : le redonner n'ajouterait rien et l'exposerait. */
-      /* Ce qu'il vient de saisir sur le projet suit aussi : le simulateur
-         ouvre alors ses écrans « Quel est votre projet ? » et « Le budget de
-         votre projet » DÉJÀ RÉPONDUS (19/11/2026, Mickael : « si des
-         informations ont déjà été remplies avant par le prospect […] que ce
-         soit déjà rempli »).
-         ⚠ Les écrans ne sont pas sautés pour autant : le budget donné ici est
-         approximatif, et c'est justement l'occasion de le préciser. */
+      
+
+      
+
       if (projet) reponses.projet = projet;
       if (montant) reponses.budget = montant;
-      /* La confirmation voyage avec : elle s'affiche en tête du questionnaire,
-         pour que le visiteur voie son créneau acquis avant qu'on lui demande
-         autre chose. */
+      
+
       reponses.quand = dateLongue(etat.jour) + ' à ' + enHeure(etat.heure);
-      /* ⚠ UN STOCKAGE REFUSÉ NE DOIT RIEN CASSER (navigation privée, réglages
-         restrictifs) : le questionnaire s'ouvrira simplement vierge. */
+      
+
       try { sessionStorage.setItem('lrc-preparation', JSON.stringify(reponses)); } catch (e) {}
 
-      /* ⚠ LE SIMULATEUR SUIT LE PROJET DÉCLARÉ (25/11/2026, Mickael :
-         « quand on prend rendez-vous pour le projet regroupement de
-         crédits […] je veux le bon simulateur » ; puis le 30/11, pour le
-         financement professionnel : « le simulateur professionnel pour
-         compléter les informations sur le dossier »).
-         Jusqu'ici tout le monde partait sur `/simulateur/`, qui calcule
-         une faisabilité d'ACHAT immobilier : à quelqu'un venu alléger
-         ses mensualités, il demandait le prix du bien et la ville du
-         projet. Rien ne cassait — c'était simplement la mauvaise
-         question, posée juste après avoir obtenu son créneau.
-         ⚠ ON TESTE LE MOT, PAS LE LIBELLÉ EXACT : la liste des projets
-         peut être reformulée un jour, et un test d'égalité stricte
-         renverrait alors tout le monde sur le simulateur d'achat sans
-         qu'aucune erreur ne le signale.
-         ⚠ LA MÊME TABLE EST ÉCRITE DANS `extras/preparer/index.html`,
-         qui fait ce travail pour qui revient par le lien du mail. Les
-         deux doivent changer ensemble — et `verifier_bareme.py` refuse
-         de générer le site si elles divergent, parce qu'un commentaire
-         comme celui-ci n'a jamais empêché personne. */
+      
+
       const AIGUILLAGE = [
-        /* ⚠ `partena` ET PAS `partenaire` : la tuile s'appelle « Devenir
-           partenaire » mais la page s'appelle « Partenariat », et
-           « partenariat » NE CONTIENT PAS « partenaire ». Le radical couvre
-           les deux, pour le jour où quelqu'un renommera la tuile d'après la
-           page. */
+        
+
         ['partena', ''],
         ['rejoindre', ''],
         ['professionnel', '/simulateur-pro/?prepa=1'],
@@ -1189,20 +1059,14 @@
       const voie = AIGUILLAGE.find((v) => projetBas.indexOf(v[0]) >= 0);
       const cibleSimulateur = voie ? voie[1] : AIGUILLAGE_DEFAUT;
 
-      /* ⚠ UNE DESTINATION VIDE EST UNE VRAIE DESTINATION (30/11/2026).
-         « Rejoindre l’équipe » n’est pas un dossier : il n’y a rien à
-         simuler. On ne montre pas l’encadré et on ne redirige pas — le
-         candidat reste sur sa confirmation de rendez-vous. Le repli par
-         défaut l’aurait envoyé sur un questionnaire d’achat immobilier. */
+      
+
       if (prepa && !cibleSimulateur) prepa.style.display = 'none';
 
       if (prepa && cibleSimulateur) {
         prepa.href = cibleSimulateur;
-        /* ⚠ L'ENCADRÉ ANNONCE CE QUI VA S'OUVRIR. « Avis de faisabilité »
-           est le mot du simulateur d'achat ; les deux autres rendent
-           autre chose, et promettre l'un pour livrer l'autre se remarque
-           au premier écran. Les mots sont ceux du mail de confirmation :
-           le visiteur peut arriver par l'un ou par l'autre. */
+        
+
         const PROMESSES = {
           '/simulateur-pro/?prepa=1': [
             'Chiffrez votre financement <b>en 3 minutes</b>',
@@ -1225,14 +1089,8 @@
       panel.style.display = 'none';
       done.classList.add('is-on');
 
-      /* ⚠ LA PAGE S'OUVRE D'ELLE-MÊME (19/11/2026, Mickael : « je voulais
-         qu'une page s'ouvre pour continuer le formulaire »). Un encadré à
-         cliquer laissait le questionnaire invisible pour qui ne le remarquait
-         pas — et c'est justement celui qu'on voulait atteindre.
-         ⚠ L'écran de confirmation reste en place derrière : si la redirection
-         est bloquée (navigateur restrictif, lien ouvert autrement), l'encadré
-         est toujours là et reste cliquable. On ne remplace pas un chemin sûr
-         par un chemin unique. */
+      
+
       if (cibleSimulateur) setTimeout(() => { location.href = cibleSimulateur; }, 900);
     });
 
@@ -1242,22 +1100,18 @@
       etat.heure = null;
       chargeDisponibilites();
       dessineCreneaux(); majRecap();
-      vaEtape(1);          /* on repart du début, pas de l'écran d'envoi */
+      vaEtape(1);           
     });
 
-    /* ================= LE PARCOURS EN TROIS ÉTAPES (30/11/2026) =================
-       Mickael : « je trouve le formulaire très long par rapport au rdv [...] une
-       page moderne, ergonomique, interactive et dynamique ».
-       Une étape à l'écran, un bandeau qui rappelle ce qui est déjà choisi.
-       ============================================================================ */
+    
+
     const etapes = Array.from(form.querySelectorAll('.rdv-etape'));
     const jalons = Array.from(document.querySelectorAll('#rdv-jalons .rdv-jalon'));
     let etapeVue = 1;
-    let etapeAtteinte = 1;   /* la plus loin où l'on soit allé, jamais en arrière */
+    let etapeAtteinte = 1;    
 
-    /* Ce qui manque pour quitter une étape, ou '' si l'on peut avancer.
-       ⚠ ON N'ANNONCE QU'UN MANQUE À LA FOIS : trois reproches d'un coup se
-       lisent comme un refus, un seul se lit comme une indication. */
+    
+
     function manquePour(n) {
       if (n === 1) {
         if (!projetChoisi) return 'Choisissez votre projet pour continuer.';
@@ -1278,9 +1132,8 @@
       return '';
     }
 
-    /* `sansFocus` : au tout premier affichage. Poser le focus sur le titre
-       dès l'arrivée sur la page y dessine un anneau de mise au point, comme si
-       l'on venait de tabuler dessus. */
+    
+
     function vaEtape(n, enArriere, sansFocus) {
       etapeVue = n;
       if (n > etapeAtteinte) etapeAtteinte = n;
@@ -1296,9 +1149,8 @@
         if (b) b.setAttribute('aria-current', k === n ? 'step' : 'false');
       });
       statusEl.textContent = '';
-      /* ⚠ LE FOCUS SUIT L'ÉTAPE. Sans cela, qui navigue au clavier reste sur
-         le bouton « Continuer » d'un bloc devenu invisible, et le lecteur
-         d'écran n'annonce jamais la nouvelle question. */
+      
+
       const titre = etapes[n - 1] && etapes[n - 1].querySelector('.rdv-etape-titre');
       if (titre && !sansFocus) titre.focus({ preventScroll: true });
       const carte = document.querySelector('.rdv-carte');
@@ -1320,8 +1172,8 @@
       }
     });
 
-    /* ⚠ UN JALON DÉJÀ FRANCHI SE RECLIQUE, PAS LES AUTRES. Sauter en avant
-       mènerait à l'envoi sans projet ni créneau. */
+    
+
     jalons.forEach((j) => {
       const b = j.querySelector('button');
       if (!b) return;
@@ -1331,10 +1183,8 @@
       });
     });
 
-    /* ⚠ CHOISIR UN HORAIRE FAIT AVANCER TOUT SEUL : c'est le dernier choix de
-       l'étape, et rester devant une grille déjà répondue donne l'impression que
-       le clic n'a pas pris. On laisse une demi-seconde pour que le créneau
-       choisi se voie avant de tourner la page. */
+    
+
     const slotsBoite = document.getElementById('rdv-slots');
     if (slotsBoite) {
       slotsBoite.addEventListener('click', (ev) => {
@@ -1345,8 +1195,8 @@
       });
     }
 
-    /* ⚠ LE BANDEAU S'ALLUME QUAND UNE VALEUR CHANGE. On l'observe au lieu de
-       modifier `majRecap()`, qui n'a pas à connaître la décoration. */
+    
+
     const resume = document.getElementById('rdv-resume');
     if (resume && window.MutationObserver) {
       new MutationObserver((mutations) => {
@@ -1355,13 +1205,13 @@
           const val = cible && cible.closest && cible.closest('.rs-val');
           if (!val) return;
           val.classList.remove('vient-de-changer');
-          void val.offsetWidth;           /* on redemarre l'animation */
+          void val.offsetWidth;            
           val.classList.add('vient-de-changer');
         });
       }).observe(resume, { childList: true, characterData: true, subtree: true });
     }
 
-    vaEtape(1, false, true);   /* au chargement : pas de focus, donc pas d'anneau */
+    vaEtape(1, false, true);    
 
     dessineJours();
     dessineCreneaux();
@@ -1369,7 +1219,7 @@
     chargeDisponibilites();
   })();
 
-  // ---------- Simulateur express du hero ----------
+  
   (() => {
   const hFmt = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
   const hEls = {
@@ -1381,7 +1231,7 @@
     tv: document.getElementById('h-taux-v'),
     out: document.getElementById('h-mens'),
   };
-  if (!hEls.montant) return;   // ce simulateur n'existe que sur l'accueil
+  if (!hEls.montant) return;   
   function heroRecompute() {
     const P = +hEls.montant.value;
     const n = +hEls.duree.value * 12;
@@ -1396,38 +1246,11 @@
   heroRecompute();
   })();
 
-  /* ---------- L’ONGLET REGROUPEMENT DU HERO (25/11/2026) ----------
-     Mickael : « je voudrais mettre le simulateur du regroupement de
-     crédits » dans le hero.
+  
 
-     ⚠ LES MÊMES RÈGLES QUE LE VRAI SIMULATEUR, À LA LETTRE, sans quoi les
-     deux écrans se contrediraient — un reproche déjà fait, et justifié :
-       • fourchette de taux, jamais un chiffre unique ;
-       • les DEUX bornes à la même durée, la plus longue praticable, pour
-         que la fourchette ne parle que du taux ;
-       • hors frais : le barème de frais de l’agence n’est pas connu, et
-         l’inventer gonflerait la mensualité d’un chiffre qui n’est pas le
-         sien. La note sous la carte le dit.
-
-     ⚠ LES QUATRE NOMBRES CI-DESSOUS SONT COPIÉS DE `BAREME.FOURCHETTE` DU
-     MOTEUR (`simulateur-regroupement/moteur.js`). Le hero est servi par
-     `index.html`, le simulateur par ses propres modules : ils ne peuvent
-     pas partager le fichier. Si Mickael donne ses vrais taux, ils sont à
-     changer AUX DEUX ENDROITS. C’est le seul endroit du site où un même
-     chiffre vit en double, et c’est assumé — mais écrit.
-     ⚠ ET C’EST LA FOURCHETTE « SANS GARANTIE » : le hero ne sait pas si le
-     visiteur est propriétaire ni s’il rachète un prêt immobilier, les deux
-     conditions qui font basculer l’opération en hypothécaire. On prend
-     donc la fourchette la plus chère des deux : le simulateur complet
-     pourra annoncer mieux, jamais pire. */
   (() => {
-  /* ⚠ CES TROIS NOMBRES SONT CEUX DE `BAREME` DANS
-     `simulateur-regroupement/moteur.js`. `generer-site.py` LES RELIT
-     LÀ-BAS ET REFUSE DE CONSTRUIRE LE SITE S’ILS DIVERGENT : le
-     commentaire écrit ici le 25/11 n’avait rien empêché — le barème a
-     changé le lendemain (un seul taux au lieu d’une fourchette, 10 ans au
-     lieu de 15, des frais) et le hero a annoncé toute une nuit ce que la
-     page d’à côté démentait. Un commentaire informe, il ne bloque pas. */
+  
+
   const TAUX = 0.0630, DUREE_ANS = 10, FRAIS = 0.03;
   const fmt = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
   const eur = (v) => fmt.format(Math.round(v)) + ' €';
@@ -1439,9 +1262,9 @@
     out: document.getElementById('h-regr-mens'),
     gain: document.getElementById('h-regr-gain'),
   };
-  if (!els.dette) return;   // cet onglet n’existe que sur l’accueil
+  if (!els.dette) return;   
 
-  /* La même formule que `mensualite()` du moteur, cas à taux zéro compris. */
+   
   const mensualite = (capital, taux, mois) => {
     if (!(capital > 0) || !(mois > 0)) return 0;
     const i = taux / 12;
@@ -1452,19 +1275,16 @@
     const capital = +els.dette.value;
     const actuelle = +els.mensu.value;
     const mois = DUREE_ANS * 12;
-    /* ⚠ LES FRAIS S’AJOUTENT AU CAPITAL, comme le fait `montantFinance()`
-       du moteur : ils sont financés, pas payés à part. Les oublier
-       annoncerait une mensualité plus basse qu’elle ne sera. */
+    
+
     const nouvelle = Math.round(mensualite(capital * (1 + FRAIS), TAUX, mois));
 
     els.dv.textContent = eur(capital);
     els.mv.textContent = eur(actuelle);
     els.out.textContent = eur(nouvelle);
 
-    /* ⚠ ON N’ANNONCE UN GAIN QUE S’IL EN EST UN. Avec un petit capital et
-       une mensualité actuelle faible, le regroupement coûte plus cher par
-       mois qu’aujourd’hui : afficher « soit -62 € de moins » serait
-       absurde, et prétendre à un allègement serait faux. On le dit. */
+    
+
     const gain = actuelle - nouvelle;
     if (gain > 0) {
       els.gain.textContent = 'soit ' + eur(gain) + ' de moins par mois, −'
@@ -1472,9 +1292,8 @@
     } else {
       els.gain.textContent = 'sur cette durée, l’opération n’allège pas votre mensualité';
     }
-    /* ⚠ LA PASTILLE DE L’ONGLET SUIT LA MÊME RÈGLE : pas de gain, pas de
-       pastille. Elle reprend le chiffre de la phrase ci-dessus, jamais un
-       autre calcul. */
+    
+
     const pastille = document.getElementById('h-ong-gain');
     if (pastille) {
       pastille.hidden = !(gain > 0);
@@ -1484,7 +1303,7 @@
   ['dette', 'mensu'].forEach((k) => els[k].addEventListener('input', recalcule));
   recalcule();
 
-  /* ---- la bascule entre les deux onglets ---- */
+   
   const onglets = [
     [document.getElementById('h-ong-achat'), document.getElementById('h-vol-achat')],
     [document.getElementById('h-ong-regr'),  document.getElementById('h-vol-regr')],
@@ -1493,8 +1312,8 @@
     onglets.forEach(([bouton, volet]) => {
       const actif = bouton === choisi;
       bouton.setAttribute('aria-selected', String(actif));
-      /* Un seul onglet dans le parcours au clavier : les flèches servent à
-         passer de l’un à l’autre, comme l’attend un jeu d’onglets. */
+      
+
       bouton.tabIndex = actif ? 0 : -1;
       volet.hidden = !actif;
     });
@@ -1508,9 +1327,8 @@
     suivant.focus();
   }));
 
-  /* ---- les deux portes du hero (26/11/2026) ----
-     Chaque porte ouvre son onglet. Sur téléphone, la carte est sous le
-     texte : on la fait venir à l’écran, sinon le clic semble sans effet. */
+  
+
   const carte = document.getElementById('hero-sim');
   const portes = document.querySelectorAll('.hero-porte[data-onglet]');
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1529,7 +1347,7 @@
   }));
   })();
 
-  // ---------- Simulateur complet ----------
+  
   (() => {
   const fmt = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
   const fmtEur = (v) => fmt.format(Math.round(v)) + ' €';
@@ -1552,7 +1370,7 @@
     rCassur: document.getElementById('r-cassur'),
     rBien: document.getElementById('r-bien'),
   };
-  if (!els.montant) return;   // ce simulateur n'existe que sur sa page
+  if (!els.montant) return;   
   function recompute() {
     const P = +els.montant.value;
     const years = +els.duree.value;
