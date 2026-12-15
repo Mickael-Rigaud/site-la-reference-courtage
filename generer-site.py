@@ -107,6 +107,9 @@ PAGES = [
     ('conseils-quotite-assurance-emprunteur-couple', 'conseils/quotite-assurance-emprunteur-couple', 'article',
      'Quotité d’assurance emprunteur à deux : 50/50 ou 100/100 ?',
      'Assurance emprunteur à deux : comment fonctionne la quotité, ce que change une répartition 50/50, 70/30 ou 100/100, et son effet sur le questionnaire de santé.'),
+    ('conseils-frais-sortie-rachat-credits', 'conseils/frais-sortie-rachat-credits', 'article',
+     'Rachat de crédits : indemnités et frais de sortie en 2026',
+     'Avant un rachat de crédits, chaque prêt soldé peut donner lieu à une indemnité. Plafonds légaux, cas d’exonération et exemple chiffré ligne par ligne.'),
     ('rdv', 'prendre-rendez-vous', 'page',
      "Prendre rendez-vous avec un courtier à Nice",
      "Un premier échange sans engagement, en visioconférence ou par téléphone. "
@@ -488,6 +491,7 @@ DONNEES_AGENCE = '''<script type="application/ld+json">
 # ⚠ DATE DE PUBLICATION DES ARTICLES POSÉS PAR article_auto.py (les sept
 # premiers, sans entrée ici, datent du 27/11/2026).
 DATES_ARTICLES = {
+    'frais-sortie-rachat-credits': '2026-12-15',
     'quotite-assurance-emprunteur-couple': '2026-12-01',
 }
 
